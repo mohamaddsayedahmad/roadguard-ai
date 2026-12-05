@@ -20,11 +20,12 @@ sources:
     homepage: https://github.com/geoaigroup/locr-public
     license: "Repository GPL-3.0; dataset terms not stated separately. Cite the two LOCR papers."
     granularity: event-level, social-media derived; location is coarse (posts are not geotagged)
-    coverage: "2015 onward (about 22,000 events reported as of May 2023)"
+    coverage: "2015-02 to 2024-07 (22,183 reports in the July 2026 release)"
     verified_on: 2026-12-05
     notes: >
-      Schema not documented publicly. Inspect the zip before designing the accidents loader.
-      Contact the GEOAI group for finer-grained or more recent records.
+      Profiled 2026-12-05 (reports/research/locr_profile.md): 22,183 reports posted
+      2015-02-07 to 2024-07-22. date_acc is post time, not crash time; location is a place
+      centroid with a caza code. Contact the GEOAI group for finer-grained or newer records.
 
   tariak:
     title: Tari'ak Lebanon Traffic Dataset
@@ -51,14 +52,16 @@ sources:
     role: national_aggregates
     status: public_unverified_download
     url: https://www.opendatalebanon.org/ar/data/car-accidents
+    download_url: "https://www.opendatalebanon.org/api/file-proxy?url=https%3A%2F%2Fstorage.googleapis.com%2Fodl-files-test-odl%2Fdatasets%2Facdf8258-5b42-4efc-89ea-5a2c908164cf.xlsx"
+    filename: cas_car_accidents.xlsx
     license: Not stated; check CAS terms. Attribute CAS.
     granularity: national, monthly and yearly totals (accidents, injuries, fatalities)
     coverage: 2007-2019
     verified_on: 2026-12-05
     notes: >
       Aggregate statistics, not individual accident records. Use for trend analysis and
-      validation only. The direct storage link returned "access denied" on 2026-12-05;
-      download through the Open Data Lebanon page.
+      validation only. The direct storage link returns "access denied"; the site's own
+      file proxy (download_url) works and is what `ingest.py --source cas_car_accidents` uses.
 
   cas_weather:
     title: Weather statistics (CAS, 4 stations)

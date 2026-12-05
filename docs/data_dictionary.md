@@ -19,17 +19,40 @@ Two layers: **raw source fields** (as published, immutable) and **database table
 GeoJSON features for the OSM ways referenced by `StreetID`. Properties to profile in Week 1.
 
 ### LOCR `locr-dataset.zip`
-**Schema not published.** Fields reported in the 2020 papers: date, hour, day of week,
-crash type, injury severity (none / minor / serious), number of fatalities, road type,
-location (text, reduced to spatial clusters in the paper). Fill this table after profiling.
+Two legacy `.xls` workbooks (profiled in `reports/research/locr_profile.md`; loader
+`roadguard.ingestion.locr`). Text is Arabic, often with Arabic-Indic digits.
 
-| Field | Type | Notes |
-|---|---|---|
-| _to fill after download_ | | |
+`Accidents-*.xls`: one row per social-media crash report.
+| Field | Type | Unit / format | Notes |
+|---|---|---|---|
+| id_acc | string | tweet/post id | Unique |
+| id_loc | int | | FK to `Locations.id_loc`; every row matches |
+| text_acc | string | Arabic | Original post; crash clock time stated in ~29% ("الساعة HH:MM") |
+| date_acc | datetime | YYYY-MM-DD HH:MM:SS, Asia/Beirut (assumed) | **Post time, not crash time** |
+| source_acc | string | account | tmclebanon, RedCrossLebanon, civildefenselb, yasalebanon, a numeric page id |
+| victimnb_acc | int | persons | Deaths extracted from text by the publisher |
+| injurednb_acc | int | persons | Injuries extracted from text by the publisher |
+| type_acc | string | e.g. "2-Cars", "1-Bikes, 1-Cars", "Human" | "not detected" for ~22% |
+| category_acc | string | e.g. Vehicle-Vehicle, Vehicle-Pedestrian | "Other" for ~36% |
+| imagesurl_acc | string | URL | Attached image or a placeholder |
+
+`Locations-*.xls`: the gazetteer reports were geocoded to (3,470 places).
+| Field | Type | Unit / format | Notes |
+|---|---|---|---|
+| id_loc | int | | Key |
+| id_mun | int | | Municipality id |
+| id_cf | int | 5-digit cadastral code | First two digits = caza code (`CAZA_CODES`) |
+| id_cfarabic | float | | Empty |
+| lat_loc, lon_loc | float | WGS84 degrees | **Place centroid**, not the crash point |
+| name_loc | string | Arabic, `place-area` | Village, neighbourhood or landmark |
 
 ### CAS Car Accidents 2007-2019 (Excel)
-National totals per month and per year: accidents, injuries, fatalities. Exact sheet
-layout to be recorded after download (`roadguard.ingestion.cas.describe_workbook`).
+Source: Internal Security Forces, table by CAS. Downloaded through the Open Data Lebanon
+file proxy. Sheets: `Car Accidents 2007-2019` (title and source), `Accidents-Injuries-Fatalities`
+(monthly; years across, 12 months + a Total column each; rows for accidents, injuries,
+injuries per accident, fatalities) and `Yearly car accidents` (totals and year-on-year %).
+Monthly data run **January 2007 to March 2019**. `roadguard.ingestion.cas.tidy_monthly`
+returns `period_start, accidents, injuries, fatalities`; its yearly sums match the published totals.
 
 ### CAS Weather statistics (Excel)
 Per station (Beirut airport, Beirut Golf, Zahle, Tripoli), monthly/yearly: min/max/mean
