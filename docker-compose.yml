@@ -5,7 +5,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-roadguard}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
       POSTGRES_DB: ${POSTGRES_DB:-roadguard}
-    ports: ["5432:5432"]
+    ports: ["${POSTGRES_PORT:-5432}:5432"]  # host port; set POSTGRES_PORT in .env if 5432 is taken
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro

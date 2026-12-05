@@ -110,6 +110,6 @@ docker compose down -v     # also deletes the database volume
 ```
 
 ## Troubleshooting
-- **Port 5432 already in use**: a local PostgreSQL is running. Stop it, or change `"5432:5432"` to `"5433:5432"` in `docker-compose.yml` and use port 5433 in `DATABASE_URL`.
+- **Port 5432 already in use** (`Bind for 0.0.0.0:5432 failed: port is already allocated`): a local PostgreSQL is running. Stop it, or set `POSTGRES_PORT=5433` in `.env`, use port 5433 in `DATABASE_URL`, and run `docker compose up -d db` again.
 - **`docker` not found**: Docker Desktop isn't running, or the PowerShell window was opened before it was installed.
 - **Schema changed but the tables didn't**: the schema only loads into a fresh database. Run `docker compose down -v` and then `docker compose up -d db`.
