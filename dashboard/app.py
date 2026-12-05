@@ -13,5 +13,5 @@ st.caption(load_yaml("deployment")["api"]["disclaimer"])
 st.header("Data inventory")
 rows = [s.model_dump(include={"key", "title", "priority", "role", "status", "license", "coverage"})
         for s in load_sources().values()]
-st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 st.info("Risk maps, model results and the dispatch simulator arrive in later phases.")

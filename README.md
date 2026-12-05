@@ -35,6 +35,8 @@ Full details, limitations and what they mean for the plan: [docs/data_inventory.
 software tests, carry `is_synthetic = true`, and a guard blocks them from research data.
 
 ## Quick start
+**On Windows, follow [docs/getting_started_windows.md](docs/getting_started_windows.md)**: step by step, with what works today and what is still a placeholder.
+
 ```bash
 git clone <repo-url> roadguard-ai && cd roadguard-ai
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -61,7 +63,7 @@ docs/         architecture, data inventory, data dictionary, methodology, limita
 ```
 
 ## Documentation
-[Architecture](docs/architecture.md) · [Data inventory](docs/data_inventory.md) ·
+[Getting started (Windows)](docs/getting_started_windows.md) · [Architecture](docs/architecture.md) · [Data inventory](docs/data_inventory.md) ·
 [Data dictionary](docs/data_dictionary.md) · [Methodology](docs/methodology.md) ·
 [Limitations](docs/limitations.md) · [API](docs/api.md) · [Engineering log](docs/engineering_log/)
 
