@@ -1,0 +1,129 @@
+# Data source registry. Single source of truth for provenance.
+# Status values: verified_public | gated_public | public_unverified_download | request_needed | planned
+# "verified_on" is the date the access conditions were last checked by hand.
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  external: data/external
+  synthetic: data/synthetic
+  manifest: data/raw/MANIFEST.json
+
+sources:
+  locr:
+    title: Lebanese Observatory for Crashes on Road (LOCR)
+    priority: P0
+    owner: GEOAI group, National Center for Remote Sensing, CNRS Lebanon
+    role: accident_events
+    status: public_unverified_download
+    url: https://geogroup.ai/project/locr/locr-dataset.zip
+    homepage: https://github.com/geoaigroup/locr-public
+    license: "Repository GPL-3.0; dataset terms not stated separately. Cite the two LOCR papers."
+    granularity: event-level, social-media derived; location is coarse (posts are not geotagged)
+    coverage: "2015 onward (about 22,000 events reported as of May 2023)"
+    verified_on: 2026-12-05
+    notes: >
+      Schema not documented publicly. Inspect the zip before designing the accidents loader.
+      Contact the GEOAI group for finer-grained or more recent records.
+
+  tariak:
+    title: Tari'ak Lebanon Traffic Dataset
+    priority: P0
+    owner: Rami Khawandi (tari2ak.com)
+    role: traffic_speeds
+    status: gated_public
+    url: https://huggingface.co/datasets/tari2ak/lebanon-traffic-dataset
+    mirror: https://github.com/ramikay/lebanon-traffic-dataset
+    files: [data/velocities.csv, data/streets.geojson, datapackage.json]
+    license: ODbL-1.0 (attribute tari2ak.com; derived databases must stay open)
+    granularity: GPS point-level speed samples map-matched to OSM street IDs
+    coverage: "2014/2015 to 2019-10-17; 17,274 devices; 6,006,041 points; about 554 MB"
+    verified_on: 2026-12-05
+    notes: >
+      Hugging Face requires accepting conditions and sharing contact info (set HF_TOKEN).
+      The GitHub mirror stores files with Git LFS. Velocity is m/s; coordinates are (lon, lat).
+      Data ends in 2019, so it cannot describe current traffic.
+
+  cas_car_accidents:
+    title: Car Accidents 2007-2019 (Central Administration of Statistics)
+    priority: P1
+    owner: Central Administration of Statistics (CAS), via Open Data Lebanon
+    role: national_aggregates
+    status: public_unverified_download
+    url: https://www.opendatalebanon.org/ar/data/car-accidents
+    license: Not stated; check CAS terms. Attribute CAS.
+    granularity: national, monthly and yearly totals (accidents, injuries, fatalities)
+    coverage: 2007-2019
+    verified_on: 2026-12-05
+    notes: >
+      Aggregate statistics, not individual accident records. Use for trend analysis and
+      validation only. The direct storage link returned "access denied" on 2026-12-05;
+      download through the Open Data Lebanon page.
+
+  cas_weather:
+    title: Weather statistics (CAS, 4 stations)
+    priority: P1
+    owner: Central Administration of Statistics (CAS), via Open Data Lebanon
+    role: weather_station_aggregates
+    status: public_unverified_download
+    url: https://www.opendatalebanon.org/ar/data/weather
+    license: Not stated; check CAS terms.
+    granularity: monthly and yearly per station (Beirut airport, Beirut Golf, Zahle, Tripoli)
+    coverage: "1996/1998 to 2016/2018 (page is inconsistent)"
+    verified_on: 2026-12-05
+
+  osm_lebanon:
+    title: OpenStreetMap Lebanon extract (Geofabrik)
+    priority: P0
+    owner: OpenStreetMap contributors
+    role: road_network
+    status: verified_public
+    url: https://download.geofabrik.de/asia/lebanon-latest.osm.pbf
+    license: ODbL-1.0 (attribution "(c) OpenStreetMap contributors")
+    granularity: road geometry, highway class, maxspeed where mapped, intersections
+    coverage: current snapshot, updated daily; pin the snapshot date in the manifest
+    verified_on: 2026-12-05
+
+  era5_land:
+    title: ERA5-Land hourly reanalysis (Copernicus C3S)
+    priority: P1
+    owner: ECMWF / Copernicus Climate Change Service
+    role: weather_gridded
+    status: verified_public
+    url: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land
+    license: Copernicus licence (CC-BY 4.0 on the current CDS; confirm on the dataset page)
+    granularity: 0.1 degree grid (about 9 km), hourly, 1950 to about 5 days ago
+    coverage: Lebanon bounding box N 34.7, W 35.1, S 33.0, E 36.7
+    verified_on: 2026-12-05
+    notes: Needs a free CDS account, accepting the dataset licence, and an API key (CDSAPI_KEY).
+
+  who_road_safety_profile:
+    title: WHO Global Status Report on Road Safety 2023, Lebanon profile
+    priority: P1
+    owner: World Health Organization
+    role: national_baseline
+    status: verified_public
+    url: https://cdn.who.int/media/docs/default-source/country-profiles/road-safety/road-safety-2023-lbn.pdf
+    license: CC BY-NC-SA 3.0 IGO
+    granularity: national indicators
+    coverage: "2021: 378 reported deaths; WHO estimate 544 (95% CI 471-617)"
+    verified_on: 2026-12-05
+
+  emergency_stations:
+    title: Emergency service station locations (Lebanese Red Cross, Civil Defense)
+    priority: P2
+    owner: TBD
+    role: emergency_stations
+    status: planned
+    url: null
+    license: TBD
+    notes: Start from OSM amenity=ambulance_station / emergency=* tags, then verify with the agencies.
+
+  worldpop:
+    title: WorldPop population counts, Lebanon
+    priority: P2
+    owner: WorldPop, University of Southampton
+    role: population_exposure
+    status: planned
+    url: https://hub.worldpop.org/
+    license: CC BY 4.0

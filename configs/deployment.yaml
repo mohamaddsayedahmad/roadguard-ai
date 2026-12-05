@@ -1,0 +1,10 @@
+api:
+  host: 0.0.0.0
+  port: 8000
+  disclaimer: >
+    RoadGuard AI outputs are research decision-support estimates. They are not guarantees
+    of future accidents and are not instructions for emergency dispatch.
+dashboard:
+  port: 8501
+database:
+  image: postgis/postgis:16-3.4

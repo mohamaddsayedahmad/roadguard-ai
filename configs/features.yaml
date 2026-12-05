@@ -1,0 +1,13 @@
+# Feature groups for the ablation study (blueprint 10.3). Every feature must be
+# computable from information available at prediction_time (no leakage).
+spatial_unit: road_segment
+time_window: 1D          # forecast window; revisit once accident time resolution is known
+feature_groups:
+  A_history: [prev_24h_count, rolling_7d_count, rolling_365d_count, historical_rate]
+  B_temporal: [hour, day_of_week, is_weekend, month, is_public_holiday, is_rush_hour]
+  C_road_network: [segment_length_m, road_type, intersection_density, curvature, betweenness_centrality, dist_to_major_road_m]
+  D_weather: [precip_mm, temp_c, humidity_pct, wind_speed_ms]
+  E_traffic: [mean_speed_kmh, speed_std_kmh, congestion_index]
+leakage_rules:
+  history_features_lag: strictly_before_window_start
+  weather: forecast_or_observed_before_window_start

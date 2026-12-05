@@ -1,0 +1,16 @@
+tasks:
+  risk_forecasting:       # Task A: count / occurrence per segment and window
+    target: accident_count
+    models: [historical_mean, poisson_glm, negative_binomial_glm, random_forest, xgboost, lightgbm, catboost]
+    metrics: [mae, rmse, poisson_deviance, pr_auc, brier]
+  severity_classification: # Task B: P(severity | accident occurred, X)
+    target: severity_class   # adapt classes to what the data supports
+    models: [multinomial_logit, ordinal_logit, random_forest, xgboost, catboost]
+    metrics: [macro_f1, weighted_f1, per_class_recall]
+  hotspot_detection:
+    methods: [dbscan, hdbscan, kde, morans_i, getis_ord_gi_star]
+    metrics: [precision_at_k, recall_at_k, spatial_stability]
+validation:
+  temporal: { train_end: null, val_end: null }   # set after data coverage is known
+  spatial_holdout_unit: caza                     # district
+random_seed: 42
