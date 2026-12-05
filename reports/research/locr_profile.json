@@ -1,0 +1,339 @@
+{
+  "records": 22183,
+  "unique_ids": 22183,
+  "duplicate_texts": 435,
+  "posted_min": "2015-02-07 14:37:06",
+  "posted_max": "2024-07-22 09:59:05",
+  "unparsed_dates": 0,
+  "by_year_source": {
+    "2015": {
+      "1672535949689029": 0,
+      "RedCrossLebanon": 1870,
+      "civildefenselb": 0,
+      "tmclebanon": 0,
+      "yasalebanon": 0
+    },
+    "2016": {
+      "1672535949689029": 651,
+      "RedCrossLebanon": 183,
+      "civildefenselb": 0,
+      "tmclebanon": 2298,
+      "yasalebanon": 0
+    },
+    "2017": {
+      "1672535949689029": 741,
+      "RedCrossLebanon": 51,
+      "civildefenselb": 0,
+      "tmclebanon": 3013,
+      "yasalebanon": 0
+    },
+    "2018": {
+      "1672535949689029": 510,
+      "RedCrossLebanon": 0,
+      "civildefenselb": 0,
+      "tmclebanon": 3790,
+      "yasalebanon": 0
+    },
+    "2019": {
+      "1672535949689029": 174,
+      "RedCrossLebanon": 8,
+      "civildefenselb": 0,
+      "tmclebanon": 3609,
+      "yasalebanon": 0
+    },
+    "2020": {
+      "1672535949689029": 170,
+      "RedCrossLebanon": 1,
+      "civildefenselb": 0,
+      "tmclebanon": 2290,
+      "yasalebanon": 0
+    },
+    "2021": {
+      "1672535949689029": 181,
+      "RedCrossLebanon": 0,
+      "civildefenselb": 0,
+      "tmclebanon": 1052,
+      "yasalebanon": 0
+    },
+    "2022": {
+      "1672535949689029": 184,
+      "RedCrossLebanon": 0,
+      "civildefenselb": 0,
+      "tmclebanon": 392,
+      "yasalebanon": 0
+    },
+    "2023": {
+      "1672535949689029": 0,
+      "RedCrossLebanon": 1,
+      "civildefenselb": 119,
+      "tmclebanon": 170,
+      "yasalebanon": 10
+    },
+    "2024": {
+      "1672535949689029": 0,
+      "RedCrossLebanon": 0,
+      "civildefenselb": 361,
+      "tmclebanon": 265,
+      "yasalebanon": 89
+    }
+  },
+  "share_post_timestamp_to_second": 1.0,
+  "share_text_clock": 0.2894108100797908,
+  "text_clock_lag_minutes": {
+    "n": 6420,
+    "median": 100.03333333333333,
+    "share_within_60": 0.3484423676012461,
+    "share_within_180": 0.6953271028037383
+  },
+  "share_text_clock_by_source": {
+    "1672535949689029": 0.9708923783990808,
+    "RedCrossLebanon": 0.0,
+    "civildefenselb": 0.975,
+    "tmclebanon": 0.20238165768114225,
+    "yasalebanon": 0.010101010101010102
+  },
+  "share_matched_place": 1.0,
+  "places_used": 3133,
+  "places_in_gazetteer": 3470,
+  "share_caza": 0.9997746021728351,
+  "share_mentions_road": 0.6841725645764775,
+  "share_mentions_highway": 0.28188252265248165,
+  "share_top10_places": 0.15079114637334895,
+  "events_per_place_median": 2.0,
+  "share_fatal": 0.06725871162601993,
+  "share_injury": 0.656854347924086,
+  "share_no_casualty": 0.29558671054411034,
+  "total_killed": 1667,
+  "total_injured": 21962,
+  "share_injury_by_source": {
+    "1672535949689029": 0.9234009957870548,
+    "RedCrossLebanon": 0.1206244087038789,
+    "civildefenselb": 0.9645833333333333,
+    "tmclebanon": 0.6769950826470762,
+    "yasalebanon": 0.15151515151515152
+  },
+  "share_type_not_detected": 0.2230086101969977,
+  "share_category_other": 0.3627552630392643,
+  "sparsity": {
+    "window": "2016-2019",
+    "events": 15028,
+    "caza_events_per_day_mean": 0.3955404622755752,
+    "caza_day_share_nonzero": 0.25309324487969254,
+    "caza_week_share_nonzero": 0.6694834939188122,
+    "place_events_per_year_median": 0.25,
+    "places": 3133
+  },
+  "caza_counts_window": {
+    "Beirut": 2599,
+    "Baabda": 1025,
+    "Matn": 2768,
+    "Chouf": 367,
+    "Aley": 657,
+    "Keserwan": 1149,
+    "Jbeil": 494,
+    "Tripoli": 604,
+    "Koura": 241,
+    "Zgharta": 190,
+    "Batroun": 471,
+    "Akkar": 445,
+    "Bcharre": 32,
+    "Minieh-Danniyeh": 172,
+    "Zahle": 659,
+    "West Bekaa": 93,
+    "Baalbek": 440,
+    "Hermel": 55,
+    "Rashaya": 47,
+    "Saida": 643,
+    "Tyre": 1117,
+    "Jezzine": 61,
+    "Nabatieh": 462,
+    "Bint Jbeil": 136,
+    "Marjayoun": 71,
+    "Hasbaya": 27
+  },
+  "cas_overlap_months": 39,
+  "cas_monthly_corr_accidents": 0.35674236352825445,
+  "yearly_vs_cas": [
+    {
+      "year": 2007,
+      "accidents": 4421,
+      "injuries": 6266,
+      "fatalities": 497,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2008,
+      "accidents": 4770,
+      "injuries": 6882,
+      "fatalities": 478,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2009,
+      "accidents": 4644,
+      "injuries": 6508,
+      "fatalities": 513,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2010,
+      "accidents": 4583,
+      "injuries": 6510,
+      "fatalities": 549,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2011,
+      "accidents": 4447,
+      "injuries": 6040,
+      "fatalities": 508,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2012,
+      "accidents": 4804,
+      "injuries": 6697,
+      "fatalities": 595,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2013,
+      "accidents": 4675,
+      "injuries": 6137,
+      "fatalities": 649,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2014,
+      "accidents": 4907,
+      "injuries": 6463,
+      "fatalities": 657,
+      "locr_reports": null,
+      "locr_killed": null,
+      "locr_injured": null
+    },
+    {
+      "year": 2015,
+      "accidents": 4287,
+      "injuries": 5458,
+      "fatalities": 576,
+      "locr_reports": 1870,
+      "locr_killed": 29,
+      "locr_injured": 421
+    },
+    {
+      "year": 2016,
+      "accidents": 3277,
+      "injuries": 4450,
+      "fatalities": 443,
+      "locr_reports": 3132,
+      "locr_killed": 274,
+      "locr_injured": 3395
+    },
+    {
+      "year": 2017,
+      "accidents": 3472,
+      "injuries": 4602,
+      "fatalities": 477,
+      "locr_reports": 3805,
+      "locr_killed": 288,
+      "locr_injured": 4244
+    },
+    {
+      "year": 2018,
+      "accidents": 4549,
+      "injuries": 6085,
+      "fatalities": 500,
+      "locr_reports": 4300,
+      "locr_killed": 223,
+      "locr_injured": 4199
+    },
+    {
+      "year": 2019,
+      "accidents": 1039,
+      "injuries": 1368,
+      "fatalities": 113,
+      "locr_reports": 3791,
+      "locr_killed": 244,
+      "locr_injured": 3945
+    },
+    {
+      "year": 2020,
+      "accidents": null,
+      "injuries": null,
+      "fatalities": null,
+      "locr_reports": 2461,
+      "locr_killed": 216,
+      "locr_injured": 2563
+    },
+    {
+      "year": 2021,
+      "accidents": null,
+      "injuries": null,
+      "fatalities": null,
+      "locr_reports": 1233,
+      "locr_killed": 154,
+      "locr_injured": 1374
+    },
+    {
+      "year": 2022,
+      "accidents": null,
+      "injuries": null,
+      "fatalities": null,
+      "locr_reports": 576,
+      "locr_killed": 106,
+      "locr_injured": 656
+    },
+    {
+      "year": 2023,
+      "accidents": null,
+      "injuries": null,
+      "fatalities": null,
+      "locr_reports": 300,
+      "locr_killed": 58,
+      "locr_injured": 389
+    },
+    {
+      "year": 2024,
+      "accidents": null,
+      "injuries": null,
+      "fatalities": null,
+      "locr_reports": 715,
+      "locr_killed": 75,
+      "locr_injured": 776
+    }
+  ],
+  "locr_share_of_isf_killed_2016_2018": 0.5528169014084507,
+  "sources": {
+    "locr": {
+      "source": "locr",
+      "path": "locr-dataset.zip",
+      "url": "https://geogroup.ai/project/locr/locr-dataset.zip",
+      "bytes": 2199345,
+      "sha256": "d9d8a2d6f10583269ebc83297b6510934f73677701ce7e37025ca922db6b8a95",
+      "retrieved_at": "2026-12-05T18:58:22+00:00"
+    },
+    "cas_car_accidents": {
+      "source": "cas_car_accidents",
+      "path": "cas_car_accidents.xlsx",
+      "url": "https://www.opendatalebanon.org/api/file-proxy?url=https%3A%2F%2Fstorage.googleapis.com%2Fodl-files-test-odl%2Fdatasets%2Facdf8258-5b42-4efc-89ea-5a2c908164cf.xlsx",
+      "bytes": 31028,
+      "sha256": "494443e7b920a8bc3eb2b4feb722c1052d7570aab55efaef13f4169d55164050",
+      "retrieved_at": "2026-12-05T19:02:26+00:00"
+    }
+  }
+}

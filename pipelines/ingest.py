@@ -9,13 +9,14 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 from roadguard.config import REPO_ROOT, data_config
 from roadguard.ingestion.download import download, record_in_manifest
 from roadguard.ingestion.registry import load_sources
 
 # Sources a plain HTTP GET can fetch. Others need a token, a licence click, or a manual step.
-DIRECT = {"osm_lebanon", "locr"}
+DIRECT = {"osm_lebanon", "locr", "cas_car_accidents"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -35,10 +36,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{src.key}: manual or authenticated step needed. See docs/data_inventory.md.")
         return 2
     raw_dir = REPO_ROOT / data_config()["paths"]["raw"] / src.key
-    dest = raw_dir / Path(src.url).name
-    download(src.url, dest)
+    # A source may name a separate file link (download_url) and a filename when its
+    # landing page (url) is not the file itself.
+    url = getattr(src, "download_url", None) or src.url
+    dest = raw_dir / (getattr(src, "filename", None) or Path(urlparse(url).path).name)
+    download(url, dest)
     manifest = REPO_ROOT / data_config()["paths"]["manifest"]
-    entry = record_in_manifest(manifest, src.key, dest, src.url)
+    entry = record_in_manifest(manifest, src.key, dest, url)
     print(entry)
     return 0
 
