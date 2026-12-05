@@ -87,6 +87,33 @@ sources:
     coverage: current snapshot, updated daily; pin the snapshot date in the manifest
     verified_on: 2026-12-05
 
+  osm_lebanon_2016:
+    title: OpenStreetMap Lebanon, 2016-01-01 snapshot (Geofabrik free shapefiles)
+    priority: P0
+    owner: OpenStreetMap contributors
+    role: road_network
+    status: verified_public
+    url: https://download.geofabrik.de/asia/lebanon/lebanon-160101-free.shp.zip
+    license: ODbL-1.0 (attribution "(c) OpenStreetMap contributors")
+    granularity: road geometry and highway class (gis_osm_roads_free_1)
+    coverage: network as mapped on 2016-01-01, before the 2016-2019 modelling window
+    verified_on: 2026-12-06
+    notes: >
+      Used for district road-network features so no feature uses map edits made after
+      the start of the training window.
+
+  geoboundaries_lbn_adm2:
+    title: Lebanon districts (cazas), geoBoundaries ADM2
+    priority: P0
+    owner: geoBoundaries (William & Mary GeoLab)
+    role: admin_boundaries
+    status: verified_public
+    url: https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/LBN/ADM2/geoBoundaries-LBN-ADM2.geojson
+    license: Public Domain (credit Wikimedia Commons user Rarelibra)
+    granularity: 26 districts (Aqdya), polygons
+    coverage: boundary year 2021
+    verified_on: 2026-12-06
+
   era5_land:
     title: ERA5-Land hourly reanalysis (Copernicus C3S)
     priority: P1

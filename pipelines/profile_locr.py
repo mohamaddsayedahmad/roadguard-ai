@@ -17,19 +17,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from roadguard.config import REPO_ROOT, data_config
+from roadguard.config import REPO_ROOT
 from roadguard.ingestion.cas import tidy_monthly
+from roadguard.ingestion.download import latest_download
 from roadguard.ingestion.locr import CAZA_CODES, enrich, read_locr_zip
 
 STABLE_YEARS = (2016, 2019)  # years where the main source (tmclebanon) posts > 2,000/yr
 
 
 def latest_manifest_entry(source: str) -> dict:
-    manifest = REPO_ROOT / data_config()["paths"]["manifest"]
-    entries = [e for e in json.loads(manifest.read_text()) if e["source"] == source]
-    if not entries:
-        raise SystemExit(f"No {source} download in {manifest}. Run pipelines/ingest.py first.")
-    return entries[-1]
+    try:
+        return latest_download(source)
+    except FileNotFoundError as e:
+        raise SystemExit(str(e)) from e
 
 
 def pct(x: float) -> str:

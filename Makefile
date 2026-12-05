@@ -1,4 +1,4 @@
-.PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory
+.PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory \n	profile-locr district-week load-db train-baselines
 
 install:
 	pip install -e ".[dev,api]"
@@ -32,3 +32,15 @@ dashboard:
 
 inventory:
 	python pipelines/ingest.py --list
+
+profile-locr:
+	python pipelines/profile_locr.py
+
+district-week:
+	python pipelines/build_district_week.py
+
+load-db:
+	python pipelines/load_db.py
+
+train-baselines:
+	python pipelines/train_risk_baselines.py
