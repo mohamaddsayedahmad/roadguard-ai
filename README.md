@@ -73,6 +73,9 @@ tests/        unit, integration (PostGIS), model
 docs/         architecture, data inventory, data dictionary, methodology, limitations
 ```
 
+## Results
+**[Final research report](docs/final_report.md)** ([PDF](docs/final_report.pdf)): data, methods, evaluation on 2019 and on held-out regions, limitations and future work. **[Pilot proposal](docs/pilot_pitch.md)** ([PDF](docs/pilot_pitch.pdf)) for the Lebanese Red Cross, Civil Defence or a municipality.
+
 ## Documentation
 [Getting started (Windows)](docs/getting_started_windows.md) · [Architecture](docs/architecture.md) · [Data inventory](docs/data_inventory.md) ·
 [Data dictionary](docs/data_dictionary.md) · [Methodology](docs/methodology.md) ·

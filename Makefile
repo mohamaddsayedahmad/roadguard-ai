@@ -1,6 +1,7 @@
 .PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory \
 	profile-locr district-week load-db train-baselines context-features train-context \
-	train-severity analytics fetch-ems response export-models
+	train-severity analytics fetch-ems response export-models spatial-holdout \
+	report-figures report-pdf
 
 install:
 	pip install -e ".[dev,api]"
@@ -68,3 +69,12 @@ response:
 
 export-models:
 	python pipelines/export_models.py
+
+spatial-holdout:
+	python pipelines/evaluate_spatial_holdout.py
+
+report-figures:
+	python pipelines/report_figures.py
+
+report-pdf:
+	python pipelines/build_report_pdf.py
