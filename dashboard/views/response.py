@@ -3,6 +3,7 @@ import streamlit as st
 from components.ui import (
     BLUE,
     CENTER,
+    GREY,
     PLAN_LABELS,
     RED,
     caveat,
@@ -16,7 +17,8 @@ from roadguard.serving import response
 
 page_header("Ambulance coverage",
             "How much serious-crash demand is within reach of an ambulance base, and how "
-            "much better a planned set of bases would do.")
+            "much better a planned set of bases would do.",
+            badge="RoadGuard Response · Task C")
 s = require("response")
 meta = s.metadata("response")
 n_current = len(s.response_plans["plans"]["current"]["sites"])
@@ -57,23 +59,24 @@ with left:
                     opacity=0.75, colorbar=dict(title="minutes to<br>nearest base",
                                                 thickness=12, len=0.45, x=0.98,
                                                 xanchor="right", y=0.98, yanchor="top",
-                                                bgcolor="rgba(255,255,255,0.85)")),
+                                                bgcolor="rgba(11,18,32,0.85)")),
         text=d["name"] + " (" + d["caza"] + ")",
         hovertemplate="%{text}<br>%{marker.color:.0f} min<extra></extra>"))
     if plan != "current":
         fig.add_trace(go.Scattermap(lon=current_sites["lon"], lat=current_sites["lat"],
                                     mode="markers", name="current base",
-                                    marker=dict(size=9, color="#9AA5B1")))
-    for status, color in (("current", BLUE), ("new or moved", "#111827")):
+                                    marker=dict(size=9, color="#5B6B85")))
+    for status, color in (("current", BLUE), ("new or moved", "#FFFFFF")):
         sub = sites[sites["status"] == status]
         fig.add_trace(go.Scattermap(lon=sub["lon"], lat=sub["lat"], mode="markers",
                                     name=f"plan base ({status})",
                                     marker=dict(size=14, color=color, opacity=0.95),
                                     text=sub["name"].replace("", "candidate site"),
                                     hovertemplate="%{text}<extra></extra>"))
-    fig.update_layout(map=dict(style="carto-positron", center=CENTER, zoom=7.55), height=620,
+    fig.update_layout(map=dict(style="carto-darkmatter", center=CENTER, zoom=7.55), height=620,
+                      paper_bgcolor="#0B1220", font_color="#E6EAF0",
                       margin=dict(l=0, r=0, t=0, b=0),
-                      legend=dict(x=0.01, y=0.01, bgcolor="rgba(255,255,255,0.85)"))
+                      legend=dict(x=0.01, y=0.01, bgcolor="rgba(11,18,32,0.85)"))
     st.plotly_chart(fig, width="stretch")
 with right:
     by = response.coverage_by_caza(s, plan, speed).merge(
@@ -81,7 +84,7 @@ with right:
         on="caza_code", suffixes=("", "_current")).sort_values("within_15_min")
     fig = go.Figure()
     fig.add_trace(go.Bar(y=by["caza"], x=by["within_15_min_current"], orientation="h",
-                         name="current", marker_color="#C5CCD3"))
+                         name="current", marker_color=GREY))
     fig.add_trace(go.Bar(y=by["caza"], x=by["within_15_min"], orientation="h",
                          name="selected plan", marker_color=RED))
     fig.update_layout(title="Demand within 15 min, by district", barmode="group",

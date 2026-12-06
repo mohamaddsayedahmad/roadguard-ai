@@ -139,9 +139,12 @@ CAS into PostGIS (it reads `.env`).
 ```powershell
 python pipelines/export_models.py      # models\risk, models\severity, models\analytics
 python pipelines/optimize_response.py  # models\response and reports/experiments/response_bases.md
+python pipelines/export_dashboard_layers.py  # models\layers: crash places, 2019 severity, dispatch routes
 ```
 `export_models.py` refits the risk and severity models. `optimize_response.py` builds the drive-time graph
-for all of Lebanon and solves the location models; it takes several minutes.
+for all of Lebanon and solves the location models; it takes several minutes. `export_dashboard_layers.py`
+runs after both: it writes the crash places for the hexagon map, the 2019 severity explanations and one
+pre-computed ambulance route per district for the dispatch replay.
 
 Each folder under `models\` has a `metadata.json` with the version (`date-gitcommit`),
 training window, test metrics and checksums of the raw files used. To keep artifacts
@@ -184,18 +187,26 @@ It opens <http://localhost:8501>. The pages:
 
 | Page | What you can do |
 |---|---|
-| Overview | Headline numbers and the latest week's district forecast |
+| Command map | Hexagon, point or district map of crash reports, casualties or fatal crashes by year (2D or 3D), top risk zones and the monthly timeline |
+| Ask RoadGuard | Suggested or typed questions answered from the models, with the table, a map and how each number was computed (rule-based, no language model) |
 | Risk forecast | Pick a week; map, ranked table, and each district's history against the forecast (2019 is out of sample) |
 | Hot spots and roads | Report rate, fatal share, Gi* hot spots and road-network layers; what goes with higher rates |
-| Crash severity | Describe a crash and see the fatal probability and its drivers; SHAP summary; 2019 calibration |
+| Model explainer | Feature importances and SHAP beeswarm, performance, single 2019 predictions as waterfalls, feature dependence |
+| Dispatch replay | One simulated call: the ambulance drives from the nearest base to the crash place, then to hospital, with ETAs and a severity estimate |
 | Ambulance coverage | Compare current and optimised bases on a map, with a traffic slider and a dispatch simulation |
-| Models and data | Version, data sources, test metrics and known limits of each model |
+| Models and data | Pipeline diagram, version, data sources, test metrics and known limits of each model |
 
+The maps load their background tiles (CARTO, OpenStreetMap) and the dispatch replay loads deck.gl
+from the internet, so they need a connection; the numbers do not. The first dispatch replay can take
+half a minute to appear on a slow line.
+
+![Command map](images/dashboard/overview.png)
+![Dispatch replay](images/dashboard/dispatch.png)
+![Ask RoadGuard](images/dashboard/assistant.png)
 ![Risk forecast](images/dashboard/risk.png)
-![Severity what-if](images/dashboard/severity.png)
-![Ambulance coverage](images/dashboard/response.png)
 
-More screenshots: [hot spots](images/dashboard/hotspots.png),
+More screenshots: [model explainer](images/dashboard/severity.png),
+[ambulance coverage](images/dashboard/response.png), [hot spots](images/dashboard/hotspots.png),
 [models and data](images/dashboard/models.png).
 
 ## 10. Stop everything

@@ -14,14 +14,17 @@ import pandas as pd
 from roadguard.config import REPO_ROOT
 
 MODELS = ("risk", "severity", "analytics", "response")
+# Dashboard map layers: optional, derived from the models above plus raw data.
+LAYERS = "layers"
+HINTS = {"response": "python pipelines/optimize_response.py",
+         LAYERS: "python pipelines/export_dashboard_layers.py"}
 
 
 class ArtifactMissingError(RuntimeError):
     """An artifact has not been exported on this machine yet."""
 
     def __init__(self, name: str, path: Path):
-        hint = ("python pipelines/optimize_response.py" if name == "response"
-                else "python pipelines/export_models.py")
+        hint = HINTS.get(name, "python pipelines/export_models.py")
         super().__init__(f"Model artifact '{name}' not found at {path}. Run: {hint}")
         self.name = name
 
@@ -48,6 +51,9 @@ class ArtifactStore:
 
     def available(self) -> dict[str, bool]:
         return {m: (self.path(m) / "metadata.json").exists() for m in MODELS}
+
+    def has_layers(self) -> bool:
+        return (self.path(LAYERS) / "metadata.json").exists()
 
     # Risk (Task A)
     @cached_property
@@ -94,6 +100,23 @@ class ArtifactStore:
     @cached_property
     def response_demand(self) -> pd.DataFrame:
         return pd.read_parquet(self._need("response", "demand.parquet"))
+
+    # Dashboard layers (pipelines/export_dashboard_layers.py)
+    @cached_property
+    def places(self) -> pd.DataFrame:
+        """LOCR crash reports per gazetteer place and year, 2016-2019."""
+        return pd.read_parquet(self._need(LAYERS, "places.parquet"))
+
+    @cached_property
+    def severity_explained(self) -> pd.DataFrame:
+        """2019 test crashes with P(fatal) and per-factor log-odds contributions."""
+        return pd.read_parquet(self._need(LAYERS, "severity_2019.parquet"))
+
+    @cached_property
+    def dispatch_routes(self) -> list[dict]:
+        """Base-to-scene and scene-to-hospital routes on the road graph, per caza."""
+        return json.loads(self._need(LAYERS, "routes.json").read_text(
+            encoding="utf-8"))["scenarios"]
 
 
 _STORE: ArtifactStore | None = None

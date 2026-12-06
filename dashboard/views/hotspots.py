@@ -5,7 +5,7 @@ from components.ui import HOT_COLORS, RED, caveat, district_map, page_header, re
 
 page_header("Hot spots and roads",
             "Where crashes cluster, where they are most often deadly, and which road "
-            "characteristics go with each.")
+            "characteristics go with each.", badge="RoadGuard Analytics · hot spots")
 s = require("analytics")
 d = s.district_table.copy()
 rep = s.analytics_report
