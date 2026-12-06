@@ -1,17 +1,24 @@
-"""RoadGuard AI dashboard (Week 1: data inventory only). Run: streamlit run dashboard/app.py"""
+"""RoadGuard AI dashboard. Run: streamlit run dashboard/app.py"""
 
-import pandas as pd
 import streamlit as st
 
-from roadguard.config import load_yaml
-from roadguard.ingestion.registry import load_sources
+st.set_page_config(page_title="RoadGuard AI", page_icon="🛣️", layout="wide",
+                   initial_sidebar_state="expanded")
 
-st.set_page_config(page_title="RoadGuard AI", layout="wide")
-st.title("RoadGuard AI")
-st.caption(load_yaml("deployment")["api"]["disclaimer"])
-
-st.header("Data inventory")
-rows = [s.model_dump(include={"key", "title", "priority", "role", "status", "license", "coverage"})
-        for s in load_sources().values()]
-st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
-st.info("Risk maps, model results and the dispatch simulator arrive in later phases.")
+pages = {
+    "Overview": [st.Page("views/overview.py", title="Overview", icon=":material/dashboard:",
+                         default=True)],
+    "Intelligence and analytics": [
+        st.Page("views/risk.py", title="Risk forecast", icon=":material/insights:"),
+        st.Page("views/hotspots.py", title="Hot spots and roads", icon=":material/map:"),
+        st.Page("views/severity.py", title="Crash severity", icon=":material/emergency:"),
+    ],
+    "Response": [st.Page("views/response.py", title="Ambulance coverage",
+                         icon=":material/local_hospital:")],
+    "About": [st.Page("views/models.py", title="Models and data", icon=":material/info:")],
+}
+with st.sidebar:
+    st.markdown("### RoadGuard AI")
+    st.caption("Road-safety risk intelligence and emergency response for Lebanon. "
+               "Research prototype built on LOCR crash reports 2016-2019.")
+st.navigation(pages).run()

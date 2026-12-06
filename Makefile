@@ -1,6 +1,6 @@
 .PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory \
 	profile-locr district-week load-db train-baselines context-features train-context \
-	train-severity analytics fetch-ems response
+	train-severity analytics fetch-ems response export-models
 
 install:
 	pip install -e ".[dev,api]"
@@ -12,10 +12,10 @@ lint:
 	ruff check src api dashboard pipelines tests
 
 test:
-	pytest -m "not integration"
+	python -m pytest -m "not integration"
 
 test-integration:
-	pytest -m integration
+	python -m pytest -m integration
 
 db-up:
 	docker compose up -d db
@@ -27,10 +27,10 @@ db-schema:
 	psql "$$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/schema.sql
 
 api:
-	uvicorn api.main:app --reload
+	python -m uvicorn api.main:app --reload
 
 dashboard:
-	streamlit run dashboard/app.py
+	python -m streamlit run dashboard/app.py
 
 inventory:
 	python pipelines/ingest.py --list
@@ -65,3 +65,6 @@ fetch-ems:
 
 response:
 	python pipelines/optimize_response.py
+
+export-models:
+	python pipelines/export_models.py

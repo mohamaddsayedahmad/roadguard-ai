@@ -3,9 +3,13 @@
 **Road-safety risk intelligence and emergency-response research for Lebanon.**
 Geospatial machine learning · predictive analytics · explainable AI · emergency optimisation.
 
-> Status: **Phase 1, Week 1** (research and data foundations). No model results yet.
+> Status: **working research prototype.** District-week risk forecasts (Task A), crash
+> severity (Task B), hot-spot analytics and ambulance base optimisation run end to end on
+> 2016-2019 data, served by a FastAPI service and a Streamlit dashboard.
 > Outputs of this project are research decision-support estimates, not guarantees of
 > future accidents and not instructions for emergency dispatch.
+
+![RoadGuard dashboard: risk forecast by district](docs/images/dashboard/risk.png)
 
 ## Research question
 Can geospatial, temporal, environmental and road-network features, combined with machine
@@ -14,11 +18,15 @@ decisions, when evaluated on held-out time periods and held-out regions?
 
 The project keeps three problems separate:
 
-| Task | Predicts | Unit | Primary metric |
-|---|---|---|---|
-| A. Risk forecasting | accident count / occurrence in a future window | road segment (or coarser, if data require) | Poisson deviance, PR-AUC |
-| B. Severity | P(severity given an accident occurred) | accident | macro F1 |
-| C. Dispatch | best unit and route for an incident | incident | simulated response time |
+| Task | Predicts | Unit (as built) | Primary metric | 2019 test result |
+|---|---|---|---|---|
+| A. Risk forecasting | crash reports in the coming week | caza (26 districts) x week | Poisson deviance | NB GLM 1.24 vs historical mean 1.32 |
+| B. Severity | P(fatal given a casualty crash) | one crash | PR-AUC, Brier, calibration | PR-AUC 0.20 vs base rate 0.08; ECE 0.014 |
+| C. Response | where ambulances should wait; simulated response | demand place, base | severity-weighted demand within 15 min drive | 68% from current bases vs 93% with the same 31 moved |
+
+Road segments were the first choice for Task A, but LOCR gives a place and district for
+each report, not a crash point, so forecasts are per district. See
+[docs/limitations.md](docs/limitations.md).
 
 ## Data
 | Priority | Source | Access | Licence |
@@ -35,19 +43,22 @@ Full details, limitations and what they mean for the plan: [docs/data_inventory.
 software tests, carry `is_synthetic = true`, and a guard blocks them from research data.
 
 ## Quick start
-**On Windows, follow [docs/getting_started_windows.md](docs/getting_started_windows.md)**: step by step, with what works today and what is still a placeholder.
+**On Windows, follow [docs/getting_started_windows.md](docs/getting_started_windows.md)**: step by step, from download to dashboard.
 
 ```bash
 git clone <repo-url> roadguard-ai && cd roadguard-ai
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -e ".[dev,api]"
+pip install -e ".[dev,api,geo,ml,dashboard]"
 cp .env.example .env
-make test                 # unit tests
-make db-up                # PostGIS in Docker; schema loads on first start
+make test                 # unit tests (no data needed)
+# download the raw data and run the pipelines: see the guide, steps 5 and 6
+make export-models        # model artifacts for the app (models/, not committed)
+make response             # ambulance base plans (models/response)
 make api                  # http://localhost:8000/docs
-python pipelines/ingest.py --list
+make dashboard            # http://localhost:8501
 ```
-Full stack: `pip install -e ".[dev,api,geo,db,ml,dashboard,weather]"`.
+Full stack: `pip install -e ".[dev,api,geo,db,ml,dashboard,weather]"`. API reference:
+[docs/api.md](docs/api.md).
 
 ## Repository layout
 ```

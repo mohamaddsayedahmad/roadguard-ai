@@ -67,7 +67,7 @@ def build_crashes(reports: pd.DataFrame, roads_by_caza: pd.DataFrame,
     hour = t.dt.hour + t.dt.minute / 60
     df["hour_sin"], df["hour_cos"] = np.sin(2 * np.pi * hour / 24), np.cos(2 * np.pi * hour / 24)
     df["is_night"] = ((t.dt.hour >= 20) | (t.dt.hour < 6)).astype(float)
-    df["is_weekend"] = t.dt.dayofweek.isin([5, 6]).astype(float)  # Saturday, Sunday
+    df["is_weekend"] = t.dt.day_of_week.isin([5, 6]).astype(float)  # Saturday, Sunday
     df["month_sin"] = np.sin(2 * np.pi * t.dt.month / 12)
     df["month_cos"] = np.cos(2 * np.pi * t.dt.month / 12)
 

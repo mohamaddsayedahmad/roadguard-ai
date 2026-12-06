@@ -1,14 +1,31 @@
-"""RoadGuard AI API. Run with ``uvicorn api.main:app --reload``."""
+"""RoadGuard AI API. Run with ``uvicorn api.main:app --reload``.
 
-from fastapi import FastAPI
+Three separate problems, each with its own model and endpoints:
+risk (Task A, weekly crash counts per district), severity (Task B, fatal vs injury-only
+per crash) and emergency response (Task C, ambulance base plans and dispatch).
+"""
 
-from api.routes import planned, system
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from api.routes import analytics, models, response, risk, severity, system
 from roadguard import __version__
+from roadguard.serving.store import ArtifactMissingError
 
 app = FastAPI(
     title="RoadGuard AI",
     version=__version__,
-    description="Research decision-support API. Outputs are estimates, not dispatch instructions.",
+    description=(
+        "Research decision-support API for road safety in Lebanon, built on LOCR crash "
+        "reports 2016-2019, OSM roads and ERA5-Land weather. Outputs are estimates at "
+        "district level, not dispatch instructions."),
 )
-app.include_router(system.router)
-app.include_router(planned.router)
+
+
+@app.exception_handler(ArtifactMissingError)
+def artifact_missing(_: Request, exc: ArtifactMissingError) -> JSONResponse:
+    return JSONResponse(status_code=503, content={"detail": str(exc), "artifact": exc.name})
+
+
+for r in (system, models, risk, severity, analytics, response):
+    app.include_router(r.router)
