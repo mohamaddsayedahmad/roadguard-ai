@@ -18,7 +18,8 @@ from roadguard.ingestion.registry import load_sources
 
 # Sources a plain HTTP GET can fetch. Others need a token, a licence click, or a manual step.
 DIRECT = {
-    "osm_lebanon", "osm_lebanon_2016", "geoboundaries_lbn_adm2", "locr", "cas_car_accidents",
+    "osm_lebanon", "osm_lebanon_2016", "osm_lebanon_2026", "geoboundaries_lbn_adm2", "locr",
+    "cas_car_accidents",
 }
 
 # Gated Hugging Face datasets: source key -> (repo id, files). Uses the saved HF login;

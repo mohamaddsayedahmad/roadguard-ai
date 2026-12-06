@@ -99,6 +99,28 @@ sources:
     granularity: road geometry and highway class (gis_osm_roads_free_1)
     coverage: network as mapped on 2016-01-01, before the 2016-2019 modelling window
     verified_on: 2026-12-06
+  osm_lebanon_2026:
+    title: OpenStreetMap Lebanon, 2026-11-01 snapshot (Geofabrik free shapefiles)
+    priority: P0
+    owner: OpenStreetMap contributors
+    role: road_network
+    status: verified_public
+    url: https://download.geofabrik.de/asia/lebanon/lebanon-261101-free.shp.zip
+    license: ODbL-1.0 (attribution "(c) OpenStreetMap contributors")
+    granularity: road geometry and highway class; hospitals in the pois layer
+    coverage: current network, used for emergency-response travel times
+    verified_on: 2026-12-06
+  osm_ems_overpass:
+    title: Ambulance, civil-defence and hospital locations in Lebanon (OSM via Overpass API)
+    priority: P0
+    owner: OpenStreetMap contributors
+    role: emergency_response
+    status: verified_public
+    url: https://overpass-api.de/api/interpreter
+    license: ODbL-1.0 (attribution "(c) OpenStreetMap contributors")
+    granularity: point per mapped station or hospital, with name and operator tags
+    coverage: only stations that OSM contributors have mapped; fetched by pipelines/fetch_ems_stations.py
+    verified_on: 2026-12-06
     notes: >
       Used for district road-network features so no feature uses map edits made after
       the start of the training window.
