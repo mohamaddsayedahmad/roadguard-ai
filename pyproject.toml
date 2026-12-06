@@ -50,3 +50,4 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 # The Markdown report template keeps table rows on one line.
 "pipelines/profile_locr.py" = ["E501"]
 "pipelines/train_severity.py" = ["E501"]
+"pipelines/analytics_districts.py" = ["E501"]

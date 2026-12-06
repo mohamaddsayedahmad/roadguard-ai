@@ -1,0 +1,975 @@
+{
+  "districts": [
+    {
+      "caza_code": "10",
+      "caza": "Beirut",
+      "road_km": 398.9562,
+      "reports": 2466,
+      "reports_per_100km_year_eb": 154.2528,
+      "gi_class_reports_per_100km_year_eb": "hot spot (95%)",
+      "casualty_crashes": 1676,
+      "fatal_crashes": 49,
+      "fatal_share_eb": 0.0304,
+      "gi_class_fatal_share_eb": "cold spot (90%)",
+      "junctions_per_road_km": 6.8278,
+      "share_motorway_trunk": 0.0508,
+      "share_primary": 0.2295,
+      "maxspeed_tagged_share": 0.0118
+    },
+    {
+      "caza_code": "21",
+      "caza": "Baabda",
+      "road_km": 935.3883,
+      "reports": 943,
+      "reports_per_100km_year_eb": 25.2029,
+      "gi_class_reports_per_100km_year_eb": "hot spot (99%)",
+      "casualty_crashes": 705,
+      "fatal_crashes": 47,
+      "fatal_share_eb": 0.0675,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 3.6338,
+      "share_motorway_trunk": 0.0657,
+      "share_primary": 0.1004,
+      "maxspeed_tagged_share": 0.0251
+    },
+    {
+      "caza_code": "22",
+      "caza": "Matn",
+      "road_km": 1104.9677,
+      "reports": 2542,
+      "reports_per_100km_year_eb": 57.4878,
+      "gi_class_reports_per_100km_year_eb": "hot spot (95%)",
+      "casualty_crashes": 1391,
+      "fatal_crashes": 79,
+      "fatal_share_eb": 0.0575,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 3.172,
+      "share_motorway_trunk": 0.022,
+      "share_primary": 0.0739,
+      "maxspeed_tagged_share": 0.0097
+    },
+    {
+      "caza_code": "23",
+      "caza": "Chouf",
+      "road_km": 960.2697,
+      "reports": 343,
+      "reports_per_100km_year_eb": 8.9436,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 269,
+      "fatal_crashes": 32,
+      "fatal_share_eb": 0.1147,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.4871,
+      "share_motorway_trunk": 0.0315,
+      "share_primary": 0.1229,
+      "maxspeed_tagged_share": 0.0003
+    },
+    {
+      "caza_code": "24",
+      "caza": "Aley",
+      "road_km": 879.973,
+      "reports": 606,
+      "reports_per_100km_year_eb": 17.2236,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 363,
+      "fatal_crashes": 32,
+      "fatal_share_eb": 0.0877,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 2.2887,
+      "share_motorway_trunk": 0.0545,
+      "share_primary": 0.0962,
+      "maxspeed_tagged_share": 0.0246
+    },
+    {
+      "caza_code": "25",
+      "caza": "Keserwan",
+      "road_km": 896.1219,
+      "reports": 1088,
+      "reports_per_100km_year_eb": 30.3476,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 922,
+      "fatal_crashes": 61,
+      "fatal_share_eb": 0.0668,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 2.445,
+      "share_motorway_trunk": 0.0465,
+      "share_primary": 0.0937,
+      "maxspeed_tagged_share": 0.0427
+    },
+    {
+      "caza_code": "26",
+      "caza": "Jbeil",
+      "road_km": 696.1947,
+      "reports": 463,
+      "reports_per_100km_year_eb": 16.6359,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 375,
+      "fatal_crashes": 49,
+      "fatal_share_eb": 0.1264,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.8515,
+      "share_motorway_trunk": 0.0411,
+      "share_primary": 0.1409,
+      "maxspeed_tagged_share": 0.0382
+    },
+    {
+      "caza_code": "31",
+      "caza": "Tripoli",
+      "road_km": 217.5896,
+      "reports": 570,
+      "reports_per_100km_year_eb": 65.3317,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 554,
+      "fatal_crashes": 29,
+      "fatal_share_eb": 0.0543,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 4.3247,
+      "share_motorway_trunk": 0.0496,
+      "share_primary": 0.0683,
+      "maxspeed_tagged_share": 0.2865
+    },
+    {
+      "caza_code": "32",
+      "caza": "Koura",
+      "road_km": 335.503,
+      "reports": 225,
+      "reports_per_100km_year_eb": 16.7857,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 224,
+      "fatal_crashes": 17,
+      "fatal_share_eb": 0.077,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.6393,
+      "share_motorway_trunk": 0.082,
+      "share_primary": 0.1245,
+      "maxspeed_tagged_share": 0.0909
+    },
+    {
+      "caza_code": "33",
+      "caza": "Zgharta",
+      "road_km": 205.2054,
+      "reports": 181,
+      "reports_per_100km_year_eb": 22.0618,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 176,
+      "fatal_crashes": 9,
+      "fatal_share_eb": 0.0567,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.1598,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.2458,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "34",
+      "caza": "Batroun",
+      "road_km": 518.864,
+      "reports": 443,
+      "reports_per_100km_year_eb": 21.3501,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 304,
+      "fatal_crashes": 34,
+      "fatal_share_eb": 0.1088,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.8521,
+      "share_motorway_trunk": 0.0563,
+      "share_primary": 0.0711,
+      "maxspeed_tagged_share": 0.0566
+    },
+    {
+      "caza_code": "35",
+      "caza": "Akkar",
+      "road_km": 915.6202,
+      "reports": 426,
+      "reports_per_100km_year_eb": 11.6435,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 418,
+      "fatal_crashes": 63,
+      "fatal_share_eb": 0.1453,
+      "gi_class_fatal_share_eb": "hot spot (90%)",
+      "junctions_per_road_km": 1.0769,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.1245,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "36",
+      "caza": "Bcharre",
+      "road_km": 124.5507,
+      "reports": 31,
+      "reports_per_100km_year_eb": 6.3469,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 31,
+      "fatal_crashes": 7,
+      "fatal_share_eb": 0.1485,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.124,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.2632,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "37",
+      "caza": "Minieh-Danniyeh",
+      "road_km": 286.6465,
+      "reports": 159,
+      "reports_per_100km_year_eb": 13.899,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 160,
+      "fatal_crashes": 26,
+      "fatal_share_eb": 0.1477,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.3222,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.0822,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "51",
+      "caza": "Zahle",
+      "road_km": 509.8444,
+      "reports": 624,
+      "reports_per_100km_year_eb": 30.5877,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 614,
+      "fatal_crashes": 93,
+      "fatal_share_eb": 0.1476,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.6534,
+      "share_motorway_trunk": 0.0765,
+      "share_primary": 0.0748,
+      "maxspeed_tagged_share": 0.0522
+    },
+    {
+      "caza_code": "52",
+      "caza": "West Bekaa",
+      "road_km": 415.1174,
+      "reports": 91,
+      "reports_per_100km_year_eb": 5.5194,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 87,
+      "fatal_crashes": 25,
+      "fatal_share_eb": 0.2267,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.1732,
+      "share_motorway_trunk": 0.0034,
+      "share_primary": 0.0361,
+      "maxspeed_tagged_share": 0.0532
+    },
+    {
+      "caza_code": "53",
+      "caza": "Baalbek",
+      "road_km": 1230.4673,
+      "reports": 407,
+      "reports_per_100km_year_eb": 8.2805,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 408,
+      "fatal_crashes": 84,
+      "fatal_share_eb": 0.1957,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.0736,
+      "share_motorway_trunk": 0.0148,
+      "share_primary": 0.1564,
+      "maxspeed_tagged_share": 0.04
+    },
+    {
+      "caza_code": "54",
+      "caza": "Hermel",
+      "road_km": 260.8765,
+      "reports": 45,
+      "reports_per_100km_year_eb": 4.3783,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 42,
+      "fatal_crashes": 11,
+      "fatal_share_eb": 0.1785,
+      "gi_class_fatal_share_eb": "hot spot (99%)",
+      "junctions_per_road_km": 0.4753,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.2079,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "55",
+      "caza": "Rashaya",
+      "road_km": 328.9379,
+      "reports": 44,
+      "reports_per_100km_year_eb": 3.3989,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 47,
+      "fatal_crashes": 8,
+      "fatal_share_eb": 0.1321,
+      "gi_class_fatal_share_eb": "hot spot (95%)",
+      "junctions_per_road_km": 1.0367,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.0907,
+      "maxspeed_tagged_share": 0.0003
+    },
+    {
+      "caza_code": "61",
+      "caza": "Saida",
+      "road_km": 544.6763,
+      "reports": 611,
+      "reports_per_100km_year_eb": 28.0389,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 574,
+      "fatal_crashes": 53,
+      "fatal_share_eb": 0.0918,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.3696,
+      "share_motorway_trunk": 0.1101,
+      "share_primary": 0.1769,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "62",
+      "caza": "Tyre",
+      "road_km": 612.011,
+      "reports": 1062,
+      "reports_per_100km_year_eb": 43.3557,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 1083,
+      "fatal_crashes": 66,
+      "fatal_share_eb": 0.0617,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.1797,
+      "share_motorway_trunk": 0.0029,
+      "share_primary": 0.1477,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "63",
+      "caza": "Jezzine",
+      "road_km": 303.0613,
+      "reports": 61,
+      "reports_per_100km_year_eb": 5.0867,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 58,
+      "fatal_crashes": 6,
+      "fatal_share_eb": 0.0957,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.2308,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.1532,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "71",
+      "caza": "Nabatieh",
+      "road_km": 557.3221,
+      "reports": 450,
+      "reports_per_100km_year_eb": 20.1926,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 430,
+      "fatal_crashes": 25,
+      "fatal_share_eb": 0.0601,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.7369,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.1072,
+      "maxspeed_tagged_share": 0.0209
+    },
+    {
+      "caza_code": "72",
+      "caza": "Bint Jbeil",
+      "road_km": 390.0211,
+      "reports": 134,
+      "reports_per_100km_year_eb": 8.6241,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 130,
+      "fatal_crashes": 13,
+      "fatal_share_eb": 0.0963,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.3615,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.1111,
+      "maxspeed_tagged_share": 0.0064
+    },
+    {
+      "caza_code": "73",
+      "caza": "Marjayoun",
+      "road_km": 425.2801,
+      "reports": 70,
+      "reports_per_100km_year_eb": 4.1558,
+      "gi_class_reports_per_100km_year_eb": "not significant",
+      "casualty_crashes": 71,
+      "fatal_crashes": 7,
+      "fatal_share_eb": 0.0934,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 1.0722,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.1353,
+      "maxspeed_tagged_share": 0.0
+    },
+    {
+      "caza_code": "74",
+      "caza": "Hasbaya",
+      "road_km": 258.9329,
+      "reports": 26,
+      "reports_per_100km_year_eb": 2.5826,
+      "gi_class_reports_per_100km_year_eb": "cold spot (90%)",
+      "casualty_crashes": 27,
+      "fatal_crashes": 4,
+      "fatal_share_eb": 0.1108,
+      "gi_class_fatal_share_eb": "not significant",
+      "junctions_per_road_km": 0.7261,
+      "share_motorway_trunk": 0.0,
+      "share_primary": 0.058,
+      "maxspeed_tagged_share": 0.0
+    }
+  ],
+  "hotspots": {
+    "reports_per_100km_year_eb": {
+      "Beirut": {
+        "z": 3.24,
+        "p": 0.0471,
+        "class": "hot spot (95%)"
+      },
+      "Baabda": {
+        "z": 2.62,
+        "p": 0.0075,
+        "class": "hot spot (99%)"
+      },
+      "Matn": {
+        "z": 2.41,
+        "p": 0.0377,
+        "class": "hot spot (95%)"
+      },
+      "Chouf": {
+        "z": -0.91,
+        "p": 0.3858,
+        "class": "not significant"
+      },
+      "Aley": {
+        "z": -0.55,
+        "p": 0.5855,
+        "class": "not significant"
+      },
+      "Keserwan": {
+        "z": 0.27,
+        "p": 0.7356,
+        "class": "not significant"
+      },
+      "Jbeil": {
+        "z": -0.36,
+        "p": 0.719,
+        "class": "not significant"
+      },
+      "Tripoli": {
+        "z": 0.37,
+        "p": 0.4985,
+        "class": "not significant"
+      },
+      "Koura": {
+        "z": 0.17,
+        "p": 0.8654,
+        "class": "not significant"
+      },
+      "Zgharta": {
+        "z": 0.05,
+        "p": 0.9609,
+        "class": "not significant"
+      },
+      "Batroun": {
+        "z": -0.84,
+        "p": 0.3308,
+        "class": "not significant"
+      },
+      "Akkar": {
+        "z": -0.85,
+        "p": 0.2519,
+        "class": "not significant"
+      },
+      "Bcharre": {
+        "z": -1.1,
+        "p": 0.3014,
+        "class": "not significant"
+      },
+      "Minieh-Danniyeh": {
+        "z": -0.33,
+        "p": 0.7844,
+        "class": "not significant"
+      },
+      "Zahle": {
+        "z": -0.32,
+        "p": 0.7511,
+        "class": "not significant"
+      },
+      "West Bekaa": {
+        "z": -1.38,
+        "p": 0.1424,
+        "class": "not significant"
+      },
+      "Baalbek": {
+        "z": -0.26,
+        "p": 0.8779,
+        "class": "not significant"
+      },
+      "Hermel": {
+        "z": -1.23,
+        "p": 0.1808,
+        "class": "not significant"
+      },
+      "Rashaya": {
+        "z": -0.96,
+        "p": 0.3448,
+        "class": "not significant"
+      },
+      "Saida": {
+        "z": -0.25,
+        "p": 0.7599,
+        "class": "not significant"
+      },
+      "Tyre": {
+        "z": 0.05,
+        "p": 0.9218,
+        "class": "not significant"
+      },
+      "Jezzine": {
+        "z": -1.36,
+        "p": 0.1454,
+        "class": "not significant"
+      },
+      "Nabatieh": {
+        "z": -0.54,
+        "p": 0.602,
+        "class": "not significant"
+      },
+      "Bint Jbeil": {
+        "z": -0.37,
+        "p": 0.7494,
+        "class": "not significant"
+      },
+      "Marjayoun": {
+        "z": -1.3,
+        "p": 0.1473,
+        "class": "not significant"
+      },
+      "Hasbaya": {
+        "z": -1.62,
+        "p": 0.058,
+        "class": "cold spot (90%)"
+      }
+    },
+    "fatal_share_eb": {
+      "Beirut": {
+        "z": -2.11,
+        "p": 0.0545,
+        "class": "cold spot (90%)"
+      },
+      "Baabda": {
+        "z": -1.49,
+        "p": 0.1278,
+        "class": "not significant"
+      },
+      "Matn": {
+        "z": -0.73,
+        "p": 0.4881,
+        "class": "not significant"
+      },
+      "Chouf": {
+        "z": 0.85,
+        "p": 0.3775,
+        "class": "not significant"
+      },
+      "Aley": {
+        "z": 1.13,
+        "p": 0.2341,
+        "class": "not significant"
+      },
+      "Keserwan": {
+        "z": 0.21,
+        "p": 0.8495,
+        "class": "not significant"
+      },
+      "Jbeil": {
+        "z": 0.79,
+        "p": 0.3925,
+        "class": "not significant"
+      },
+      "Tripoli": {
+        "z": -1.04,
+        "p": 0.3542,
+        "class": "not significant"
+      },
+      "Koura": {
+        "z": -0.92,
+        "p": 0.3578,
+        "class": "not significant"
+      },
+      "Zgharta": {
+        "z": -0.52,
+        "p": 0.6347,
+        "class": "not significant"
+      },
+      "Batroun": {
+        "z": 1.26,
+        "p": 0.1869,
+        "class": "not significant"
+      },
+      "Akkar": {
+        "z": 1.92,
+        "p": 0.0528,
+        "class": "hot spot (90%)"
+      },
+      "Bcharre": {
+        "z": 1.51,
+        "p": 0.1314,
+        "class": "not significant"
+      },
+      "Minieh-Danniyeh": {
+        "z": 0.87,
+        "p": 0.3691,
+        "class": "not significant"
+      },
+      "Zahle": {
+        "z": 1.53,
+        "p": 0.1184,
+        "class": "not significant"
+      },
+      "West Bekaa": {
+        "z": 1.53,
+        "p": 0.2004,
+        "class": "not significant"
+      },
+      "Baalbek": {
+        "z": 1.54,
+        "p": 0.1501,
+        "class": "not significant"
+      },
+      "Hermel": {
+        "z": 2.91,
+        "p": 0.0062,
+        "class": "hot spot (99%)"
+      },
+      "Rashaya": {
+        "z": 2.14,
+        "p": 0.028,
+        "class": "hot spot (95%)"
+      },
+      "Saida": {
+        "z": -1.14,
+        "p": 0.2376,
+        "class": "not significant"
+      },
+      "Tyre": {
+        "z": -1.33,
+        "p": 0.1994,
+        "class": "not significant"
+      },
+      "Jezzine": {
+        "z": 0.41,
+        "p": 0.6817,
+        "class": "not significant"
+      },
+      "Nabatieh": {
+        "z": -1.38,
+        "p": 0.1801,
+        "class": "not significant"
+      },
+      "Bint Jbeil": {
+        "z": -1.31,
+        "p": 0.1465,
+        "class": "not significant"
+      },
+      "Marjayoun": {
+        "z": -0.81,
+        "p": 0.4048,
+        "class": "not significant"
+      },
+      "Hasbaya": {
+        "z": 1.28,
+        "p": 0.1747,
+        "class": "not significant"
+      }
+    }
+  },
+  "road_association": {
+    "reports_per_100km_year": {
+      "share_motorway_trunk": {
+        "rho": 0.635,
+        "p": 0.0005
+      },
+      "share_primary": {
+        "rho": -0.051,
+        "p": 0.8048
+      },
+      "share_secondary_tertiary": {
+        "rho": -0.123,
+        "p": 0.5503
+      },
+      "junctions_per_road_km": {
+        "rho": 0.802,
+        "p": 0.0
+      },
+      "road_density_km_per_km2": {
+        "rho": 0.715,
+        "p": 0.0
+      },
+      "maxspeed_tagged_share": {
+        "rho": 0.381,
+        "p": 0.0547
+      },
+      "share_bridge_tunnel": {
+        "rho": 0.586,
+        "p": 0.0016
+      }
+    },
+    "fatal_share_eb": {
+      "share_motorway_trunk": {
+        "rho": -0.278,
+        "p": 0.1685
+      },
+      "share_primary": {
+        "rho": -0.04,
+        "p": 0.8462
+      },
+      "share_secondary_tertiary": {
+        "rho": 0.171,
+        "p": 0.4028
+      },
+      "junctions_per_road_km": {
+        "rho": -0.614,
+        "p": 0.0008
+      },
+      "road_density_km_per_km2": {
+        "rho": -0.785,
+        "p": 0.0
+      },
+      "maxspeed_tagged_share": {
+        "rho": -0.116,
+        "p": 0.5709
+      },
+      "share_bridge_tunnel": {
+        "rho": -0.577,
+        "p": 0.002
+      }
+    }
+  },
+  "road_nb_model": {
+    "alpha": 0.3,
+    "terms": {
+      "share_motorway_trunk": {
+        "irr_per_sd": 1.1722929469346128,
+        "ci95": [
+          0.9151101592462696,
+          1.5017544495020765
+        ],
+        "p": 0.20841058418560565
+      },
+      "share_primary": {
+        "irr_per_sd": 1.2282880163348924,
+        "ci95": [
+          0.9520129522123624,
+          1.5847383668109654
+        ],
+        "p": 0.1137212471394762
+      },
+      "junctions_per_road_km": {
+        "irr_per_sd": 3.4323207482959055,
+        "ci95": [
+          1.578388727787065,
+          7.463830368137218
+        ],
+        "p": 0.0018615058706438912
+      },
+      "road_density_km_per_km2": {
+        "irr_per_sd": 0.5332888359893287,
+        "ci95": [
+          0.24889322477687895,
+          1.1426465418888023
+        ],
+        "p": 0.10587927637841398
+      }
+    }
+  },
+  "risk_model_irr": {
+    "lag_1": {
+      "irr_per_sd": 1.0744435502227188,
+      "ci95": [
+        1.0209313917603244,
+        1.1307605505446303
+      ]
+    },
+    "lag_2": {
+      "irr_per_sd": 1.0233075534722007,
+      "ci95": [
+        0.9723532464961174,
+        1.0769320231785149
+      ]
+    },
+    "lag_4": {
+      "irr_per_sd": 0.9899817412520392,
+      "ci95": [
+        0.9403718549846544,
+        1.0422088270904417
+      ]
+    },
+    "roll_mean_4": {
+      "irr_per_sd": 1.151799466875785,
+      "ci95": [
+        1.0097037656901324,
+        1.3138923087887893
+      ]
+    },
+    "roll_mean_13": {
+      "irr_per_sd": 1.2400127048965228,
+      "ci95": [
+        1.1012835942059291,
+        1.3962175741058656
+      ]
+    },
+    "roll_mean_52": {
+      "irr_per_sd": 2.3823290372377985,
+      "ci95": [
+        2.1168503423285245,
+        2.6811019788122405
+      ]
+    },
+    "national_lag_1": {
+      "irr_per_sd": 1.1889371136210063,
+      "ci95": [
+        1.1383600806473602,
+        1.2417612706004086
+      ]
+    },
+    "national_roll_mean_4": {
+      "irr_per_sd": 0.9011253705362023,
+      "ci95": [
+        0.8624914802609827,
+        0.9414898025175803
+      ]
+    },
+    "caza_share_hist": {
+      "irr_per_sd": 0.7465486215413374,
+      "ci95": [
+        0.7099003882695909,
+        0.7850888005341085
+      ]
+    },
+    "woy_sin": {
+      "irr_per_sd": 1.0400008413772857,
+      "ci95": [
+        1.018620410780619,
+        1.0618300385681232
+      ]
+    },
+    "woy_cos": {
+      "irr_per_sd": 0.9827706499726776,
+      "ci95": [
+        0.9622293273245937,
+        1.003750481325652
+      ]
+    },
+    "woy_sin2": {
+      "irr_per_sd": 1.023657782078656,
+      "ci95": [
+        1.0030113787907036,
+        1.044729179516967
+      ]
+    },
+    "woy_cos2": {
+      "irr_per_sd": 0.9906597938049654,
+      "ci95": [
+        0.9708170721437139,
+        1.0109080847688419
+      ]
+    },
+    "log_road_km_total": {
+      "irr_per_sd": 1.0940262427913452,
+      "ci95": [
+        1.0578687921140888,
+        1.1314195378844913
+      ]
+    },
+    "road_density_km_per_km2": {
+      "irr_per_sd": 1.0284384802519047,
+      "ci95": [
+        1.0021686535109569,
+        1.0553969174324043
+      ]
+    },
+    "major_road_share": {
+      "irr_per_sd": 1.0039531742290293,
+      "ci95": [
+        0.9765703963684937,
+        1.0321037580010972
+      ]
+    }
+  },
+  "severity_shap": {
+    "mean_abs_shap": {
+      "caza_code": 0.4762,
+      "category_group": 0.3851,
+      "hour_sin": 0.2271,
+      "mentions_road": 0.1978,
+      "source_acc": 0.1131,
+      "hour_cos": 0.0972,
+      "log_precip_mm_day": 0.0748,
+      "month_cos": 0.0527,
+      "t2m_c_day": 0.0424,
+      "n_cars": 0.0279,
+      "log_road_density": 0.0203,
+      "mentions_highway": 0.0189,
+      "month_sin": 0.0156,
+      "n_bikes": 0.0055,
+      "major_road_share": 0.0054,
+      "n_trucks": 0.0037,
+      "type_not_detected": 0.0027,
+      "is_weekend": 0.0024,
+      "is_night": 0.0011,
+      "rain_day": 0.0,
+      "has_pedestrian": 0.0,
+      "has_barrier": 0.0
+    },
+    "category_group_mean_shap": {
+      "truck_motorcycle": 1.132,
+      "pedestrian": 0.78,
+      "truck": 0.248,
+      "other": 0.003,
+      "single_vehicle": -0.184,
+      "motorcycle": -0.306,
+      "vehicle_vehicle": -0.431
+    },
+    "caza_mean_shap": {
+      "West Bekaa": 1.794,
+      "Hermel": 1.285,
+      "Bcharre": 1.205,
+      "Hasbaya": 1.171,
+      "Baalbek": 1.095,
+      "Rashaya": 0.923,
+      "Zahle": 0.849,
+      "Minieh-Danniyeh": 0.84,
+      "Batroun": 0.697,
+      "Akkar": 0.692,
+      "Jbeil": 0.646,
+      "Chouf": 0.584,
+      "Marjayoun": 0.475,
+      "Bint Jbeil": 0.452,
+      "Saida": 0.413,
+      "Aley": 0.231,
+      "Jezzine": 0.158,
+      "Tyre": 0.022,
+      "Baabda": 0.0,
+      "Keserwan": -0.105,
+      "Nabatieh": -0.175,
+      "Koura": -0.266,
+      "Tripoli": -0.432,
+      "Matn": -0.436,
+      "Zgharta": -0.546,
+      "Beirut": -0.7
+    },
+    "post_hour_block_mean_shap": {
+      "00-03h": 0.335,
+      "03-06h": 0.793,
+      "06-09h": 0.423,
+      "09-12h": 0.242,
+      "12-15h": -0.08,
+      "15-18h": -0.23,
+      "18-21h": -0.101,
+      "21-24h": -0.06
+    },
+    "n_explained": 1000,
+    "additivity_gap": 0.001918140802544599
+  },
+  "maxspeed_tagged_share_national": 0.02514842421353689
+}
