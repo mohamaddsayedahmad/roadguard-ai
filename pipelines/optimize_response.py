@@ -38,6 +38,7 @@ from roadguard.geospatial.districts import load_districts, load_osm_roads  # noq
 from roadguard.ingestion.cas import tidy_monthly  # noqa: E402
 from roadguard.ingestion.download import latest_download  # noqa: E402
 from roadguard.ingestion.ems import parse_overpass  # noqa: E402
+from roadguard.ingestion.locr import CAZA_CODES  # noqa: E402
 from roadguard.models.risk.baselines import NegativeBinomialGLM  # noqa: E402
 from roadguard.optimization.dispatch import DispatchParams, sample_calls, simulate  # noqa: E402
 from roadguard.optimization.location import mclp, p_median  # noqa: E402
@@ -187,6 +188,8 @@ def main(argv: list[str] | None = None) -> int:
                  "mean_utilisation"], map(float, m), strict=True))
 
     draw_map(pl, cand_nodes, g, plans, bases, sev)
+    export_artifacts(res, pl, cand_nodes, current, g, plans, bases, t, d2h, nearest_h, h2c,
+                     hour_profile)
     out = REPO_ROOT / "reports" / "experiments"
     (out / "response_bases.json").write_text(json.dumps(res, indent=2, default=str),
                                              encoding="utf-8")
@@ -196,6 +199,53 @@ def main(argv: list[str] | None = None) -> int:
     for k, v in res["simulation"].items():
         print(k, {a: round(b, 3) for a, b in v.items()})
     return 0
+
+
+PLAN_IDS = ["current", "relocate_pmedian", "relocate_max_coverage", "expand_to_lrc",
+            "redesign_pmedian"]
+
+
+def export_artifacts(res, pl, cand_nodes, current, g, plans, bases, t, d2h, nearest_h, h2c,
+                     hour_profile) -> None:
+    """Matrices, plans and demand for the API and dashboard (models/response/)."""
+    import subprocess
+    from datetime import UTC, datetime
+
+    from pyproj import Transformer
+
+    from roadguard.serving.store import models_dir
+
+    out = models_dir() / "response"
+    out.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out / "matrices.npz", base_to_demand=t.astype(np.float32),
+                        demand_to_hospital=d2h.min(axis=0).astype(np.float32),
+                        nearest_hospital=nearest_h, hospital_to_candidate=h2c.astype(np.float32),
+                        hour_profile=hour_profile)
+    lon, lat = Transformer.from_crs(32636, 4326, always_xy=True).transform(
+        g.xy[cand_nodes, 0], g.xy[cand_nodes, 1])
+    by_node = bases.drop_duplicates("node").set_index("node")
+    cands = [{"lon": float(x), "lat": float(y),
+              "name": str(by_node["name"].get(n, "")) if n in by_node.index else "",
+              "provider": str(by_node["provider"].get(n, "")) if n in by_node.index
+              else "candidate site"} for x, y, n in zip(lon, lat, cand_nodes, strict=True)]
+    labels = list(plans)
+    plan_json = {pid: {"label": lab, "sites": [int(i) for i in plans[lab]],
+                       "coverage": res["static"][lab]["severity"]}
+                 for pid, lab in zip(PLAN_IDS, labels, strict=True)}
+    (out / "plans.json").write_text(json.dumps({"candidates": cands, "plans": plan_json},
+                                               ensure_ascii=False), encoding="utf-8")
+    pl[["id_loc", "name", "caza_code", "lon", "lat", "crashes", "risk_weight",
+        "severity_weight"]].assign(caza=lambda d: d["caza_code"].map(CAZA_CODES)).to_parquet(
+        out / "demand.parquet", index=False)
+    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
+                         text=True, cwd=REPO_ROOT).stdout.strip()
+    meta = {"name": "response", "version": f"{datetime.now(UTC):%Y%m%d}-{sha}",
+            "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "description": "Ambulance base plans, drive-time matrices and crash demand",
+            "road_network": "OSM Lebanon 2026-11-01", "assumptions": res["assumptions"],
+            "counts": res["counts"], "report": "reports/experiments/response_bases.md"}
+    (out / "metadata.json").write_text(json.dumps(meta, indent=2, default=str),
+                                       encoding="utf-8")
 
 
 def draw_map(pl, cand_nodes, g, plans, bases, sev) -> None:

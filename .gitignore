@@ -44,3 +44,7 @@ mlartifacts/
 Thumbs.db
 .vscode/
 .idea/
+
+# Exported model artifacts (rebuild with make export-models and make response)
+models/*
+!models/.gitkeep

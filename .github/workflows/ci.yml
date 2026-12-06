@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev,api]" statsmodels scikit-learn
+      - run: pip install -e ".[dev,api]"
       - run: ruff check src api dashboard pipelines tests
       - run: pytest -m "not integration" --cov=roadguard
 
@@ -38,4 +38,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev,db]"
-      - run: pytest -m integration
+      - run: pytest -m integration tests/integration
