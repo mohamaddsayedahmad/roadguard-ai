@@ -5,8 +5,9 @@ import json
 import numpy as np
 import pytest
 
-from roadguard.optimization.dispatch import DispatchParams, simulate
-from roadguard.optimization.location import mclp, p_median
+pytest.importorskip("scipy")
+from roadguard.optimization.dispatch import DispatchParams, simulate  # noqa: E402
+from roadguard.optimization.location import mclp, p_median  # noqa: E402
 
 
 def line_costs():

@@ -7,13 +7,13 @@ toy response plan set. The tests check wiring, schemas and error handling, not a
 
 import json
 
-import joblib
 import numpy as np
 import pandas as pd
 import pytest
 
-pytest.importorskip("sklearn")
-pytest.importorskip("statsmodels")
+for _mod in ("fastapi", "joblib", "pyarrow", "scipy", "sklearn", "statsmodels"):
+    pytest.importorskip(_mod)
+import joblib  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from api.deps import store  # noqa: E402

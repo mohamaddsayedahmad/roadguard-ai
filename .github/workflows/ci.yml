@@ -38,4 +38,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev,db]"
-      - run: pytest -m integration
+      - run: pytest -m integration tests/integration
