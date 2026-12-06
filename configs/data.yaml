@@ -42,7 +42,8 @@ sources:
     verified_on: 2026-12-05
     notes: >
       Hugging Face requires accepting conditions and sharing contact info (set HF_TOKEN).
-      The GitHub mirror stores files with Git LFS. Velocity is m/s; coordinates are (lon, lat).
+      The GitHub mirror stores files with Git LFS. Velocity is documented as m/s
+      but the values are km/h (max 120, median 42). Coordinates are (lon, lat).
       Data ends in 2019, so it cannot describe current traffic.
 
   cas_car_accidents:
@@ -125,7 +126,10 @@ sources:
     granularity: 0.1 degree grid (about 9 km), hourly, 1950 to about 5 days ago
     coverage: Lebanon bounding box N 34.7, W 35.1, S 33.0, E 36.7
     verified_on: 2026-12-05
-    notes: Needs a free CDS account, accepting the dataset licence, and an API key (CDSAPI_KEY).
+    notes: >
+      Needs a free CDS account, accepting the dataset licence, and an API key in
+      %USERPROFILE%\.cdsapirc. pipelines/fetch_era5.py uses the hourly point time-series
+      product (reanalysis-era5-land-timeseries, CSV), one land grid point per caza.
 
   who_road_safety_profile:
     title: WHO Global Status Report on Road Safety 2023, Lebanon profile

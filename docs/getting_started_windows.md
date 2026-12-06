@@ -7,7 +7,7 @@ This walks through everything that works today (Week 1). Commands are for **Powe
 
 | Part | Status |
 |---|---|
-| Unit tests (22) and database schema test | Work |
+| Unit tests (24) and database schema test | Work |
 | PostGIS database with all tables from blueprint 4.1 | Works (empty: no data loaded yet) |
 | API `GET /health`, `GET /sources` | Work |
 | API `/predict/risk`, `/predict/severity`, `/risk-map`, `/roads`, `/explain`, `/dispatch/simulate`, `/models` | Placeholders: answer **501 Not implemented** until the models exist |
@@ -53,7 +53,7 @@ Every new PowerShell window needs `cd $HOME\Documents\roadguard-ai` and `.\.venv
 ```powershell
 pytest -m "not integration"
 ```
-Expected: `22 passed, 1 deselected`.
+Expected: `24 passed, 1 deselected`.
 
 ## 4. Start the database
 ```powershell
@@ -117,6 +117,20 @@ python pipelines/profile_locr.py          # reports/research/locr_profile.md
 python pipelines/build_district_week.py   # data/processed/district_week.parquet
 python pipelines/train_risk_baselines.py  # reports/experiments/risk_baselines_district_week.md
 python pipelines/load_db.py               # loads roads, LOCR and CAS into PostGIS (uses .env)
+```
+
+### Weather and traffic (needs your own accounts)
+- **Tari'ak (Hugging Face):** accept the dataset's conditions on its Hugging Face page, then
+  sign in once in PowerShell with `.venv\Scripts\hf.exe auth login` (paste the token there,
+  never into a file in this repo). Then `python pipelines/ingest.py --source tariak`.
+- **ERA5-Land (Copernicus):** accept the ERA5-Land licence on the CDS site and save your key
+  in `%USERPROFILE%\.cdsapirc` (two lines: `url: https://cds.climate.copernicus.eu/api` and
+  `key: <your key>`). Then `python pipelines/fetch_era5.py` (one CSV time series per caza;
+  about an hour).
+
+```powershell
+python pipelines/build_context_features.py  # weather and traffic features per caza-week
+python pipelines/train_risk_context.py      # reports/experiments/risk_context_features.md
 ```
 
 ## 9. Stop everything

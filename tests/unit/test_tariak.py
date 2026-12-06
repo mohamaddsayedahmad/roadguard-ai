@@ -22,7 +22,7 @@ def test_parse_coordinates_lon_first():
 
 def test_clean_velocities_units_and_flags():
     df = clean_velocities(_raw())
-    assert df.loc[0, "speed_kmh"] == 36.0            # m/s -> km/h
+    assert df.loc[0, "speed_kmh"] == 10.0            # published values are km/h
     assert pd.isna(df.loc[1, "course_deg"])           # negative course is invalid
     assert str(df["observed_at"].dt.tz) == "Asia/Beirut"
     assert df["qc_ok"].tolist() == [True, False, False]  # outside Lebanon; bad date + speed

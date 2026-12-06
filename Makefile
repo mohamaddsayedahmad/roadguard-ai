@@ -1,4 +1,4 @@
-.PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory \n	profile-locr district-week load-db train-baselines
+.PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory \n	profile-locr district-week load-db train-baselines context-features train-context
 
 install:
 	pip install -e ".[dev,api]"
@@ -44,3 +44,9 @@ load-db:
 
 train-baselines:
 	python pipelines/train_risk_baselines.py
+
+context-features:
+	python pipelines/build_context_features.py
+
+train-context:
+	python pipelines/train_risk_context.py

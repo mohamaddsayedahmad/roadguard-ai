@@ -1,7 +1,11 @@
 """Loader for the Tari'ak Lebanon traffic dataset (ODbL-1.0, attribute tari2ak.com).
 
 Schema (datapackage.json): Date, Time (Asia/Beirut), "Coordinate (Lon, Lat)",
-Course (deg, negative = invalid), Velocity (m/s), StreetID (OSM way id).
+Course (deg, negative = invalid), Velocity, StreetID (OSM way id).
+
+Velocity units: the README says m/s, but the published values are km/h. They top out at
+exactly 120 with median 42 and 90th percentile 84; read as m/s, 29% of all points would
+exceed 216 km/h. So no conversion is applied (checked 2026-12-06 on HF revision a237763).
 """
 
 from __future__ import annotations
@@ -35,7 +39,7 @@ def clean_velocities(raw: pd.DataFrame) -> pd.DataFrame:
     df[["lon", "lat"]] = parse_coordinates(raw[COORD_COL])
     course = pd.to_numeric(raw.get("Course"), errors="coerce")
     df["course_deg"] = course.where(course >= 0)
-    df["speed_kmh"] = pd.to_numeric(raw["Velocity"], errors="coerce") * 3.6
+    df["speed_kmh"] = pd.to_numeric(raw["Velocity"], errors="coerce")  # already km/h
     street_col = "StreetID" if "StreetID" in raw else "Street ID"
     df["osm_way_id"] = raw[street_col].astype("string")
 
@@ -49,6 +53,12 @@ def clean_velocities(raw: pd.DataFrame) -> pd.DataFrame:
 
 def load_velocities(path: Path, nrows: int | None = None) -> pd.DataFrame:
     raw = pd.read_csv(path, nrows=nrows, skipinitialspace=True)
+    # The published header has a tab inside "Coordinate	 (Lon, Lat)" and calls the street
+    # column "OSM ID" (values like "way/262256295"); normalise both.
+    raw.columns = [" ".join(str(c).split()) for c in raw.columns]
+    raw = raw.rename(columns={"OSM ID": "StreetID"})
+    if "StreetID" in raw:
+        raw["StreetID"] = raw["StreetID"].astype(str).str.removeprefix("way/")
     return clean_velocities(raw)
 
 
