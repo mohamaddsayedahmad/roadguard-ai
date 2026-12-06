@@ -16,7 +16,8 @@ from roadguard.config import REPO_ROOT  # noqa: E402
 from roadguard.serving.store import MODELS, ArtifactStore, models_dir  # noqa: E402
 
 APP = REPO_ROOT / "dashboard" / "app.py"
-PAGES = ["overview", "risk", "hotspots", "severity", "response", "models"]
+PAGES = ["overview", "assistant", "risk", "hotspots", "severity", "dispatch", "response",
+         "models"]
 
 
 def render(page: str) -> AppTest:
@@ -37,8 +38,12 @@ def test_page_without_artifacts_explains_what_to_run(page, tmp_path, monkeypatch
         assert any("export_models.py" in c.value for c in at.code)
 
 
-@pytest.mark.skipif(not all(ArtifactStore(models_dir()).available().values()),
-                    reason="model artifacts not built on this machine")
+def _built() -> bool:
+    s = ArtifactStore(models_dir())
+    return all(s.available().values()) and s.has_layers()
+
+
+@pytest.mark.skipif(not _built(), reason="model artifacts not built on this machine")
 @pytest.mark.parametrize("page", PAGES)
 def test_page_with_real_artifacts(page, monkeypatch):
     monkeypatch.setenv("ROADGUARD_MODELS_DIR", str(models_dir()))

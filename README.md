@@ -9,7 +9,9 @@ Geospatial machine learning · predictive analytics · explainable AI · emergen
 > Outputs of this project are research decision-support estimates, not guarantees of
 > future accidents and not instructions for emergency dispatch.
 
-![RoadGuard dashboard: risk forecast by district](docs/images/dashboard/risk.png)
+![RoadGuard command map: crash reports binned into hexagons, top risk zones and the 2016-2019 timeline](docs/images/dashboard/overview.png)
+
+![Dispatch replay: simulated ambulance route from the nearest base to the crash place and on to hospital](docs/images/dashboard/dispatch.png)
 
 ## Research question
 Can geospatial, temporal, environmental and road-network features, combined with machine
@@ -54,6 +56,7 @@ make test                 # unit tests (no data needed)
 # download the raw data and run the pipelines: see the guide, steps 5 and 6
 make export-models        # model artifacts for the app (models/, not committed)
 make response             # ambulance base plans (models/response)
+make layers               # map layers and dispatch routes for the dashboard (models/layers)
 make api                  # http://localhost:8000/docs
 make dashboard            # http://localhost:8501
 ```

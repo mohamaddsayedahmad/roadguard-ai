@@ -7,7 +7,7 @@ from roadguard.serving import risk
 
 page_header("Risk forecast",
             "Expected crash reports per district for a chosen week, using only what was "
-            "known the week before.")
+            "known the week before.", badge="RoadGuard Intelligence · Task A")
 s = require("risk")
 meta = s.metadata("risk")
 weeks = risk.weeks(s)
@@ -50,7 +50,8 @@ names = dict(zip(f["caza"], f["caza_code"], strict=True))
 pick = st.selectbox("District", sorted(names), index=sorted(names).index("Beirut"))
 h = risk.caza_history(s, names[pick])
 fig = go.Figure()
-fig.add_vrect(x0=pd.Timestamp(meta["train_end"]), x1=h["week"].max(), fillcolor="#F4F6F8",
+fig.add_vrect(x0=pd.Timestamp(meta["train_end"]), x1=h["week"].max(),
+              fillcolor="rgba(61,139,253,0.10)",
               line_width=0,
               annotation_text="out-of-sample (2019)", annotation_position="top left")
 fig.add_trace(go.Bar(x=h["week"], y=h["observed"], name="observed reports",

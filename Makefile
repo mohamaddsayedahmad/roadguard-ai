@@ -1,6 +1,6 @@
 .PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory \
 	profile-locr district-week load-db train-baselines context-features train-context \
-	train-severity analytics fetch-ems response export-models spatial-holdout \
+	train-severity analytics fetch-ems response export-models layers spatial-holdout \
 	report-figures report-pdf
 
 install:
@@ -69,6 +69,9 @@ response:
 
 export-models:
 	python pipelines/export_models.py
+
+layers:
+	python pipelines/export_dashboard_layers.py
 
 spatial-holdout:
 	python pipelines/evaluate_spatial_holdout.py

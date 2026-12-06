@@ -4,11 +4,52 @@ from components.ui import caveat, disclaimer, page_header, store
 
 from roadguard.ingestion.registry import load_sources
 
+NODE = 'shape=box style="rounded,filled" fillcolor="#131C2E" color="#22304A" fontcolor="#E6EAF0"'
+PIPELINE = f"""
+digraph G {{
+  graph [rankdir=LR bgcolor="transparent" nodesep=0.25 ranksep=0.45 fontname="Helvetica"
+         fontcolor="#93A1B5" fontsize=11];
+  node [{NODE} fontname="Helvetica" fontsize=11 margin="0.15,0.07"];
+  edge [color="#5B6B85" arrowsize=0.6];
+  subgraph cluster_data {{ label="1  Data" color="#22304A" style=rounded;
+    locr [label="LOCR crash reports
+2016-2019"]; isf [label="ISF national totals"];
+    osm [label="OpenStreetMap
+roads 2016 / 2026, EMS"]; era [label="ERA5-Land weather"]; }}
+  subgraph cluster_prep {{ label="2  Preprocessing" color="#22304A" style=rounded;
+    ingest [label="Checksummed ingestion
+schema checks, dedup"];
+    feat [label="Features: district-week panel,
+crash records, road profile, drive-time graph"]; }}
+  subgraph cluster_model {{ label="3  Modelling" color="#22304A" style=rounded;
+    a [label="Task A  Risk
+negative binomial GLM" color="#F4623A"];
+    b [label="Task B  Severity
+logistic regression" color="#F2B33D"];
+    c [label="Task C  Response
+MILP siting + dispatch sim" color="#00B894"];
+    hot [label="Hot-spot mapping
+EB rates, Getis-Ord Gi*"]; }}
+  subgraph cluster_eval {{ label="4  Evaluation" color="#22304A" style=rounded;
+    ev [label="2019 hold-out, region hold-out,
+calibration, SHAP, congestion"]; }}
+  subgraph cluster_dep {{ label="5  Deployment" color="#22304A" style=rounded;
+    art [label="Versioned artifacts"]; api [label="FastAPI"]; dash [label="This dashboard"]; }}
+  {{locr isf osm era}} -> ingest -> feat;
+  feat -> {{a b c hot}}; {{a b c hot}} -> ev -> art -> {{api dash}};
+}}
+"""
+
 page_header("Models and data", "What each model is, how it was tested, and where the data "
-            "comes from.")
+            "comes from.", badge="About · pipeline")
 caveat(disclaimer())
 s = store()
 avail = s.available()
+
+st.subheader("Pipeline")
+st.graphviz_chart(PIPELINE, width="stretch")
+st.caption("Three separate problems share one data foundation. Each model is trained on "
+           "2016-2018 and tested on 2019; Task A is also tested with whole regions held out.")
 TEXT = {
     "risk": ("Weekly crash reports per district",
              "Negative binomial GLM on count history, season and the 2016 road network. "
