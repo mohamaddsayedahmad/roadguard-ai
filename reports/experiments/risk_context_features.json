@@ -1,0 +1,282 @@
+{
+  "val": {
+    "poisson_glm | baseline": {
+      "mae": 1.5844383326746279,
+      "rmse": 2.465629080997471,
+      "poisson_deviance": 1.3942488094119994,
+      "pr_auc": 0.9466932094511922,
+      "brier": 0.12170798857068961,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.684875865604895
+    },
+    "poisson_glm | + weather, previous week": {
+      "mae": 1.654458434442059,
+      "rmse": 2.6509169997463222,
+      "poisson_deviance": 1.4585704442713334,
+      "pr_auc": 0.945475192606299,
+      "brier": 0.12252603849840263,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.802336228624711
+    },
+    "poisson_glm | + traffic": {
+      "mae": 1.5735261018507123,
+      "rmse": 2.450550434302815,
+      "poisson_deviance": 1.3841823604659738,
+      "pr_auc": 0.9464995759047625,
+      "brier": 0.12084978341132532,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.6640658251496907
+    },
+    "poisson_glm | + weather prev + traffic": {
+      "mae": 1.6350802276398793,
+      "rmse": 2.616961542753985,
+      "poisson_deviance": 1.4403439367333881,
+      "pr_auc": 0.9455846428486097,
+      "brier": 0.12155746334273683,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.7667452914547797
+    },
+    "poisson_glm | + weather, same week (forecast proxy)": {
+      "mae": 1.5674770523946453,
+      "rmse": 2.4398223052683017,
+      "poisson_deviance": 1.3844804485789735,
+      "pr_auc": 0.947133240807519,
+      "brier": 0.12124949846570675,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.6683201841273587
+    },
+    "negative_binomial | baseline": {
+      "mae": 1.6241495336051806,
+      "rmse": 2.5619978829387424,
+      "poisson_deviance": 1.4238057028620352,
+      "pr_auc": 0.9464952147404964,
+      "brier": 0.12056516216037486,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.7515460316539806
+    },
+    "negative_binomial | + weather, previous week": {
+      "mae": 1.6956022567073994,
+      "rmse": 2.758448770477988,
+      "poisson_deviance": 1.4925063894535477,
+      "pr_auc": 0.945287219678494,
+      "brier": 0.1213024727555774,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.872049952092508
+    },
+    "negative_binomial | + traffic": {
+      "mae": 1.6101651191879134,
+      "rmse": 2.5409511455803853,
+      "poisson_deviance": 1.4113278940032614,
+      "pr_auc": 0.9462875658976349,
+      "brier": 0.12007790059431817,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.726496540805139
+    },
+    "negative_binomial | + weather prev + traffic": {
+      "mae": 1.674729852787727,
+      "rmse": 2.7195701224861955,
+      "poisson_deviance": 1.472018638552099,
+      "pr_auc": 0.9453740669023609,
+      "brier": 0.1206967359414871,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.8346401623307447
+    },
+    "negative_binomial | + weather, same week (forecast proxy)": {
+      "mae": 1.6034524920713833,
+      "rmse": 2.5339655474701774,
+      "poisson_deviance": 1.4129114033760368,
+      "pr_auc": 0.9469522927017007,
+      "brier": 0.1201511115051862,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.731401143243421
+    }
+  },
+  "test": {
+    "poisson_glm | baseline": {
+      "mae": 1.3389578280937526,
+      "rmse": 1.9662431053780998,
+      "poisson_deviance": 1.238751177902156,
+      "pr_auc": 0.9479676900321532,
+      "brier": 0.11819900967305741,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.99383413631494
+    },
+    "poisson_glm | + weather, previous week": {
+      "mae": 1.3379241756597215,
+      "rmse": 1.9645121821946037,
+      "poisson_deviance": 1.2382813983196774,
+      "pr_auc": 0.9484113116464638,
+      "brier": 0.1180315275668055,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.993489333005123
+    },
+    "poisson_glm | + traffic": {
+      "mae": 1.3348532149438537,
+      "rmse": 1.9454785121929963,
+      "poisson_deviance": 1.248058775274782,
+      "pr_auc": 0.9471107937788379,
+      "brier": 0.11732280647268925,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.933398243465871
+    },
+    "poisson_glm | + weather prev + traffic": {
+      "mae": 1.334578847693064,
+      "rmse": 1.9448946588765068,
+      "poisson_deviance": 1.2481426522884054,
+      "pr_auc": 0.9476380388776003,
+      "brier": 0.1172082772978933,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.9339545075869577
+    },
+    "poisson_glm | + weather, same week (forecast proxy)": {
+      "mae": 1.3331100009503858,
+      "rmse": 1.9472375706733813,
+      "poisson_deviance": 1.222913947701314,
+      "pr_auc": 0.9490927742927804,
+      "brier": 0.11732655982557122,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.9759464186831814
+    },
+    "negative_binomial | baseline": {
+      "mae": 1.3425082571959488,
+      "rmse": 1.9942124743276957,
+      "poisson_deviance": 1.2405897877441856,
+      "pr_auc": 0.9480922783376724,
+      "brier": 0.11729528698937794,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 3.0275207326749674
+    },
+    "negative_binomial | + weather, previous week": {
+      "mae": 1.3492502208921242,
+      "rmse": 2.0005676371794445,
+      "poisson_deviance": 1.2439131551158789,
+      "pr_auc": 0.9485029382494998,
+      "brier": 0.11715286153610704,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 3.0328498189071413
+    },
+    "negative_binomial | + traffic": {
+      "mae": 1.338551140469206,
+      "rmse": 1.968509030680146,
+      "poisson_deviance": 1.2469995298746852,
+      "pr_auc": 0.9474249263903827,
+      "brier": 0.11676803999218342,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.9718344637361223
+    },
+    "negative_binomial | + weather prev + traffic": {
+      "mae": 1.343222803408515,
+      "rmse": 1.9736489778926671,
+      "poisson_deviance": 1.2500576334202746,
+      "pr_auc": 0.9479181429731867,
+      "brier": 0.11664788780708349,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.97594439139827
+    },
+    "negative_binomial | + weather, same week (forecast proxy)": {
+      "mae": 1.3411549873850896,
+      "rmse": 1.977448854342581,
+      "poisson_deviance": 1.2265164749585382,
+      "pr_auc": 0.9492453818110553,
+      "brier": 0.11655767936621744,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 3.0080454847823384
+    }
+  },
+  "test_vs_baseline": {
+    "poisson_glm | + weather, previous week": {
+      "mean_diff": -0.00046977958247853093,
+      "ci95": [
+        -0.008799458292887542,
+        0.007865936992585977
+      ]
+    },
+    "poisson_glm | + traffic": {
+      "mean_diff": 0.00930759737262615,
+      "ci95": [
+        -0.006939134214608617,
+        0.027877151354933745
+      ]
+    },
+    "poisson_glm | + weather prev + traffic": {
+      "mean_diff": 0.009391474386249559,
+      "ci95": [
+        -0.010091461542171267,
+        0.029594961586537218
+      ]
+    },
+    "poisson_glm | + weather, same week (forecast proxy)": {
+      "mean_diff": -0.015837230200841983,
+      "ci95": [
+        -0.029410888265746525,
+        -0.0035026331778110977
+      ]
+    },
+    "negative_binomial | + weather, previous week": {
+      "mean_diff": 0.0033233673716934237,
+      "ci95": [
+        -0.005879229482861042,
+        0.013453885697602011
+      ]
+    },
+    "negative_binomial | + traffic": {
+      "mean_diff": 0.006409742130499578,
+      "ci95": [
+        -0.009332994654431426,
+        0.02392193446958168
+      ]
+    },
+    "negative_binomial | + weather prev + traffic": {
+      "mean_diff": 0.009467845676089057,
+      "ci95": [
+        -0.009625657208264748,
+        0.02787603741024415
+      ]
+    },
+    "negative_binomial | + weather, same week (forecast proxy)": {
+      "mean_diff": -0.014073312785647196,
+      "ci95": [
+        -0.027366521985099555,
+        -0.0018682659055244547
+      ]
+    }
+  },
+  "nb_same_week_weather_coefs": {
+    "log_precip_mm_same_week": {
+      "coef": -0.017604780912773375,
+      "se": 0.031191639028106215
+    },
+    "rain_days_same_week": {
+      "coef": -0.030134576940884197,
+      "se": 0.02851566023917973
+    },
+    "t2m_c_same_week": {
+      "coef": 0.05415074357074031,
+      "se": 0.0339669231425517
+    },
+    "first_rain_same_week": {
+      "coef": 0.015227803929259038,
+      "se": 0.01239164062953234
+    }
+  }
+}

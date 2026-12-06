@@ -42,7 +42,8 @@ sources:
     verified_on: 2026-12-05
     notes: >
       Hugging Face requires accepting conditions and sharing contact info (set HF_TOKEN).
-      The GitHub mirror stores files with Git LFS. Velocity is m/s; coordinates are (lon, lat).
+      The GitHub mirror stores files with Git LFS. Velocity is documented as m/s
+      but the values are km/h (max 120, median 42). Coordinates are (lon, lat).
       Data ends in 2019, so it cannot describe current traffic.
 
   cas_car_accidents:
@@ -87,6 +88,33 @@ sources:
     coverage: current snapshot, updated daily; pin the snapshot date in the manifest
     verified_on: 2026-12-05
 
+  osm_lebanon_2016:
+    title: OpenStreetMap Lebanon, 2016-01-01 snapshot (Geofabrik free shapefiles)
+    priority: P0
+    owner: OpenStreetMap contributors
+    role: road_network
+    status: verified_public
+    url: https://download.geofabrik.de/asia/lebanon/lebanon-160101-free.shp.zip
+    license: ODbL-1.0 (attribution "(c) OpenStreetMap contributors")
+    granularity: road geometry and highway class (gis_osm_roads_free_1)
+    coverage: network as mapped on 2016-01-01, before the 2016-2019 modelling window
+    verified_on: 2026-12-06
+    notes: >
+      Used for district road-network features so no feature uses map edits made after
+      the start of the training window.
+
+  geoboundaries_lbn_adm2:
+    title: Lebanon districts (cazas), geoBoundaries ADM2
+    priority: P0
+    owner: geoBoundaries (William & Mary GeoLab)
+    role: admin_boundaries
+    status: verified_public
+    url: https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/LBN/ADM2/geoBoundaries-LBN-ADM2.geojson
+    license: Public Domain (credit Wikimedia Commons user Rarelibra)
+    granularity: 26 districts (Aqdya), polygons
+    coverage: boundary year 2021
+    verified_on: 2026-12-06
+
   era5_land:
     title: ERA5-Land hourly reanalysis (Copernicus C3S)
     priority: P1
@@ -98,7 +126,10 @@ sources:
     granularity: 0.1 degree grid (about 9 km), hourly, 1950 to about 5 days ago
     coverage: Lebanon bounding box N 34.7, W 35.1, S 33.0, E 36.7
     verified_on: 2026-12-05
-    notes: Needs a free CDS account, accepting the dataset licence, and an API key (CDSAPI_KEY).
+    notes: >
+      Needs a free CDS account, accepting the dataset licence, and an API key in
+      %USERPROFILE%\.cdsapirc. pipelines/fetch_era5.py uses the hourly point time-series
+      product (reanalysis-era5-land-timeseries, CSV), one land grid point per caza.
 
   who_road_safety_profile:
     title: WHO Global Status Report on Road Safety 2023, Lebanon profile

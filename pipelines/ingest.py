@@ -2,6 +2,7 @@
 
     python pipelines/ingest.py --list
     python pipelines/ingest.py --source osm_lebanon
+    python pipelines/ingest.py --source tariak     # needs a Hugging Face login (hf auth login)
 """
 
 from __future__ import annotations
@@ -16,7 +17,33 @@ from roadguard.ingestion.download import download, record_in_manifest
 from roadguard.ingestion.registry import load_sources
 
 # Sources a plain HTTP GET can fetch. Others need a token, a licence click, or a manual step.
-DIRECT = {"osm_lebanon", "locr", "cas_car_accidents"}
+DIRECT = {
+    "osm_lebanon", "osm_lebanon_2016", "geoboundaries_lbn_adm2", "locr", "cas_car_accidents",
+}
+
+# Gated Hugging Face datasets: source key -> (repo id, files). Uses the saved HF login;
+# the token is never read or printed here.
+HUGGING_FACE = {
+    "tariak": ("tari2ak/lebanon-traffic-dataset",
+               ["velocities.csv", "streets.geojson", "LICENSE.md", "README.md"]),
+}
+
+
+def ingest_hugging_face(key: str, raw_dir: Path, manifest: Path) -> None:
+    import shutil
+
+    from huggingface_hub import HfApi, hf_hub_download
+
+    repo, files = HUGGING_FACE[key]
+    revision = HfApi().dataset_info(repo).sha
+    for name in files:
+        dest = raw_dir / name
+        if dest.exists():
+            raise FileExistsError(f"{dest} exists; raw data is immutable.")
+        cached = hf_hub_download(repo, name, repo_type="dataset", revision=revision)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(cached, dest)
+        print(record_in_manifest(manifest, key, dest, f"hf://datasets/{repo}@{revision}/{name}"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -32,6 +59,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     src = sources[args.source]
+    manifest = REPO_ROOT / data_config()["paths"]["manifest"]
+    if args.source in HUGGING_FACE:
+        ingest_hugging_face(src.key, REPO_ROOT / data_config()["paths"]["raw"] / src.key,
+                            manifest)
+        return 0
     if args.source not in DIRECT:
         print(f"{src.key}: manual or authenticated step needed. See docs/data_inventory.md.")
         return 2
@@ -41,7 +73,6 @@ def main(argv: list[str] | None = None) -> int:
     url = getattr(src, "download_url", None) or src.url
     dest = raw_dir / (getattr(src, "filename", None) or Path(urlparse(url).path).name)
     download(url, dest)
-    manifest = REPO_ROOT / data_config()["paths"]["manifest"]
     entry = record_in_manifest(manifest, src.key, dest, url)
     print(entry)
     return 0

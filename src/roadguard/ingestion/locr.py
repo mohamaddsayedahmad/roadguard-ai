@@ -40,6 +40,17 @@ CAZA_CODES: dict[str, str] = {
     "71": "Nabatieh", "72": "Bint Jbeil", "73": "Marjayoun", "74": "Hasbaya",
 }
 
+# geoBoundaries LBN ADM2 ``shapeName`` -> caza code.
+GEOBOUNDARIES_TO_CAZA: dict[str, str] = {
+    "Beirut": "10",
+    "Baabda": "21", "El Metn": "22", "Chouf": "23", "Aley": "24", "Kesrouan": "25", "Jbail": "26",
+    "Tripoli": "31", "Koura": "32", "Zgharta": "33", "Batroun": "34", "Akkar": "35",
+    "Bcharre": "36", "Minieh-Dinnieh": "37",
+    "Zahle": "51", "West Bekaa": "52", "Baalbek": "53", "Hermel": "54", "Rachaya": "55",
+    "Saida": "61", "Sour": "62", "Jezzine": "63",
+    "Nabatiye": "71", "Bent Jbail": "72", "Marjaayoun": "73", "Hasbaya": "74",
+}
+
 _ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 # "الساعة 11:50" / "ساعة ٠٣:٣٠" (also with Arabic decimal separator or a dot).
 _CLOCK = re.compile(r"(?:الساعة|ساعة)\s*(\d{1,2})\s*[:٫.]\s*(\d{2})")

@@ -12,7 +12,7 @@ Two layers: **raw source fields** (as published, immutable) and **database table
 | Time | time | HH:MM:SS, Asia/Beirut | Combine with Date, localize to Asia/Beirut, store UTC |
 | Coordinate (Lon, Lat) | geopoint | "(lon, lat)" | **Longitude first** |
 | Course | number | degrees from north, clockwise | Negative = invalid; may be missing |
-| Velocity | number | **m/s** | Multiply by 3.6 for km/h |
+| Velocity | number | **km/h** (README says m/s; values cap at 120, median 42) | Used as km/h, no conversion |
 | StreetID | string | OSM way id | Map-matched by the publisher (2014-2019 OSM) |
 
 ### Tari'ak `streets.geojson`

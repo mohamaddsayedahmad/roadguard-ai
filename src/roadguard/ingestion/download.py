@@ -51,3 +51,18 @@ def download(url: str, dest: Path, *, headers: dict | None = None, timeout: int 
                 f.write(block)
     tmp.rename(dest)
     return dest
+
+
+def latest_download(source: str, manifest: Path | None = None,
+                    filename: str | None = None) -> dict:
+    """Most recent manifest entry for ``source`` (and ``filename``, for multi-file sources)."""
+    from roadguard.config import REPO_ROOT, data_config
+
+    manifest = manifest or REPO_ROOT / data_config()["paths"]["manifest"]
+    entries = [e for e in json.loads(manifest.read_text()) if e["source"] == source
+               and (filename is None or Path(e["path"]).name == filename)]
+    if not entries:
+        raise FileNotFoundError(
+            f"No {source} download in {manifest}. "
+            f"Run: python pipelines/ingest.py --source {source}")
+    return entries[-1]
