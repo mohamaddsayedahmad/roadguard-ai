@@ -1,6 +1,6 @@
 .PHONY: install install-all lint test test-integration db-up db-down db-schema api dashboard inventory \
 	profile-locr district-week load-db train-baselines context-features train-context \
-	train-severity analytics
+	train-severity analytics fetch-ems response
 
 install:
 	pip install -e ".[dev,api]"
@@ -58,3 +58,10 @@ train-severity:
 
 analytics:
 	python pipelines/analytics_districts.py
+
+fetch-ems:
+	python pipelines/ingest.py --source osm_lebanon_2026
+	python pipelines/fetch_ems_stations.py
+
+response:
+	python pipelines/optimize_response.py

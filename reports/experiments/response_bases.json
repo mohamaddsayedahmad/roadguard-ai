@@ -1,0 +1,302 @@
+{
+  "assumptions": {
+    "speed_kmh": {
+      "motorway": 90,
+      "motorway_link": 50,
+      "trunk": 70,
+      "trunk_link": 45,
+      "primary": 55,
+      "primary_link": 40,
+      "secondary": 45,
+      "secondary_link": 35,
+      "tertiary": 40,
+      "tertiary_link": 30,
+      "unclassified": 30,
+      "residential": 25,
+      "living_street": 15,
+      "service": 15,
+      "road": 25
+    },
+    "congested_factor": 0.7,
+    "grid_m": 8000,
+    "dispatch": {
+      "dispatch_delay_min": 2.0,
+      "on_scene_min": 15.0,
+      "handover_min": 15.0,
+      "units_per_base": 1
+    },
+    "lrc_centres": 47
+  },
+  "counts": {
+    "demand_places": 2292,
+    "candidates": 612,
+    "bases_by_provider": {
+      "fire_or_other_ems": 11,
+      "red_cross": 11,
+      "civil_defence": 10
+    },
+    "hospitals": 198,
+    "graph_nodes": 2316357,
+    "annual_calls_cas_2016_2018": 3766
+  },
+  "static": {
+    "current OSM-mapped bases (31)": {
+      "risk": {
+        "within_8_min": 0.6527453691020015,
+        "within_15_min": 0.7859086321047495,
+        "mean_min": 9.17498153236605,
+        "p90_min": 22.13749180198921
+      },
+      "severity": {
+        "within_8_min": 0.49957793377701976,
+        "within_15_min": 0.6796220355475131,
+        "mean_min": 13.394079352584512,
+        "p90_min": 32.973974915014075
+      }
+    },
+    "p-median, 31 bases": {
+      "risk": {
+        "within_8_min": 0.8511032002401836,
+        "within_15_min": 0.9472555439566228,
+        "mean_min": 4.235236461286743,
+        "p90_min": 10.92234650041426
+      },
+      "severity": {
+        "within_8_min": 0.8167251811190133,
+        "within_15_min": 0.9347159557769839,
+        "mean_min": 4.644329139406851,
+        "p90_min": 11.75632134590986
+      }
+    },
+    "max coverage 15 min, 31 bases": {
+      "risk": {
+        "within_8_min": 0.4806658265281343,
+        "within_15_min": 0.9775594306463937,
+        "mean_min": 7.946428572128868,
+        "p90_min": 12.782266363002032
+      },
+      "severity": {
+        "within_8_min": 0.5178376047391863,
+        "within_15_min": 0.9682794493285402,
+        "mean_min": 7.78364736473341,
+        "p90_min": 13.265518106635932
+      }
+    },
+    "current + 16 new (max coverage 15 min)": {
+      "risk": {
+        "within_8_min": 0.7886430065019541,
+        "within_15_min": 0.9679718654078715,
+        "mean_min": 4.9539905556466515,
+        "p90_min": 11.355164195468372
+      },
+      "severity": {
+        "within_8_min": 0.6911148654480568,
+        "within_15_min": 0.952555339268528,
+        "mean_min": 6.159811753045548,
+        "p90_min": 12.938574661678398
+      }
+    },
+    "p-median, 47 bases": {
+      "risk": {
+        "within_8_min": 0.9068563814563224,
+        "within_15_min": 0.9726067476336361,
+        "mean_min": 2.992613762076088,
+        "p90_min": 7.767911815277292
+      },
+      "severity": {
+        "within_8_min": 0.8788895409368247,
+        "within_15_min": 0.9588583762174239,
+        "mean_min": 3.3865470067266017,
+        "p90_min": 9.28530151309533
+      }
+    }
+  },
+  "static_congested": {
+    "current OSM-mapped bases (31)": {
+      "risk": {
+        "within_8_min": 0.5665790291994421,
+        "within_15_min": 0.7025182358859401,
+        "mean_min": 13.107116474808642,
+        "p90_min": 31.624988288556015
+      },
+      "severity": {
+        "within_8_min": 0.4042648457099346,
+        "within_15_min": 0.5611664499594436,
+        "mean_min": 19.134399075120733,
+        "p90_min": 47.10567845002011
+      }
+    },
+    "p-median, 31 bases": {
+      "risk": {
+        "within_8_min": 0.7894603331121159,
+        "within_15_min": 0.8890182372362482,
+        "mean_min": 6.050337801838205,
+        "p90_min": 15.603352143448944
+      },
+      "severity": {
+        "within_8_min": 0.7365309462526188,
+        "within_15_min": 0.8661724218769409,
+        "mean_min": 6.634755913438358,
+        "p90_min": 16.79474477987123
+      }
+    },
+    "max coverage 15 min, 31 bases": {
+      "risk": {
+        "within_8_min": 0.2524088353897126,
+        "within_15_min": 0.778389695168485,
+        "mean_min": 11.352040817326955,
+        "p90_min": 18.260380518574333
+      },
+      "severity": {
+        "within_8_min": 0.3138170409314286,
+        "within_15_min": 0.7590020015894341,
+        "mean_min": 11.119496235333447,
+        "p90_min": 18.950740152337048
+      }
+    },
+    "current + 16 new (max coverage 15 min)": {
+      "risk": {
+        "within_8_min": 0.6795296667158623,
+        "within_15_min": 0.8717149309595015,
+        "mean_min": 7.077129365209503,
+        "p90_min": 16.22166313638339
+      },
+      "severity": {
+        "within_8_min": 0.5617059273316338,
+        "within_15_min": 0.8044536765409915,
+        "mean_min": 8.799731075779356,
+        "p90_min": 18.483678088111997
+      }
+    },
+    "p-median, 47 bases": {
+      "risk": {
+        "within_8_min": 0.846728800191442,
+        "within_15_min": 0.9367941497291719,
+        "mean_min": 4.2751625172515535,
+        "p90_min": 11.09701687896756
+      },
+      "severity": {
+        "within_8_min": 0.805930361714064,
+        "within_15_min": 0.9139878032615962,
+        "mean_min": 4.837924295323717,
+        "p90_min": 13.264716447279044
+      }
+    }
+  },
+  "coverage_curve": {
+    "8_min": {
+      "10": 0.6300103822795095,
+      "20": 0.7901055384758604,
+      "30": 0.8603867861436723,
+      "47": 0.9178476551156304,
+      "60": 0.9409891863870412,
+      "80": 0.9634825675877088
+    },
+    "15_min": {
+      "10": 0.8054683808186971,
+      "20": 0.9224038075793568,
+      "30": 0.9659830029337031,
+      "47": 0.9927453383054111,
+      "60": 0.9977787183776202,
+      "80": 0.998290853266618
+    }
+  },
+  "simulation": {
+    "x1 | current OSM-mapped bases (31)": {
+      "median_min": 10.15778671639273,
+      "p90_min": 38.05919362168497,
+      "within_8_min": 0.4181625066383431,
+      "within_15_min": 0.6312267657992565,
+      "queued_share": 0.008709506107275623,
+      "mean_utilisation": 0.014617525185902086
+    },
+    "x1 | p-median, 31 bases": {
+      "median_min": 5.022969100648334,
+      "p90_min": 14.101143980058259,
+      "within_8_min": 0.7527881040892194,
+      "within_15_min": 0.9091874668082847,
+      "queued_share": 0.004248539564524695,
+      "mean_utilisation": 0.010601693305262654
+    },
+    "x1 | current + 16 new (max coverage 15 min)": {
+      "median_min": 6.782475327200882,
+      "p90_min": 15.012232035653142,
+      "within_8_min": 0.57700477960701,
+      "within_15_min": 0.9010090281465747,
+      "queued_share": 0.00323951141795008,
+      "mean_utilisation": 0.00739595650803547
+    },
+    "x1 | p-median, 47 bases": {
+      "median_min": 3.668103099844211,
+      "p90_min": 11.332703940763896,
+      "within_8_min": 0.8300584174190122,
+      "within_15_min": 0.9434944237918215,
+      "queued_share": 0.0017525225703664369,
+      "mean_utilisation": 0.006670045116050838
+    },
+    "x3 | current OSM-mapped bases (31)": {
+      "median_min": 11.452484511746842,
+      "p90_min": 40.15889612023261,
+      "within_8_min": 0.3932023366967605,
+      "within_15_min": 0.5986369268897149,
+      "queued_share": 0.029314922995220392,
+      "mean_utilisation": 0.04518928484590869
+    },
+    "x3 | p-median, 31 bases": {
+      "median_min": 5.299502208936611,
+      "p90_min": 15.15284710941371,
+      "within_8_min": 0.7175429279518498,
+      "within_15_min": 0.8968312975747919,
+      "queued_share": 0.01364843335103558,
+      "mean_utilisation": 0.0322157765652217
+    },
+    "x3 | current + 16 new (max coverage 15 min)": {
+      "median_min": 6.963104083715007,
+      "p90_min": 15.536404417442501,
+      "within_8_min": 0.5663126217029563,
+      "within_15_min": 0.8834838024429104,
+      "queued_share": 0.009612320764737121,
+      "mean_utilisation": 0.022451876302230434
+    },
+    "x3 | p-median, 47 bases": {
+      "median_min": 3.727460818021791,
+      "p90_min": 11.926310267423622,
+      "within_8_min": 0.8180385909010444,
+      "within_15_min": 0.9396884404319348,
+      "queued_share": 0.005257567711099309,
+      "mean_utilisation": 0.020180290073562264
+    },
+    "x10 | current OSM-mapped bases (31)": {
+      "median_min": 14.322903679221508,
+      "p90_min": 48.62975680458647,
+      "within_8_min": 0.33667020711630374,
+      "within_15_min": 0.52194370685077,
+      "queued_share": 0.08267657992565056,
+      "mean_utilisation": 0.1633896313888848
+    },
+    "x10 | p-median, 31 bases": {
+      "median_min": 6.395604288563481,
+      "p90_min": 18.615950504592146,
+      "within_8_min": 0.6153903345724908,
+      "within_15_min": 0.8452044609665428,
+      "queued_share": 0.057642060541688786,
+      "mean_utilisation": 0.11243780857283306
+    },
+    "x10 | current + 16 new (max coverage 15 min)": {
+      "median_min": 7.696005337192764,
+      "p90_min": 18.80372406981943,
+      "within_8_min": 0.5170897503983005,
+      "within_15_min": 0.8254434413170472,
+      "queued_share": 0.03645778013807754,
+      "mean_utilisation": 0.07741678512613545
+    },
+    "x10 | p-median, 47 bases": {
+      "median_min": 4.1994783710913905,
+      "p90_min": 13.138722182955826,
+      "within_8_min": 0.7791556027615507,
+      "within_15_min": 0.9254646840148698,
+      "queued_share": 0.01967604885820499,
+      "mean_utilisation": 0.06840201089725118
+    }
+  }
+}
