@@ -10,7 +10,7 @@ command.
 
 | Part | Status |
 |---|---|
-| Unit tests (54) and database schema test | Work |
+| Unit tests (57) and database schema test | Work |
 | PostGIS database with all tables from blueprint 4.1 | Works; `load_db.py` loads roads, LOCR and CAS |
 | Data downloads (`pipelines/ingest.py`) | Work; raw files are checksummed and never overwritten |
 | Task A risk (caza-week forecasts), Task B severity, analytics, response optimisation | Work; each writes a report under `reports\` |
@@ -65,10 +65,10 @@ be blocked with "Access is denied"; `python -m` runs the same tool through Pytho
 ```powershell
 python -m pytest -m "not integration"
 ```
-Expected: `48 passed, 6 skipped, 1 deselected`. The API tests use small toy models built on
+Expected: `51 passed, 6 skipped, 1 deselected`. The API tests use small toy models built on
 the fly, so they pass before any data is downloaded. The six skipped tests open each
 dashboard page with your real models; they run once you have built them in step 7
-(then: `54 passed, 1 deselected`).
+(then: `57 passed, 1 deselected`).
 
 ## 4. Start the database (optional)
 The API and dashboard don't need it. It holds the cleaned roads, crash reports and CAS
@@ -125,6 +125,7 @@ python pipelines/build_district_week.py   # data/processed/district_week.parquet
 python pipelines/train_risk_baselines.py  # reports/experiments/risk_baselines_district_week.md
 python pipelines/train_severity.py        # reports/experiments/severity_fatal_vs_injury.md
 python pipelines/analytics_districts.py   # reports/research/analytics_districts.md
+python pipelines/evaluate_spatial_holdout.py  # reports/experiments/risk_spatial_holdout.md
 ```
 Optional, with Tari'ak downloaded:
 ```powershell
@@ -146,6 +147,13 @@ Each folder under `models\` has a `metadata.json` with the version (`date-gitcom
 training window, test metrics and checksums of the raw files used. To keep artifacts
 somewhere else, set `$env:ROADGUARD_MODELS_DIR = "D:\roadguard-models"` before running the
 scripts, the API and the dashboard.
+
+To redraw the figures of the final report and print it and the pilot proposal to PDF
+(uses Chrome or Edge, already on most PCs):
+```powershell
+python pipelines/report_figures.py     # reports\figures\final\
+python pipelines/build_report_pdf.py   # docs\final_report.pdf, docs\pilot_pitch.pdf
+```
 
 ## 8. Start the API
 ```powershell

@@ -1,5 +1,9 @@
 # Methodology (Week 1 draft)
 
+> This is the plan written before the data were profiled. What was actually done, and
+> why it changed (district-week units, fatal vs injury severity, base location instead of
+> unit-by-unit dispatch), is in the [final report](final_report.md).
+
 ## Three separate problems
 | | Task A: risk forecasting | Task B: severity | Task C: dispatch |
 |---|---|---|---|
