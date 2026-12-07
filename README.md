@@ -46,6 +46,7 @@ software tests, carry `is_synthetic = true`, and a guard blocks them from resear
 
 ## Quick start
 **On Windows, follow [docs/getting_started_windows.md](docs/getting_started_windows.md)**: step by step, from download to dashboard.
+For every dashboard page, API example, retraining and troubleshooting, see the **[user guide](docs/user_guide.md)**.
 
 ```bash
 git clone <repo-url> roadguard-ai && cd roadguard-ai
@@ -80,7 +81,7 @@ docs/         architecture, data inventory, data dictionary, methodology, limita
 **[Final research report](docs/final_report.md)** ([PDF](docs/final_report.pdf)): data, methods, evaluation on 2019 and on held-out regions, limitations and future work. **[Pilot proposal](docs/pilot_pitch.md)** ([PDF](docs/pilot_pitch.pdf)) for the Lebanese Red Cross, Civil Defence or a municipality.
 
 ## Documentation
-[Getting started (Windows)](docs/getting_started_windows.md) · [Architecture](docs/architecture.md) · [Data inventory](docs/data_inventory.md) ·
+[User guide](docs/user_guide.md) · [Getting started (Windows)](docs/getting_started_windows.md) · [Architecture](docs/architecture.md) · [Data inventory](docs/data_inventory.md) ·
 [Data dictionary](docs/data_dictionary.md) · [Methodology](docs/methodology.md) ·
 [Limitations](docs/limitations.md) · [API](docs/api.md) · [Engineering log](docs/engineering_log/)
 
