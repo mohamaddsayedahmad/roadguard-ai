@@ -38,8 +38,8 @@ individual crashes and it is not a dispatch instruction.
 ## 1. How the pieces fit together
 
 ```
- raw data (data\raw)  ->  pipelines\*.py  ->  model artifacts (models\)  ->  API (port 8000)
-                                         \->  reports (reports\)          \->  dashboard (port 8501)
+data\raw  ->  pipelines\*.py  ->  models\   ->  API (port 8000)
+                              \->  reports\  \->  dashboard (port 8501)
 ```
 
 - **`data\raw\`**: files exactly as downloaded. Never edited, never overwritten. Each file
