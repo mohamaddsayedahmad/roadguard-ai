@@ -293,10 +293,23 @@ MAE, RMSE and Brier; higher for PR-AUC.
 * **Task A.** New default deviance {v['extended']['poisson_deviance']:.3f} against
   {v['today']['poisson_deviance']:.3f} for the 2016-2018 model
   (difference {ci(v['extended']['deviance_vs_today_ci95'])}). Using only 2021-2023 gives
-  {v['post2020_only']['poisson_deviance']:.3f}. Every GLM forecasts about
+  {v['post2020_only']['poisson_deviance']:.3f}. The new default is better on MAE
+  ({v['extended']['mae']:.3f} vs {v['today']['mae']:.3f}), PR-AUC
+  ({v['extended']['pr_auc']:.3f} vs {v['today']['pr_auc']:.3f}) and Brier, but its deviance
+  interval includes zero. Models that saw 2021-2023 forecast about
   {v['extended']['mean_pred']:.2f} reports per caza-week against {ra['test_mean']:.2f}
-  observed: posting picked up from October 2023, faster than any model trained on the
-  quiet 2021-2023 years expects. The 4-week mean follows that rise and has the lowest MAE.
+  observed (the 2016-2018 model: {v['today']['mean_pred']:.2f}): posting picked up from
+  October 2023, faster than the quiet 2021-2023 years suggest. The 4-week mean follows
+  that rise and has the lowest MAE.
+* **Leaving 2021 out as well** gives deviance
+  {v['extended_no2021']['poisson_deviance']:.3f} (Task A) and PR-AUC
+  {s['extended_no2021']['pr_auc']:.3f}, Brier {s['extended_no2021']['brier']:.4f},
+  ECE {s['extended_no2021']['ece']:.3f} (Task B), against the default's
+  {v['extended']['poisson_deviance']:.3f}, {s['extended']['pr_auc']:.3f},
+  {s['extended']['brier']:.4f} and {s['extended']['ece']:.3f}. The intervals overlap.
+* **Post-2020 only** scores best on this test year in both tasks. The recent reporting
+  pattern differs from 2016-2019; the balanced weights move the default most of the way
+  there while keeping 2016-2019's eight times larger sample of districts and seasons.
 * **Task B.** New default PR-AUC {s['extended']['pr_auc']:.3f} and Brier
   {s['extended']['brier']:.4f} against {s['today']['pr_auc']:.3f} and
   {s['today']['brier']:.4f} for the 2016-2018 model. The 2016-2018 model predicts

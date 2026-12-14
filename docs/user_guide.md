@@ -853,7 +853,18 @@ what leaving it out does.
 **Old vs new on the same test year** (`reports\experiments\window_comparison.md`,
 17 July 2023 - 21 July 2024):
 
-WINDOW_TABLE
+| Training data | Risk: deviance (lower better) | Risk: MAE | Risk: PR-AUC | Severity: PR-AUC (higher better) | Severity: Brier (lower better) | Severity: mean predicted fatal (13.2% observed) |
+|---|---|---|---|---|---|---|
+| 2016-2018 (the old served models) | 1.377 | 0.795 | 0.655 | 0.245 | 0.1131 | 7.7% |
+| 2016-2019 | 1.368 | 0.782 | 0.659 | 0.218 | 0.1138 | 8.0% |
+| 2016-2019 + 2021-Jul 2023, flag + balanced weights (**new default**) | 1.369 | 0.674 | 0.704 | 0.340 | 0.1013 | 12.9% |
+| same, 2021 also left out | 1.294 | 0.664 | 0.693 | 0.370 | 0.1001 | 17.4% |
+| 2021-Jul 2023 only | 1.273 | 0.629 | 0.728 | 0.384 | 0.0979 | 11.6% |
+
+Severity gains clearly from the new years (the bootstrap intervals exclude zero). For risk
+the main error score (deviance) barely moves and its interval includes zero, while MAE,
+PR-AUC and Brier improve. Training on 2021-2023 alone scores best on this one test year;
+the report discusses why the default still keeps 2016-2019.
 
 **To change the years**, edit `configs/model.yaml` (for example add `[2021-01-01, 2022-01-01]`
 under `exclude`, or move `test` when newer LOCR data arrives), then rerun:
