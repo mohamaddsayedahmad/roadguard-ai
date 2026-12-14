@@ -45,7 +45,7 @@ class _GLMBase:
     """Standardised features + intercept; history counts enter as log1p."""
 
     log_features = {"lag_1", "lag_2", "lag_4", "roll_mean_4", "roll_mean_13", "roll_mean_52",
-                    "national_lag_1", "national_roll_mean_4"}
+                    "national_lag_1", "national_roll_mean_4", "national_roll_mean_13"}
 
     def __init__(self, features: list[str]):
         self.features = features
@@ -64,9 +64,11 @@ class _GLMBase:
 class PoissonGLM(_GLMBase):
     name = "poisson_glm"
 
-    def fit(self, train: pd.DataFrame) -> PoissonGLM:
+    def fit(self, train: pd.DataFrame, weights: np.ndarray | None = None) -> PoissonGLM:
+        """``weights``: optional per-row weights (e.g. to balance reporting periods)."""
         self.result_ = sm.GLM(train[TARGET].to_numpy(float), self._design(train, True),
-                              family=sm.families.Poisson()).fit()
+                              family=sm.families.Poisson(), freq_weights=weights).fit()
+        self.coef_ = np.asarray(self.result_.params[1:])
         return self
 
     def predict(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -79,11 +81,18 @@ class NegativeBinomialGLM(_GLMBase):
 
     name = "negative_binomial"
 
-    def fit(self, train: pd.DataFrame) -> NegativeBinomialGLM:
-        model = sm.NegativeBinomial(train[TARGET].to_numpy(float), self._design(train, True),
-                                    loglike_method="nb2")
+    def fit(self, train: pd.DataFrame, weights: np.ndarray | None = None) -> NegativeBinomialGLM:
+        """Maximum likelihood NB2. With ``weights``, alpha comes from the unweighted fit and
+        the coefficients from a weighted NB GLM with that alpha."""
+        y, x = train[TARGET].to_numpy(float), self._design(train, True)
+        model = sm.NegativeBinomial(y, x, loglike_method="nb2")
         self.result_ = model.fit(disp=False, maxiter=500)
         self.alpha_ = float(self.result_.params[-1])
+        self.coef_ = np.asarray(self.result_.params[1:-1])
+        if weights is not None:
+            fam = sm.families.NegativeBinomial(alpha=max(self.alpha_, 1e-8))
+            self.result_ = sm.GLM(y, x, family=fam, freq_weights=weights).fit()
+            self.coef_ = np.asarray(self.result_.params[1:])
         return self
 
     def predict(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:

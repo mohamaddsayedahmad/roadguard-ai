@@ -122,8 +122,8 @@ with right:
                                          f"{r['interval80_high']:.0f} likely",
                               float(r["expected_reports"]), f"{r['expected_reports']:.1f}")
                              for _, r in f.iterrows()]), unsafe_allow_html=True)
-    st.caption("Expected crash reports in the last week of the 2019 test year, from the "
-               "Task A model. Open *Risk forecast* for any week.")
+    st.caption("Expected crash reports in the last week with data, from the Task A model. "
+               "Open *Risk forecast* for any week.")
 
 panel = s.risk_panel
 monthly = (panel.assign(month=panel["week"].dt.to_period("M").dt.to_timestamp())

@@ -34,6 +34,13 @@ NUMERIC = [
     "log_precip_mm_day", "rain_day", "t2m_c_day",
 ]
 CATEGORICAL = ["category_group", "source_acc", "caza_code"]
+# 1 for crashes posted after the window's regime break (2021 on): far fewer crashes are
+# posted then and a larger share of them are fatal, a reporting change the model must see.
+REGIME_FEATURE = "reporting_regime"
+
+
+def numeric_features(regime: bool = False) -> list[str]:
+    return NUMERIC + ([REGIME_FEATURE] if regime else [])
 
 
 def parse_vehicle_types(type_acc: str | None) -> dict[str, float]:
@@ -55,7 +62,8 @@ def parse_vehicle_types(type_acc: str | None) -> dict[str, float]:
 
 
 def build_crashes(reports: pd.DataFrame, roads_by_caza: pd.DataFrame,
-                  weather_daily: pd.DataFrame | None, start: str, end: str) -> pd.DataFrame:
+                  weather_daily: pd.DataFrame | None, start: str, end: str,
+                  regime_break: str | pd.Timestamp | None = None) -> pd.DataFrame:
     """One row per casualty crash between ``start`` and ``end`` (post dates)."""
     df = reports[(reports["posted_at"] >= start) & (reports["posted_at"] < end)]
     df = df[(df["injurednb_acc"] > 0) | (df["victimnb_acc"] > 0)]
@@ -70,6 +78,8 @@ def build_crashes(reports: pd.DataFrame, roads_by_caza: pd.DataFrame,
     df["is_weekend"] = t.dt.day_of_week.isin([5, 6]).astype(float)  # Saturday, Sunday
     df["month_sin"] = np.sin(2 * np.pi * t.dt.month / 12)
     df["month_cos"] = np.cos(2 * np.pi * t.dt.month / 12)
+    df[REGIME_FEATURE] = (0.0 if regime_break is None
+                          else (t >= pd.Timestamp(regime_break)).astype(float))
 
     types = pd.DataFrame([parse_vehicle_types(v) for v in df["type_acc"]], index=df.index)
     df = df.join(types)

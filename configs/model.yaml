@@ -11,6 +11,33 @@ tasks:
     methods: [dbscan, hdbscan, kde, morans_i, getis_ord_gi_star]
     metrics: [precision_at_k, recall_at_k, spatial_stability]
 validation:
-  temporal: { train_end: null, val_end: null }   # set after data coverage is known
   spatial_holdout_unit: caza                     # district
 random_seed: 42
+
+# Year windows for Task A (risk) and Task B (severity). Read by roadguard.periods.
+# LOCR covers 2015-02-07 to 2024-07-22. Pipelines take --window NAME; without it they use
+# `default`. Dates are half-open [start, end). Weeks are Monday-start ISO weeks.
+windows:
+  default: extended
+  extended:
+    description: >
+      2016-2019 plus 2021 to July 2024. 2020 (COVID lockdowns) is left out of training and
+      testing; its reports still serve as lag history for early-2021 weeks. Reporting
+      volume falls after 2020, so the models get a reporting-regime flag from 2021 on,
+      and 2016-2019 and 2021-2024 get equal total weight in training.
+    start: 2016-01-01
+    end: 2024-07-22          # last whole week starts Monday 2024-07-15
+    exclude:
+      - [2020-01-01, 2021-01-01]
+    regime_break: 2021-01-01 # reporting_regime = 1 from this date on
+    balance_regimes: true    # weight post-break rows so both periods count equally
+    val: [2022-07-18, 2023-07-17]
+    test: [2023-07-17, 2024-07-22]
+  classic:
+    description: The original stable-reporting window, 2016-2019 (test 2019).
+    start: 2016-01-01
+    end: 2020-01-01
+    exclude: []
+    regime_break: null
+    val: [2018-01-01, 2019-01-01]
+    test: [2019-01-01, 2020-01-01]

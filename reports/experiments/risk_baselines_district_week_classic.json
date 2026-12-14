@@ -1,0 +1,140 @@
+{
+  "window": {
+    "name": "classic",
+    "start": "2016-01-01",
+    "end": "2020-01-01",
+    "exclude": [],
+    "regime_break": null,
+    "val": [
+      "2018-01-01",
+      "2019-01-01"
+    ],
+    "test": [
+      "2019-01-01",
+      "2020-01-01"
+    ],
+    "test_label": "2019"
+  },
+  "val": {
+    "historical_mean": {
+      "mae": 1.5432463037687998,
+      "rmse": 2.63945975704157,
+      "poisson_deviance": 1.5124056710240328,
+      "pr_auc": 0.9416187954439044,
+      "brier": 0.11846030126155552,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 2.5566356720202874
+    },
+    "recent_4wk_mean": {
+      "mae": 1.481857764876633,
+      "rmse": 2.2423470883075214,
+      "poisson_deviance": 2.563450347794984,
+      "pr_auc": 0.9309926054534513,
+      "brier": 0.13297489701212672,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.17489114658926
+    },
+    "poisson_glm": {
+      "mae": 1.4998989798559257,
+      "rmse": 2.3086441272522324,
+      "poisson_deviance": 1.3339945661115025,
+      "pr_auc": 0.9472483246572534,
+      "brier": 0.11949723138491301,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.4757643476813915
+    },
+    "negative_binomial": {
+      "mae": 1.520762853911021,
+      "rmse": 2.3582862031376037,
+      "poisson_deviance": 1.348679328906044,
+      "pr_auc": 0.9471636903355038,
+      "brier": 0.11894682470535643,
+      "occurrence_rate": 0.6850507982583455,
+      "mean_count": 3.167634252539913,
+      "mean_pred": 3.521708273126455
+    }
+  },
+  "test": {
+    "historical_mean": {
+      "mae": 1.3351244343891402,
+      "rmse": 1.982201879096829,
+      "poisson_deviance": 1.3223093640207741,
+      "pr_auc": 0.9406660120447444,
+      "brier": 0.11691033715479922,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.781517094017094
+    },
+    "recent_4wk_mean": {
+      "mae": 1.358974358974359,
+      "rmse": 1.976316217576328,
+      "poisson_deviance": 2.302599051145759,
+      "pr_auc": 0.941183163987523,
+      "brier": 0.12634392532866673,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.8148567119155357
+    },
+    "poisson_glm": {
+      "mae": 1.3264443600195224,
+      "rmse": 1.9590858854911162,
+      "poisson_deviance": 1.2245710839981208,
+      "pr_auc": 0.9480112525314063,
+      "brier": 0.11708321862157779,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.947607746629192
+    },
+    "negative_binomial": {
+      "mae": 1.3297867009017506,
+      "rmse": 1.9777584805367605,
+      "poisson_deviance": 1.2264962651863391,
+      "pr_auc": 0.9481474483542967,
+      "brier": 0.1167345846911806,
+      "occurrence_rate": 0.7021116138763197,
+      "mean_count": 2.7880844645550527,
+      "mean_pred": 2.972741230188927
+    }
+  },
+  "poisson_pearson_dispersion": 1.2205930579285418,
+  "nb_alpha": 0.07759759622701383,
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_4",
+    "roll_mean_4",
+    "roll_mean_13",
+    "roll_mean_52",
+    "national_lag_1",
+    "national_roll_mean_4",
+    "national_roll_mean_13",
+    "caza_share_hist",
+    "woy_sin",
+    "woy_cos",
+    "woy_sin2",
+    "woy_cos2",
+    "log_road_km_total",
+    "road_density_km_per_km2",
+    "major_road_share"
+  ],
+  "splits": {
+    "train": {
+      "rows": 2366,
+      "first_week": "2016-04-04",
+      "last_week": "2017-12-25"
+    },
+    "val": {
+      "rows": 1378,
+      "first_week": "2018-01-01",
+      "last_week": "2018-12-31"
+    },
+    "test": {
+      "rows": 1326,
+      "first_week": "2019-01-07",
+      "last_week": "2019-12-23"
+    }
+  }
+}

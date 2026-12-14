@@ -43,6 +43,7 @@ from roadguard.models.risk.baselines import NegativeBinomialGLM  # noqa: E402
 from roadguard.optimization.dispatch import DispatchParams, sample_calls, simulate  # noqa: E402
 from roadguard.optimization.location import mclp, p_median  # noqa: E402
 from roadguard.optimization.network import SPEED_KMH, RoadGraph  # noqa: E402
+from roadguard.periods import load_window  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_severity  # noqa: E402
@@ -66,7 +67,8 @@ def forecast_2019_by_caza() -> pd.Series:
 
 
 def demand_points() -> tuple[pd.DataFrame, np.ndarray]:
-    crashes = train_severity.load()
+    # Response planning stays on the stable 2016-2019 window (see configs/model.yaml).
+    crashes = train_severity.load(load_window("classic"))
     proc = REPO_ROOT / data_config()["paths"]["processed"]
     fatal = pd.read_csv(proc / "caza_analytics.csv", dtype={"caza_code": str}).set_index(
         "caza_code")["fatal_share_eb"]

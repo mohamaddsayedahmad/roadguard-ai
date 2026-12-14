@@ -13,7 +13,7 @@ digraph G {{
   edge [color="#5B6B85" arrowsize=0.6];
   subgraph cluster_data {{ label="1  Data" color="#22304A" style=rounded;
     locr [label="LOCR crash reports
-2016-2019"]; isf [label="ISF national totals"];
+2016-2019, 2021-Jul 2024"]; isf [label="ISF national totals"];
     osm [label="OpenStreetMap
 roads 2016 / 2026, EMS"]; era [label="ERA5-Land weather"]; }}
   subgraph cluster_prep {{ label="2  Preprocessing" color="#22304A" style=rounded;
@@ -31,7 +31,7 @@ MILP siting + dispatch sim" color="#00B894"];
     hot [label="Hot-spot mapping
 EB rates, Getis-Ord Gi*"]; }}
   subgraph cluster_eval {{ label="4  Evaluation" color="#22304A" style=rounded;
-    ev [label="2019 hold-out, region hold-out,
+    ev [label="Latest-year hold-out, region hold-out,
 calibration, SHAP, congestion"]; }}
   subgraph cluster_dep {{ label="5  Deployment" color="#22304A" style=rounded;
     art [label="Versioned artifacts"]; api [label="FastAPI"]; dash [label="This dashboard"]; }}
@@ -48,15 +48,19 @@ avail = s.available()
 
 st.subheader("Pipeline")
 st.graphviz_chart(PIPELINE, width="stretch")
-st.caption("Three separate problems share one data foundation. Each model is trained on "
-           "2016-2018 and tested on 2019; Task A is also tested with whole regions held out.")
+st.caption("Three separate problems share one data foundation. Tasks A and B train on "
+           "2016-2019 and 2021 to July 2023 (2020, the COVID year, left out) and are tested "
+           "on July 2023 - July 2024; Task A is also tested on 2019 with whole regions held "
+           "out. District analytics and response planning use 2016-2019.")
 TEXT = {
     "risk": ("Weekly crash reports per district",
-             "Negative binomial GLM on count history, season and the 2016 road network. "
-             "Trained on 2016-2018; 2019 held out."),
+             "Negative binomial GLM on count history, season, the 2016 road network and a "
+             "post-2020 reporting-period flag. The exported metadata names its training "
+             "years and test period."),
     "severity": ("Fatal vs injury-only, per casualty crash",
-                 "L2 logistic regression on time, district, crash type, vehicles, road and "
-                 "same-day weather. Trained on 2016-2018; 2019 held out."),
+                 "L2 logistic regression on time, district, crash type, vehicles, road, "
+                 "same-day weather and a post-2020 reporting-period flag. The exported "
+                 "metadata names its training years and test period."),
     "analytics": ("District hot spots and road characteristics",
                   "Empirical-Bayes rates, Getis-Ord Gi* with permutation tests, OSM road "
                   "network profile, SHAP and rate-ratio explanations."),
@@ -71,7 +75,10 @@ for i, (name, (title, body)) in enumerate(TEXT.items()):
         st.markdown(body)
         if avail[name]:
             m = s.metadata(name)
-            st.caption(f"Version {m['version']} · exported {m['created_at'][:10]} · "
+            end = m.get("train_end") or m.get("train_window", ["", ""])[1]
+            when = (f" · trained before {end} · tested on {m['test_label']}"
+                    if "test_label" in m else "")
+            st.caption(f"Version {m['version']} · exported {m['created_at'][:10]}{when} · "
                        f"report `{m.get('report', '')}`")
         else:
             st.warning("Not exported on this machine yet.")
@@ -84,8 +91,10 @@ st.subheader("Known limits")
 st.markdown(
     "- LOCR is a news and traffic-alert feed: it records **reported** crashes, best covered "
     "near Beirut, and places them at town level, not at a crash point.\n"
-    "- The modelling window is 2016-2019, the stable years of LOCR. The pipelines rerun "
-    "unchanged when newer data arrives.\n"
+    "- LOCR runs to July 2024, but far fewer crashes were posted after 2019 (about 3,800 "
+    "reports in 2019, 300 in 2023). Risk and severity models train on 2016-2019 plus "
+    "2021-2024 with a reporting-period flag and equal weight per period; 2020 is left out. "
+    "The window is set in `configs/model.yaml`.\n"
     "- Ambulance stations come from OpenStreetMap and are incomplete; official Red Cross and "
     "Civil Defense lists would replace them.\n"
     "- Speed limits and street lighting are too sparsely mapped in OSM to use.")

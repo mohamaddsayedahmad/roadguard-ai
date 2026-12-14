@@ -59,6 +59,8 @@ def week_bootstrap(diff: np.ndarray, weeks: np.ndarray, rng: np.random.Generator
 def load_panel() -> pd.DataFrame:
     proc = REPO_ROOT / data_config()["paths"]["processed"]
     panel = pd.read_parquet(proc / "district_week.parquet")
+    # Weather and Tari'ak traffic features exist for 2016-2019 only.
+    panel = panel[panel["week"] < TEST_END]
     weather = pd.read_parquet(proc / "caza_week_weather.parquet")
     panel = panel.merge(weather, on=["caza_code", "week"], how="left")
     static = pd.read_csv(proc / "caza_traffic_static.csv", dtype={"caza_code": str})

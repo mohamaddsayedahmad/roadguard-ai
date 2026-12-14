@@ -11,9 +11,16 @@ page_header("Risk forecast",
 s = require("risk")
 meta = s.metadata("risk")
 weeks = risk.weeks(s)
-caveat("The model was trained on 2016-2018. Weeks in 2019 are true out-of-sample forecasts; "
-       "earlier weeks are shown for context. Counts are <b>reported</b> crashes (LOCR), which "
-       "under-count rural districts.")
+test_label = meta.get("test_label", "2019")
+train_years = (f"{pd.Timestamp(meta['train_start']).year}-"
+               f"{(pd.Timestamp(meta['train_end']) - pd.Timedelta(days=1)):%b %Y}")
+excluded = meta.get("excluded_periods", [])
+skip = (" and leaves out " + ", ".join(f"{pd.Timestamp(a).year}" for a, _ in excluded)
+        if excluded else "")
+caveat(f"The model was trained on {train_years}{skip}. Weeks from {test_label} on are true "
+       "out-of-sample forecasts; earlier weeks are shown for context. Counts are "
+       "<b>reported</b> crashes (LOCR), which under-count rural districts and fall sharply "
+       "after 2019 because far fewer crashes were posted, not because roads got safer.")
 
 week = st.select_slider("Week", options=weeks, value=weeks[-1],
                         format_func=lambda w: pd.Timestamp(w).strftime("%d %b %Y"))
@@ -53,7 +60,10 @@ fig = go.Figure()
 fig.add_vrect(x0=pd.Timestamp(meta["train_end"]), x1=h["week"].max(),
               fillcolor="rgba(61,139,253,0.10)",
               line_width=0,
-              annotation_text="out-of-sample (2019)", annotation_position="top left")
+              annotation_text=f"out-of-sample ({test_label})", annotation_position="top left")
+for a, b in excluded:
+    fig.add_vrect(x0=pd.Timestamp(a), x1=pd.Timestamp(b), fillcolor="rgba(120,120,120,0.12)",
+                  line_width=0, annotation_text="left out", annotation_position="top left")
 fig.add_trace(go.Bar(x=h["week"], y=h["observed"], name="observed reports",
                      marker_color=GREY, opacity=0.55))
 fig.add_trace(go.Scatter(x=h["week"], y=h["expected"], name="model expectation",
@@ -63,11 +73,11 @@ fig.update_layout(legend=dict(orientation="h", y=1.08, x=0), yaxis_title="report
                   bargap=0.05)
 st.plotly_chart(style_fig(fig, 360), width="stretch")
 
-t = meta["test_2019"]
-hm = meta["test_2019_historical_mean"]
+t = meta.get("test", meta.get("test_2019"))
+hm = meta.get("test_historical_mean", meta.get("test_2019_historical_mean"))
 c1, c2, c3 = st.columns(3)
-c1.metric("Poisson deviance, 2019 (lower is better)", f"{t['poisson_deviance']:.3f}",
+c1.metric(f"Poisson deviance, {test_label} (lower is better)", f"{t['poisson_deviance']:.3f}",
           delta=f"{t['poisson_deviance'] - hm['poisson_deviance']:+.3f} vs historical mean",
           delta_color="inverse")
-c2.metric("Mean absolute error, 2019", f"{t['mae']:.2f} reports")
+c2.metric(f"Mean absolute error, {test_label}", f"{t['mae']:.2f} reports")
 c3.metric("PR-AUC for any crash that week", f"{t['pr_auc']:.3f}")

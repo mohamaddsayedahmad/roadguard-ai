@@ -33,10 +33,16 @@ ex = s.severity_explained.copy()
 ex["crash type"] = ex["category_group"].map(severity.CATEGORY_LABELS)
 ex["outcome"] = np.where(ex["fatal"] == 1, "fatal", "injury only")
 groups = [c[2:] for c in ex.columns if c.startswith("c_")]
-caveat(f"Logistic regression trained on LOCR casualty crashes 2016-2018; everything below is "
-       f"scored on the {len(ex):,} casualty crashes of 2019, which the model never saw. The "
-       "hour is when the report was posted, not the crash time. A pattern model for "
-       "planning, not a triage tool.")
+TL = meta.get("test_label", "2019")
+_tw = meta.get("train_window", ["2016-01-01", "2019-01-01"])
+_skip = ", ".join(str(pd.Timestamp(a).year) for a, _ in meta.get("excluded_periods", []))
+TRAIN = (f"{pd.Timestamp(_tw[0]).year}-{pd.Timestamp(_tw[1]) - pd.Timedelta(days=1):%b %Y}"
+         + (f" (without {_skip})" if _skip else ""))
+caveat(f"Logistic regression trained on LOCR casualty crashes {TRAIN}; everything below is "
+       f"scored on the {len(ex):,} casualty crashes of {TL}, which the model never saw. The "
+       "hour is when the report was posted, not the crash time. After 2020 fewer crashes "
+       "were posted and more of them fatal, so the model has a reporting-period factor. A "
+       "pattern model for planning, not a triage tool.")
 
 TYPE_COLORS = {"Vehicle with vehicle": BLUE, "Vehicle with barrier": "#8E9BB0",
                "Pedestrian hit": RED, "Motorcycle (not truck)": AMBER,
@@ -51,7 +57,7 @@ with tab_imp:
     imp = ex[[f"c_{g}" for g in groups]].abs().mean().rename(lambda c: c[2:]).sort_values()
     fig = go.Figure(go.Bar(x=imp.values, y=imp.index, orientation="h", marker_color=RED,
                            hovertemplate="%{y}: %{x:.3f}<extra></extra>"))
-    fig.update_layout(title="Served model: mean |contribution|, 2019 crashes",
+    fig.update_layout(title=f"Served model: mean |contribution|, {TL} crashes",
                       xaxis_title="average shift in log-odds of a fatal outcome")
     c1.plotly_chart(style_fig(fig, 420), width="stretch")
     shap = s.analytics_report["severity_shap"]
@@ -61,13 +67,13 @@ with tab_imp:
                       xaxis_title="log-odds")
     c2.plotly_chart(style_fig(fig, 420), width="stretch")
     top_lr, top_gb = imp.index[::-1][:2].tolist(), sh.index[::-1][:2].tolist()
-    st.caption("Left: exact contributions of the served logistic model, grouped into nine "
-               "factors and averaged over 2019; it leans most on "
+    st.caption("Left: exact contributions of the served logistic model, grouped into "
+               f"factors and averaged over {TL}; it leans most on "
                f"{top_lr[0]} and {top_lr[1]}. Right: permutation SHAP of a gradient-boosting "
                f"model on {shap['n_explained']:,} 2019 crashes, per raw feature; its top two "
                f"are {top_gb[0]} and {top_gb[1]}. Grouping differs, so the two lists are a "
                "cross-check of direction, not a ranking contest.")
-    st.markdown("##### Summary: every 2019 crash, every factor")
+    st.markdown(f"##### Summary: every {TL} crash, every factor")
     long = ex.melt(id_vars=["outcome", "crash type"], value_vars=[f"c_{g}" for g in groups],
                    var_name="factor", value_name="contribution")
     long["factor"] = long["factor"].str[2:]
@@ -93,22 +99,23 @@ with tab_imp:
     st.plotly_chart(style_fig(fig, 470), width="stretch")
 
 with tab_perf:
-    t, b = meta["test_2019"], meta["test_2019_base_rate"]
+    t = meta.get("test", meta.get("test_2019"))
+    b = meta.get("test_base_rate", meta.get("test_2019_base_rate"))
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("PR-AUC, 2019", f"{t['pr_auc']:.3f}", delta=f"chance {b['pr_auc']:.3f}",
+    c1.metric(f"PR-AUC, {TL}", f"{t['pr_auc']:.3f}", delta=f"chance {b['pr_auc']:.3f}",
               delta_color="off")
-    c2.metric("ROC-AUC, 2019", f"{t['roc_auc']:.3f}")
+    c2.metric(f"ROC-AUC, {TL}", f"{t['roc_auc']:.3f}")
     c3.metric("Calibration error (ECE)", f"{t['ece']:.3f}")
     c4.metric("Fatal crashes in riskiest 10%", pct(t["recall_top10"]))
     c1, c2 = st.columns(2, gap="large")
-    rel = pd.DataFrame(meta["reliability_2019"])
+    rel = pd.DataFrame(meta.get("reliability", meta.get("reliability_2019")))
     top = rel[["mean_pred", "observed"]].to_numpy().max() * 1.1
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=[0, top], y=[0, top], mode="lines",
                              line=dict(color=GREY, dash="dash"), name="perfect"))
     fig.add_trace(go.Scatter(x=rel["mean_pred"], y=rel["observed"], mode="lines+markers",
                              marker=dict(size=9, color=RED), line=dict(color=RED),
-                             name="model, 2019"))
+                             name=f"model, {TL}"))
     fig.update_layout(title="Calibration: predicted vs observed fatal share",
                       xaxis_title="predicted (tenths of crashes)", yaxis_title="observed",
                       xaxis_tickformat=".0%", yaxis_tickformat=".0%",
@@ -123,17 +130,18 @@ with tab_perf:
     fig.add_trace(go.Scatter(x=ranked["share"], y=ranked["caught"], mode="lines",
                              line=dict(color=GREEN, width=2.5), name="model ranking"))
     fig.update_layout(title="Gain: fatal crashes found when checking the riskiest first",
-                      xaxis_title="share of 2019 casualty crashes, riskiest first",
+                      xaxis_title=f"share of {TL} casualty crashes, riskiest first",
                       yaxis_title="share of fatal crashes found", xaxis_tickformat=".0%",
                       yaxis_tickformat=".0%", legend=dict(x=0.55, y=0.1))
     c2.plotly_chart(style_fig(fig, 400), width="stretch")
-    st.caption(f"2019: {int(ex['fatal'].sum())} fatal out of {len(ex):,} casualty crashes "
+    st.caption(f"{TL}: {int(ex['fatal'].sum())} fatal out of {len(ex):,} casualty crashes "
                f"({ex['fatal'].mean():.1%}). PR-AUC is the headline because fatal crashes are "
                "rare; a model that ranked at random would score the base rate.")
 
 with tab_one:
-    mode = st.segmented_control("Explain", ["A real 2019 crash", "A what-if scenario"],
-                                default="A real 2019 crash", label_visibility="collapsed")
+    real = f"A real {TL} crash"
+    mode = st.segmented_control("Explain", [real, "A what-if scenario"],
+                                default=real, label_visibility="collapsed")
     if mode == "A what-if scenario":
         form, result = st.columns([2, 3], gap="large")
         with form:
@@ -168,7 +176,7 @@ with tab_one:
             ex["label"] = (ex["posted_at"].dt.strftime("%d %b %Y %H:%M") + " · "
                            + ex["caza"] + " · " + ex["crash type"])
             pick_from = st.radio("Show", ["Highest predicted risk", "Fatal crashes",
-                                          "All 2019 crashes"], horizontal=True)
+                                          f"All {TL} crashes"], horizontal=True)
             pool = ex.sort_values("p_fatal", ascending=False)
             if pick_from == "Fatal crashes":
                 pool = pool[pool["fatal"] == 1]
@@ -241,10 +249,10 @@ with tab_dep:
                        category_orders={xcol: order},
                        labels={"y": f"contribution of {g}", xcol: xlabel})
         fig.update_traces(marker=dict(size=4, opacity=0.7), jitter=0.8)
-    fig.update_layout(title=f"Dependence: how {g} moves the prediction, 2019 crashes",
+    fig.update_layout(title=f"Dependence: how {g} moves the prediction, {TL} crashes",
                       legend=dict(title=None))
     st.plotly_chart(style_fig(fig, 520 if not numeric else 440), width="stretch")
-    st.caption("Like a SHAP dependence plot: each dot is a 2019 casualty crash, placed by the "
+    st.caption(f"Like a SHAP dependence plot: each dot is a {TL} casualty crash, placed by the "
                "factor's value and its contribution to the log-odds; colour shows the crash "
                "type. The logistic model gives exact contributions, so no sampling is "
                "involved.")

@@ -27,7 +27,7 @@ class ModelInfo(BaseModel):
 class RiskRequest(BaseModel):
     caza_code: CazaCode = Field(examples=["10"], description="Two-digit caza (district) code")
     week: date = Field(examples=["2019-06-10"],
-                       description="Any day of the target week (2016-04 to 2019-12)")
+                       description="Any day of the target week (2016-04 to 2024-07)")
 
 
 class RiskForecast(BaseModel):

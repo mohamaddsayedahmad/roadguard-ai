@@ -6,6 +6,11 @@ LOCR reports posted that week in that caza.
 Leakage rule: every feature for week ``t`` uses only information available before
 week ``t`` starts (counts from weeks ``< t``, the calendar, and static road network
 features from a map snapshot taken before the modelling window).
+
+Reporting volume: LOCR posts fall sharply after 2019. ``national_roll_mean_13`` (national
+reports over the previous 13 weeks) tracks the current reporting level, and the optional
+``reporting_regime`` flag (1 from the window's ``regime_break`` on, see
+``roadguard.periods``) lets the model shift its baseline for the post-2020 period.
 """
 
 from __future__ import annotations
@@ -18,8 +23,9 @@ from roadguard.ingestion.locr import CAZA_CODES
 TARGET = "count"
 HISTORY_FEATURES = [
     "lag_1", "lag_2", "lag_4", "roll_mean_4", "roll_mean_13", "roll_mean_52",
-    "national_lag_1", "national_roll_mean_4", "caza_share_hist",
+    "national_lag_1", "national_roll_mean_4", "national_roll_mean_13", "caza_share_hist",
 ]
+REGIME_FEATURE = "reporting_regime"
 CALENDAR_FEATURES = ["woy_sin", "woy_cos", "woy_sin2", "woy_cos2"]
 ROAD_FEATURES = ["log_road_km_total", "road_density_km_per_km2", "major_road_share"]
 
@@ -53,6 +59,7 @@ def add_history_features(panel: pd.DataFrame) -> pd.DataFrame:
     nat_past = national.shift(1)
     p["national_lag_1"] = p["week"].map(nat_past)
     p["national_roll_mean_4"] = p["week"].map(nat_past.rolling(4, min_periods=4).mean())
+    p["national_roll_mean_13"] = p["week"].map(nat_past.rolling(13, min_periods=13).mean())
     caza_cum = by.transform(lambda s: s.expanding().sum())
     nat_cum = p["week"].map(nat_past.expanding().sum())
     p["caza_share_hist"] = caza_cum / nat_cum.where(nat_cum > 0)
@@ -76,16 +83,23 @@ def add_road_features(panel: pd.DataFrame, roads_by_caza: pd.DataFrame) -> pd.Da
 
 
 def build_panel(reports: pd.DataFrame, roads_by_caza: pd.DataFrame, start: str, end: str,
-                min_history_weeks: int = 13) -> pd.DataFrame:
-    """Full feature panel; rows without ``min_history_weeks`` of history are dropped."""
+                min_history_weeks: int = 13, regime_break: str | None = None) -> pd.DataFrame:
+    """Full feature panel; rows without ``min_history_weeks`` of history are dropped.
+
+    Weeks run from the Monday ``start`` to the Monday ``end`` (both included).
+    """
     p = weekly_counts(reports, start, end)
     p = add_history_features(p)
     p = add_calendar_features(p)
     p = add_road_features(p, roads_by_caza)
     p["caza"] = p["caza_code"].map(CAZA_CODES)
+    p[REGIME_FEATURE] = (0.0 if regime_break is None
+                         else (p["week"] >= pd.Timestamp(regime_break)).astype(float))
     p = p[p["hist_weeks"] >= min_history_weeks].reset_index(drop=True)
     return p
 
 
-def feature_columns() -> list[str]:
-    return HISTORY_FEATURES + CALENDAR_FEATURES + ROAD_FEATURES
+def feature_columns(regime: bool = False) -> list[str]:
+    """Model features; ``regime`` adds the post-2020 reporting flag."""
+    extra = [REGIME_FEATURE] if regime else []
+    return HISTORY_FEATURES + CALENDAR_FEATURES + ROAD_FEATURES + extra

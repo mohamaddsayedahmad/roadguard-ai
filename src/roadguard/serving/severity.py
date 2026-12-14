@@ -1,9 +1,9 @@
 """Task B serving: probability that a casualty crash is fatal, with an explanation.
 
 The served model is the L2 logistic regression from ``pipelines/train_severity.py``
-(trained on 2016-2018; same PR-AUC as boosting on 2019 and well calibrated). It is linear
-in log-odds, so each input's contribution is exact: coefficient x standardised value,
-measured against an average crash of the training years.
+(training years from the window in configs/model.yaml; metadata.json says which). It is
+linear in log-odds, so each input's contribution is exact: coefficient x standardised
+value, measured against an average crash of the latest reporting regime in training.
 """
 
 from __future__ import annotations
@@ -13,7 +13,13 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from roadguard.features.severity import CATEGORICAL, CATEGORY_GROUPS, NUMERIC, build_crashes
+from roadguard.features.severity import (
+    CATEGORICAL,
+    CATEGORY_GROUPS,
+    NUMERIC,
+    REGIME_FEATURE,
+    build_crashes,
+)
 from roadguard.ingestion.locr import CAZA_CODES
 from roadguard.serving.store import ArtifactStore
 
@@ -37,6 +43,7 @@ FEATURE_GROUPS = {
     "road words in report": ["mentions_highway", "mentions_road"],
     "weather that day": ["log_precip_mm_day", "rain_day", "t2m_c_day"],
     "reporting outlet": ["source_acc"],
+    "reporting period": [REGIME_FEATURE],
 }
 
 
@@ -92,7 +99,15 @@ def scenario_features(store: ArtifactStore, s: CrashScenario) -> pd.DataFrame:
     weather = pd.DataFrame({"caza_code": [s.caza_code], "day": [day],
                             "precip_mm": [s.precip_mm], "t2m_c": [s.temperature_c]})
     row = build_crashes(report, store.severity_roads, weather, "2000-01-01", "2100-01-01")
-    return row[NUMERIC + CATEGORICAL]
+    # Scenarios are scored in the latest reporting regime of the training data.
+    row[REGIME_FEATURE] = float(meta.get("serving_regime", 0.0))
+    return row[model_columns(store)]
+
+
+def model_columns(store: ArtifactStore) -> list[str]:
+    """Input columns of the served model (older exports have no reporting_regime)."""
+    cols = store.metadata("severity").get("features")
+    return list(cols) if cols else NUMERIC + CATEGORICAL
 
 
 def contributions(model, x: pd.DataFrame) -> pd.Series:
