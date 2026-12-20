@@ -109,7 +109,7 @@ Negative binomial model of caza-week counts fit on 2016-2019, standardised featu
 
 ## Task B severity model: SHAP on 2019 crashes
 
-Gradient boosting (settings from `severity_fatal_vs_injury.md`) trained on 2016-2018 and
+Gradient boosting (settings from `severity_fatal_vs_injury_classic.md`) trained on 2016-2018 and
 explained with permutation SHAP on 1,000 randomly drawn crashes from 2019
 (the values add up to the model output within 0.0019). Values are in
 log-odds of a fatal outcome; TreeSHAP was not used because it mis-handles the model's
