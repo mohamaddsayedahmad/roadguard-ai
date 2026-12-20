@@ -15,14 +15,14 @@ Official figures are national monthly totals and undercount deaths.
 
 ## What RoadGuard already does
 
-RoadGuard AI is an open-source research platform, built and tested on 2016-2019 public
-data (crash reports from LOCR, ISF totals, OpenStreetMap, ERA5-Land weather). It answers
-three separate questions:
+RoadGuard AI is an open-source research platform, built and tested on public data from
+2016-2019, with the risk and severity models extended to July 2024 (crash reports from
+LOCR, ISF totals, OpenStreetMap, ERA5-Land weather). It answers three separate questions:
 
 | Tool | What it shows | Result on held-out data |
 |---|---|---|
-| **Weekly risk map** | Expected crash reports for each of the 26 districts next week, with a range | 6% better than each district's historical average on 2019 (Poisson deviance). About level with that average when a whole region is left out of training (Beirut excepted). |
-| **Crash severity** | Probability that a casualty crash is fatal, and why | Ranks fatal crashes at 2.5 times chance (PR-AUC 0.20 vs 0.08), well calibrated. Pedestrian and truck-motorcycle crashes, early-morning hours, and the Bekaa and North are the main risk factors. |
+| **Weekly risk map** | Expected crash reports for each of the 26 districts next week, with a range | 7% better than each district's historical average on 2019 (Poisson deviance). About level with that average when a whole region is left out of training (Beirut excepted). |
+| **Crash severity** | Probability that a casualty crash is fatal, and why | Ranks fatal crashes at 2.5 times chance (PR-AUC 0.20 vs 0.08), well calibrated. On the latest year (Jul 2023 - Jul 2024): PR-AUC 0.34 vs 0.13 by chance. Pedestrian and truck-motorcycle crashes, early-morning hours, and the Bekaa and North are the main risk factors. |
 | **Ambulance coverage** | Drive-time coverage of crash demand from current and alternative base layouts, plus a dispatch simulation | Moving the 31 bases mapped in OpenStreetMap could raise demand within 15 minutes from 68% to 93%. With traffic 30% slower: from 56% to 87%. |
 
 It runs as a web dashboard and an API on an ordinary laptop or a small server. There are
@@ -36,8 +36,9 @@ The results above come from public data with known gaps:
 
 * **The station list is incomplete.** OpenStreetMap shows 32 stations; the Lebanese Red
   Cross alone reports 47 EMS centres.
-* **Crash reports are coarse.** They come from social media, are located only to a
-  village or neighbourhood, and stop being reliable after 2019.
+* **Crash reports are coarse.** They come from social media and are located only to a
+  village or neighbourhood. After 2019 far fewer crashes are posted, so recent years rest
+  on thin data.
 
 Before any of this informs a real decision, it must be recomputed on your data and
 checked against your experience.

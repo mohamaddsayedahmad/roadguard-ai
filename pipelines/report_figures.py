@@ -5,6 +5,13 @@
 Needs the experiment JSON files under reports/ and the exported risk model
 (pipelines/export_models.py). Writes PNGs to reports/figures/final/. Every number plotted
 comes from those files; nothing is typed in by hand.
+
+The report's main results are for the classic 2016-2019 window (test year 2019), so the
+Task A and Task B figures read the ``*_classic.json`` reports
+(``train_risk_baselines.py --window classic`` and ``train_severity.py --window classic``).
+The 2019 forecast figure needs a risk model that has not seen 2019: it is drawn only when
+the exported risk model is the classic one (``export_models.py --window classic``) and is
+skipped otherwise, keeping the figure already on disk.
 """
 
 from __future__ import annotations
@@ -51,8 +58,15 @@ def save(fig, name: str) -> None:
 
 def task_a_forecasts(store: ArtifactStore) -> None:
     """2019 weekly forecasts with 80% intervals against what LOCR recorded."""
+    meta = store.metadata("risk")
+    window = meta.get("window", {}).get("name", "classic")
+    if window != "classic":
+        print(f"skipped task_a_forecasts_2019.png: the exported risk model uses the "
+              f"'{window}' window, which trained on 2019. Run "
+              f"export_models.py --window classic to redraw it.")
+        return
     panel = store.risk_panel
-    alpha = store.metadata("risk")["alpha"]
+    alpha = meta["alpha"]
     test = panel[(panel["week"] >= "2019-01-01") & (panel["week"] < "2020-01-01")]
     picks = ["22", "51", "35"]  # Matn (busiest), Zahle (middle), Akkar (sparse)
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.4), sharex=True)
@@ -79,7 +93,7 @@ def task_a_forecasts(store: ArtifactStore) -> None:
 
 def task_a_deviance() -> None:
     """Test deviance of the baselines, the context features and the regional hold-out."""
-    base = load("experiments/risk_baselines_district_week.json")["test"]
+    base = load("experiments/risk_baselines_district_week_classic.json")["test"]
     ctx = load("experiments/risk_context_features.json")
     hold = load("experiments/risk_spatial_holdout.json")["pooled"]
     same_week = ctx["test"]["negative_binomial | + weather, same week (forecast proxy)"]
@@ -105,7 +119,7 @@ def task_a_deviance() -> None:
 
 
 def task_b_calibration() -> None:
-    sev = load("experiments/severity_fatal_vs_injury.json")["test"]
+    sev = load("experiments/severity_fatal_vs_injury_classic.json")["test"]
     fig, ax = plt.subplots(figsize=(5.2, 4.4))
     top = 0
     for name, label, color in (("logistic", "logistic (served)", BLUE),

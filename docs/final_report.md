@@ -25,10 +25,10 @@ wait** (Response).
 1. **The data support district-level forecasting, not road segments.** LOCR places each
    report at a named place and its caza (district), not at a crash point. So Task A
    forecasts crash reports for each of the 26 cazas each week. The stable reporting window
-   is 2016-2019.
+   is 2016-2019; after 2020 far fewer crashes are posted (Section 5.5).
 2. **Weekly district forecasts beat the historical average on an unseen year.** On 2019,
-   a negative binomial model lowers Poisson deviance by 6.1% against each district's
-   historical mean (1.241 vs 1.322). The district's own recent history carries almost all
+   a negative binomial model lowers Poisson deviance by 7.3% against each district's
+   historical mean (1.226 vs 1.322). The district's own recent history carries almost all
    of the signal. Previous-week weather and Tari'ak traffic speeds add nothing. Same-week
    weather, standing in for a perfect forecast, would add about 1%.
 3. **The model transfers between regions, except to Beirut.** Fit on five governorates, it
@@ -49,9 +49,15 @@ wait** (Response).
    to 93-97%. This holds even with all speeds cut by 30% (87% vs 56% for the current
    sites). It rests on two assumptions: OSM shows only part of the real station network,
    and drive times use fixed speeds.
-7. **A working platform.** A versioned model store, a FastAPI service (13 endpoints) and a
-   six-page Streamlit dashboard serve all three products. 57 automated tests and CI check
-   them.
+7. **The models carry over to recent years once reporting changes are modelled.** Trained
+   on 2016-2019 plus 2021 to July 2023 (2020 left out), with a flag for the post-2020
+   reporting level, and tested on July 2023 to July 2024: the severity model's PR-AUC rises
+   from 0.245 to 0.340 against a model trained on 2016-2018 only, a clear gain. For weekly
+   counts the change is within noise (deviance 1.369 vs 1.377). Models trained on 2021
+   onward alone score best on that year, which shows that reporting habits have shifted.
+8. **A working platform.** A versioned model store, a FastAPI service (13 endpoints) and a
+   Streamlit dashboard serve all three products. 92 automated unit tests, a PostGIS schema
+   test and CI check them.
 
 **What it would take to go further:** current official crash records with locations
 (ISF), the real station list and call logs (Lebanese Red Cross, Civil Defence), and a
@@ -105,6 +111,8 @@ data and metric, and never merged into one score:
   data can and cannot support.
 * District-week risk forecasts, evaluated on an unseen year and on held-out regions, with
   an honest test of whether weather and traffic help.
+* A test of the models on the most recent year (July 2023 to July 2024), with the change in
+  reporting after 2020 modelled explicitly.
 * A calibrated severity model with SHAP explanations.
 * A district hot-spot and road-network analysis.
 * An ambulance base location and dispatch simulation on a 2.3-million-node national road
@@ -125,8 +133,8 @@ data and metric, and never merged into one score:
 | OpenStreetMap, Geofabrik | road network, 2026-11-01 snapshot | 2026 | drive-time graph (Response) |
 | OpenStreetMap via Overpass | ambulance, Red Cross and Civil Defence stations; hospitals | 2026 | current bases, hospitals |
 | geoBoundaries LBN ADM2 | 26 caza polygons | current | spatial join, maps, neighbours |
-| ERA5-Land (Copernicus) | hourly precipitation and temperature, one land grid point per caza | 2016-2019 | weather features |
-| Tari'ak (tari2ak.com) | 6 million app speed points map-matched to OSM | 2015 to Oct 2019 | traffic features |
+| ERA5-Land (Copernicus) | hourly precipitation and temperature, one land grid point per caza | 2016-2019 and 2021 to Jul 2024 | weather features |
+| Tari'ak (tari2ak.com) | 6,006,041 app speed points map-matched to OSM | Mar 2014 or Mar 2015 (the publisher states both) to Oct 2019 | traffic features |
 
 Raw files are downloaded once, checksummed (SHA-256) and never overwritten. Each model
 artifact records the checksums of the files it was built from.
@@ -143,7 +151,8 @@ The profile (`reports/research/locr_profile.md`) set the design of the whole pro
   cadastral code and the district polygon agree for 96.8% of reports.
 * **Coverage changes over time.** One account (`tmclebanon`) supplies most reports, and
   it posts far less after 2020. The drop is a reporting change, not a fall in crashes, so
-  **2016-2019 is the usable window**.
+  **2016-2019 is the main window**. Section 5.5 tests whether the later years can be added
+  when the change in reporting is modelled.
 * **Under-reporting.** Monthly LOCR and ISF crash counts correlate only weakly (r = 0.36
   over 39 months). LOCR records 55.3% of the deaths ISF counted in 2016-2018.
 * **Sparsity.** In 2016-2019, 66.9% of caza-weeks have at least one report. The median
@@ -221,8 +230,8 @@ A discrete-event simulation then measures response times for a year of calls.
 * **Geographic hold-out:** each of the six traditional governorates is held out in turn.
   The model is fit on 2016-2018 weeks of the other five, then forecasts the held-out
   cazas' 2019 weeks from their own count history.
-* **Served model:** NB2 refit on all weeks before 2019, so that every 2019 week in the app
-  is out of sample.
+* **Extended window:** the same models trained on 2016-2019 plus 2021 to July 2023 and
+  tested on July 2023 to July 2024 (Section 5.5).
 
 ### 4.2 Task B: severity
 
@@ -284,26 +293,33 @@ A discrete-event simulation then measures response times for a year of calls.
 
 ### 5.1 Task A: weekly district forecasts
 
-**Test year 2019** (`reports/experiments/risk_baselines_district_week.md`):
+**Test year 2019** (`reports/experiments/risk_baselines_district_week_classic.md`):
 
 | Model | MAE | RMSE | Poisson deviance | PR-AUC (any report) | Brier |
 |---|---|---|---|---|---|
 | Historical mean (per caza) | 1.335 | 1.982 | 1.322 | 0.941 | 0.117 |
 | Mean of last 4 weeks | 1.359 | 1.976 | 2.303 | 0.941 | 0.126 |
-| Poisson GLM | 1.339 | 1.966 | **1.239** | 0.948 | 0.118 |
-| Negative binomial GLM | 1.343 | 1.994 | 1.241 | 0.948 | 0.117 |
+| Poisson GLM | 1.326 | 1.959 | **1.225** | 0.948 | 0.117 |
+| Negative binomial GLM | 1.330 | 1.978 | 1.226 | 0.948 | 0.117 |
+
+These numbers use the current feature set, which includes national reports over the
+previous 13 weeks (`national_roll_mean_13`, added with the extended window). The weather
+and traffic experiment, the regional hold-out, the forecast drivers and the 2019 interval
+and over-forecast checks below, and the figure that follows, were computed before that feature was added (the
+GLMs then scored 1.239 and 1.241, 6.3% and 6.1% below the historical mean). They will be
+re-run with the current features.
 
 ![Task A deviance by variant](../reports/figures/final/task_a_deviance_2019.png)
 
-* **Both GLMs beat the historical mean** on deviance by about 6%. The 4-week mean predicts
+* **Both GLMs beat the historical mean** on deviance by about 7%, and on MAE and RMSE. The 4-week mean predicts
   zero after four quiet weeks, which the deviance punishes when a report then arrives.
 * **What drives the forecast:** the 52-week rolling mean (rate ratio 2.38 per SD), the
   13-week mean (1.24) and last week's national count (1.19). A district's long-run level
   matters most, with a small adjustment for recent weeks.
-* **Overdispersion is mild:** Pearson dispersion is 1.23 and NB alpha is 0.085.
+* **Overdispersion is mild:** Pearson dispersion is 1.22 and NB alpha is 0.078.
 * **Intervals are conservative:** 91% of 2019 caza-weeks fall inside the nominal 80%
   interval (2.4% below, 6.3% above).
-* **The served model over-forecasts 2019 slightly:** it predicts a mean of 3.03 reports
+* **The 2019 model over-forecasts 2019 slightly:** it predicts a mean of 3.03 reports
   per caza-week against 2.79 observed. LOCR's reporting volume was already easing in 2019.
 
 ![Weekly forecasts vs reported crashes, 2019](../reports/figures/final/task_a_forecasts_2019.png)
@@ -341,13 +357,13 @@ A discrete-event simulation then measures response times for a year of calls.
 
 ### 5.2 Task B: severity of casualty crashes
 
-**Test year 2019** (`reports/experiments/severity_fatal_vs_injury.md`; intervals are 95%
-bootstrap):
+**Test year 2019** (`reports/experiments/severity_fatal_vs_injury_classic.md`; intervals
+are 95% bootstrap):
 
 | Model | PR-AUC | ROC-AUC | Brier | Brier skill | ECE | Precision, top 10% | Recall, top 10% |
 |---|---|---|---|---|---|---|---|
 | Base rate (no skill) | 0.079 | 0.500 | 0.0732 | 0 | 0.014 | 0.089 | 0.112 |
-| Logistic (served) | 0.198 [0.160, 0.250] | 0.706 [0.671, 0.742] | 0.0692 | +5.4% | 0.014 | 0.238 | 0.300 |
+| Logistic | 0.198 [0.160, 0.250] | 0.706 [0.671, 0.742] | 0.0692 | +5.4% | 0.014 | 0.238 | 0.300 |
 | Gradient boosting | 0.198 [0.165, 0.250] | 0.720 [0.684, 0.755] | 0.0691 | +5.6% | 0.014 | 0.242 | 0.305 |
 
 ![Calibration of the severity models on 2019](../reports/figures/final/task_b_calibration_2019.png)
@@ -357,7 +373,7 @@ bootstrap):
   fatal, against 8% overall.
 * **The gain is real but modest** (Brier skill about 5%). Boosting is not better than
   logistic regression: every interval overlaps, so the simpler, more transparent model is
-  the one served.
+  the one served (on the extended window too, where boosting does worse; Section 5.5).
 * **What drives severity.** On the 2019 test crashes:
   * The largest factors are district (mean |SHAP| 0.48 log-odds) and crash type (0.39),
     then post hour (0.23).
@@ -431,6 +447,66 @@ Bayes:
 47 EMS centres. "Current" therefore means "currently mapped", and the gains are upper
 bounds over the mapped network. They must be recomputed on the official station list.
 
+### 5.5 Recent years: training on 2016-2024 without 2020
+
+LOCR runs to July 2024, but reporting changes sharply after 2019
+(`reports/experiments/window_comparison.md`):
+
+| Year | LOCR reports | of which `tmclebanon` | Fatal share of casualty crashes |
+|---|---|---|---|
+| 2016 | 3,132 | 2,298 | 10.2% |
+| 2017 | 3,805 | 3,013 | 8.6% |
+| 2018 | 4,300 | 3,790 | 6.9% |
+| 2019 | 3,791 | 3,609 | 7.9% |
+| 2020 | 2,461 | 2,290 | 9.9% |
+| 2021 | 1,233 | 1,052 | 13.6% |
+| 2022 | 576 | 392 | 19.6% |
+| 2023 | 300 | 170 | 20.1% |
+| 2024 (to July) | 715 | 265 | 12.0% |
+
+Reports fall about tenfold between 2018 and 2023, and the crashes that still get posted are
+more often fatal. Both are reporting changes (COVID-19 lockdowns, the economic crisis, the
+2021 fuel shortage, fewer posts by the traffic-management account), not roads becoming ten
+times safer.
+
+**Design.** 2020 is left out of training and scoring; its counts still feed the lag
+features of early 2021. Both models get a `reporting_regime` flag (1 from 2021 on), the
+risk model also gets national reports over the past 13 weeks, and training weights give
+2016-2019 and 2021-2024 equal total weight. Every variant is trained up to mid-July 2023
+and scored on the same held-out year, **17 July 2023 to 21 July 2024** (1,378 caza-weeks;
+727 casualty crashes, 13.2% fatal). The year windows live in `configs/model.yaml`, and
+every training script takes `--window`.
+
+| Training data | Risk: deviance | Risk: MAE | Risk: PR-AUC | Severity: PR-AUC | Severity: Brier | Severity: mean predicted fatal |
+|---|---|---|---|---|---|---|
+| 2016-2018 (the earlier served models) | 1.377 | 0.795 | 0.655 | 0.245 | 0.1131 | 7.7% |
+| 2016-2019 | 1.368 | 0.782 | 0.659 | 0.218 | 0.1138 | 8.0% |
+| 2016-2019 + 2021 to Jul 2023, flag and balanced weights (**served**) | 1.369 | 0.674 | 0.704 | 0.340 | 0.1013 | 12.9% |
+| the same with 2021 also left out | 1.294 | 0.664 | 0.693 | 0.370 | 0.1001 | 17.4% |
+| 2021 to Jul 2023 only | 1.273 | 0.629 | 0.728 | 0.384 | 0.0979 | 11.6% |
+
+* **Severity gains clearly.** Against the 2016-2018 model, PR-AUC rises from 0.245 to
+  0.340 (95% paired bootstrap interval of the change +0.055 to +0.148), ROC-AUC from 0.642
+  to 0.765, and Brier falls (interval -0.017 to -0.007). The old model predicts 7.7% fatal
+  on average where 13.2% were fatal; the new one predicts 12.9%. Logistic regression stays
+  ahead of gradient boosting on this window (PR-AUC 0.340 vs 0.207).
+* **Weekly counts gain within noise.** The served model's deviance is 1.369 against 1.377
+  (interval of the change -0.119 to +0.099). MAE, PR-AUC and Brier improve. The plain
+  mean of the last 4 weeks has the lowest MAE (0.554), because posting picked up from
+  October 2023 faster than the quiet 2021-2023 years suggest: models that saw those years
+  forecast 0.37 reports per caza-week against 0.67 observed.
+* **The most recent years predict the most recent year best.** Models trained on 2021 to
+  July 2023 alone score best in both tasks (risk deviance 1.273, interval of the change
+  against the old model -0.218 to +0.008; severity PR-AUC 0.384). This is further evidence
+  that reporting changed. The served model keeps 2016-2019 because it holds eight times
+  more caza-weeks and every season and district many times over; the balanced weights move
+  it most of the way toward the recent pattern.
+* **Small test year.** 1,378 caza-weeks and 727 crashes, so the intervals matter more than
+  the point values.
+
+Analytics, the ambulance study and the regional hold-out stay on 2016-2019, where
+reporting is stable.
+
 ---
 
 ## 6. The platform
@@ -447,12 +523,16 @@ All three products run in one open-source platform (see
   * Requests and responses use typed schemas.
   * Errors are explicit: 404 for weeks outside the data, 422 for invalid input, and 503
     with the fix when a model is missing.
-* **Dashboard (Streamlit).** It has six pages: an overview, the weekly risk map with each
-  district's history, hot spots and roads, a crash-severity what-if, ambulance coverage
+* **Served models.** The risk and severity models in the app use the extended window
+  (Section 5.5); `export_models.py --window classic` rebuilds the 2016-2019 ones.
+* **Dashboard (Streamlit).** It has eight pages: a command map, a data assistant ("Ask
+  RoadGuard"), the weekly risk map with each district's history, hot spots and roads, a
+  model explainer with a crash-severity what-if, a dispatch replay, ambulance coverage
   with a traffic slider and simulation, and model cards. Every page carries the data
   caveats.
-* **Quality.** 57 unit tests run against toy artifacts built from random numbers and
-  against the real models; continuous integration runs on every change; ruff keeps the
+* **Quality.** 92 unit tests run against toy artifacts built from random numbers and, where
+  the files exist, against the real models (74 need no data); a PostGIS schema test runs
+  against a live database; continuous integration runs on every change; ruff keeps the
   code clean.
 
 <p class="pair"><img src="images/dashboard/risk.png" alt="Dashboard: risk forecast"> <img src="images/dashboard/response.png" alt="Dashboard: ambulance coverage"></p>
@@ -505,9 +585,11 @@ Its value is in explanation and planning, not individual triage:
   of the deaths ISF counted. Every model describes reported crashes.
 * **District level only.** There are no crash coordinates or road ids, so there is no
   segment-level risk and no road-specific advice.
-* **2016-2019 only.** The stable LOCR window ends in 2019. Since then, the economic
-  crisis, COVID-19 and the 2024 conflict have changed travel, roads and emergency
-  services. Results describe that period and need recalibration before any current use.
+* **Mostly 2016-2019.** The stable LOCR window ends in 2019. The extended models add 2021
+  to mid-2024, but far fewer crashes were posted then, so those years carry less
+  information and reflect a different reporting pattern. The economic crisis, COVID-19
+  and the 2024 conflict have changed travel, roads and emergency services. Analytics and
+  the ambulance study describe 2016-2019 and need recalibration before any current use.
 * **Post time, not crash time.** Hour features are accurate to within 1-3 hours.
 * **Source effects.** Severity labels depend on what each account writes. The source is a
   model feature, so its terms reflect reporting, not danger.
@@ -558,16 +640,25 @@ given in `docs/getting_started_windows.md`:
 ```
 python pipelines/profile_locr.py
 python pipelines/build_district_week.py
+python pipelines/train_risk_baselines.py --window classic
 python pipelines/train_risk_baselines.py
 python pipelines/build_context_features.py
 python pipelines/train_risk_context.py
 python pipelines/evaluate_spatial_holdout.py
+python pipelines/train_severity.py --window classic
 python pipelines/train_severity.py
+python pipelines/compare_windows.py
 python pipelines/analytics_districts.py
 python pipelines/optimize_response.py
-python pipelines/export_models.py
+python pipelines/export_models.py --window classic
 python pipelines/report_figures.py
+python pipelines/export_models.py
 ```
+
+The commands with `--window classic` give the 2016-2019 results of Sections 5.1-5.2; the
+others give the extended window of Section 5.5. `report_figures.py` draws the 2019 forecast
+figure only from the classic risk model, so it runs before the final `export_models.py`
+puts the extended models back in place for the app.
 
 * **Determinism:** random seeds are fixed (bootstrap, permutations, simulation).
 * **Models:** each artifact's `metadata.json` names the commit and raw-file checksums it

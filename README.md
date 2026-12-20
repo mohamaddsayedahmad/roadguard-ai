@@ -35,7 +35,7 @@ each report, not a crash point, so forecasts are per district. See
 | Priority | Source | Access | Licence |
 |---|---|---|---|
 | P0 | [LOCR](https://github.com/geoaigroup/locr-public) (CNRS) social-media crash events, 2015+ | public zip | GPL-3.0 repo; cite papers |
-| P0 | [Tari'ak](https://huggingface.co/datasets/tari2ak/lebanon-traffic-dataset) speeds, 6M points, 2014-2019 | gated (accept terms) | ODbL-1.0 |
+| P0 | [Tari'ak](https://huggingface.co/datasets/tari2ak/lebanon-traffic-dataset) speeds, 6M points, 2014/15 to Oct 2019 | gated (accept terms) | ODbL-1.0 |
 | P0 | OpenStreetMap Lebanon (Geofabrik) | public | ODbL-1.0 |
 | P1 | CAS car accidents 2007-2019 (national aggregates) | Open Data Lebanon | not stated |
 | P1 | ERA5-Land hourly; CAS station weather | CDS account; Open Data Lebanon | CC-BY 4.0; not stated |
@@ -79,7 +79,7 @@ docs/         architecture, data inventory, data dictionary, methodology, limita
 ```
 
 ## Results
-**[Final research report](docs/final_report.md)** ([PDF](docs/final_report.pdf)): data, methods, evaluation on 2019 and on held-out regions, limitations and future work. **[Pilot proposal](docs/pilot_pitch.md)** ([PDF](docs/pilot_pitch.pdf)) for the Lebanese Red Cross, Civil Defence or a municipality.
+**[Final research report](docs/final_report.md)** ([PDF](docs/final_report.pdf)): data, methods, evaluation on 2019, on held-out regions and on the latest year (Jul 2023 - Jul 2024), limitations and future work. **[Pilot proposal](docs/pilot_pitch.md)** ([PDF](docs/pilot_pitch.pdf)) for the Lebanese Red Cross, Civil Defence or a municipality.
 
 ## Documentation
 [User guide](docs/user_guide.md) · [Getting started (Windows)](docs/getting_started_windows.md) · [Architecture](docs/architecture.md) · [Data inventory](docs/data_inventory.md) ·

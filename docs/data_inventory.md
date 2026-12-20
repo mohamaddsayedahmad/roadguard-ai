@@ -12,7 +12,7 @@ publish the detail. Machine-readable version: `configs/data.yaml`.
 | Can we do **segment-level** risk forecasting (Task A)? | **Not yet established.** It depends on how many LOCR events can be geocoded to a specific road. If most resolve only to a town or district, Task A must be reframed at district/locality level, or wait for ISF / Red Cross records. |
 | Can we do **severity** prediction (Task B)? | **Possibly.** The 2020 LOCR paper used 8,482 events (Feb 2015 to Feb 2019) with a fatal / not-fatal label (about 5% fatal) and a three-level injury field. Confirm the public zip has these. |
 | Can we build the **road network** and **dispatch** simulation (Task C)? | **Yes.** OSM is complete enough for routing; it does not depend on accident data. |
-| Traffic features? | **Yes for 2014 to 2019 only.** Tari'ak has 6 million speed points map-matched to OSM ways. It ends in October 2019. |
+| Traffic features? | **Yes for 2014/15 to October 2019 only** (the publisher gives the start as both 2014-03-20 and 2015-03-20). Tari'ak has 6 million speed points map-matched to OSM ways. It ends in October 2019. |
 | Weather? | **Yes.** ERA5-Land hourly at about 9 km covers every period; CAS station data are monthly only. |
 
 **Week 3 checkpoint test:** after inspecting the LOCR zip, report the share of events with

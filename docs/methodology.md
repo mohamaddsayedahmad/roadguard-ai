@@ -27,7 +27,7 @@ baseline under temporal and geographic hold-out. It may be false; the ablation (
    locality or caza and say so.
 2. **Time window.** Hourly only if timestamps carry the hour; otherwise daily or weekly.
 3. **Exposure term.** No traffic volume exists. Candidates: segment length, Tari'ak sample
-   density (2014-2019 only), WorldPop population. Each is a proxy; document it.
+   density (2014/15 to Oct 2019 only), WorldPop population. Each is a proxy; document it.
 4. **Reporting bias.** LOCR comes from social media; compare monthly LOCR counts with CAS
    totals for the overlapping years (2015-2019) before trusting spatial patterns.
 
