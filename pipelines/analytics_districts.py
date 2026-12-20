@@ -51,7 +51,7 @@ from roadguard.geospatial.districts import load_districts, load_osm_roads  # noq
 from roadguard.geospatial.road_network import network_features_by_caza  # noqa: E402
 from roadguard.ingestion.download import latest_download  # noqa: E402
 from roadguard.models.risk.baselines import NegativeBinomialGLM  # noqa: E402
-from roadguard.periods import load_window  # noqa: E402
+from roadguard.periods import WEEK, load_window  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_severity  # noqa: E402
@@ -102,7 +102,7 @@ def risk_irr() -> dict:
     proc = REPO_ROOT / data_config()["paths"]["processed"]
     panel = pd.read_parquet(proc / "district_week.parquet")
     feats = feature_columns()
-    m = NegativeBinomialGLM(feats).fit(panel[panel["week"] < "2020-01-01"])
+    m = NegativeBinomialGLM(feats).fit(panel[panel["week"] + WEEK <= pd.Timestamp("2020-01-01")])
     params, bse = m.result_.params, m.result_.bse
     out = {}
     for i, f in enumerate(feats):
@@ -179,7 +179,8 @@ def main(argv: list[str] | None = None) -> int:
     net.to_csv(proc / "caza_road_network_2016.csv", index=False)
 
     panel = pd.read_parquet(proc / "district_week.parquet")
-    panel = panel[panel["week"] < "2020-01-01"]  # rates are for 2016-2019 (YEARS)
+    # rates are for 2016-2019 (YEARS); whole weeks only
+    panel = panel[panel["week"] + WEEK <= pd.Timestamp("2020-01-01")]
     reports = panel.groupby("caza_code")[TARGET].sum().rename("reports")
     shap_res, crashes = severity_shap()
     cas = crashes.groupby("caza_code").agg(casualty_crashes=("fatal", "size"),

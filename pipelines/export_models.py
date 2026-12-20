@@ -37,7 +37,7 @@ from roadguard.features.severity import CATEGORICAL, numeric_features
 from roadguard.geospatial.districts import load_districts
 from roadguard.ingestion.download import latest_download
 from roadguard.models.risk.baselines import NegativeBinomialGLM
-from roadguard.periods import Window, load_window
+from roadguard.periods import WEEK, Window, load_window
 from roadguard.serving.store import models_dir
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -76,7 +76,7 @@ def export_risk(proc: Path, window: Window) -> None:
     feats = feature_columns(window.has_regime)
     panel = train_risk_baselines.load_panel(window)
     panel = panel[(panel["week"] >= window.start) & (panel["week"] < window.end)]
-    train = panel[window.masks(panel["week"])["trainval"]]
+    train = panel[window.masks(panel["week"], WEEK)["trainval"]]
     model = NegativeBinomialGLM(feats).fit(train, window.weights(train["week"]))
     joblib.dump(model, out / "model.joblib")
     panel[["caza_code", "week", TARGET, *feats]].to_parquet(out / "panel.parquet", index=False)

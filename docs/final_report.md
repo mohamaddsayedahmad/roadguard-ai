@@ -30,11 +30,11 @@ wait** (Response).
    a negative binomial model lowers Poisson deviance by 7.3% against each district's
    historical mean (1.226 vs 1.322). The district's own recent history carries almost all
    of the signal. Previous-week weather and Tari'ak traffic speeds add nothing. Same-week
-   weather, standing in for a perfect forecast, would add about 1%.
+   weather, standing in for a perfect forecast, would add about 1.3%.
 3. **The model transfers between regions, except to Beirut.** Fit on five governorates, it
    forecasts the sixth about as well as that district's own historical mean. Beirut is the
    exception: its road density lies far outside the other districts', and the model
-   over-forecasts it by 77%.
+   over-forecasts it by 62%.
 4. **Fatal crashes can be ranked, modestly.** Among casualty crashes, a calibrated logistic
    model reaches PR-AUC 0.20 against a chance level of 0.08 on 2019. Its expected
    calibration error is 0.014. The riskiest tenth of crashes holds 30% of the fatal ones.
@@ -302,24 +302,23 @@ A discrete-event simulation then measures response times for a year of calls.
 | Poisson GLM | 1.326 | 1.959 | **1.225** | 0.948 | 0.117 |
 | Negative binomial GLM | 1.330 | 1.978 | 1.226 | 0.948 | 0.117 |
 
-These numbers use the current feature set, which includes national reports over the
-previous 13 weeks (`national_roll_mean_13`, added with the extended window). The weather
-and traffic experiment, the regional hold-out, the forecast drivers and the 2019 interval
-and over-forecast checks below, and the figure that follows, were computed before that feature was added (the
-GLMs then scored 1.239 and 1.241, 6.3% and 6.1% below the historical mean). They will be
-re-run with the current features.
+The features include national reports over the previous 13 weeks
+(`national_roll_mean_13`), added together with the extended window (Section 5.5). Without
+it the GLMs scored 1.239 and 1.241, 6.3% and 6.1% below the historical mean.
 
 ![Task A deviance by variant](../reports/figures/final/task_a_deviance_2019.png)
 
 * **Both GLMs beat the historical mean** on deviance by about 7%, and on MAE and RMSE. The 4-week mean predicts
   zero after four quiet weeks, which the deviance punishes when a report then arrives.
-* **What drives the forecast:** the 52-week rolling mean (rate ratio 2.38 per SD), the
-  13-week mean (1.24) and last week's national count (1.19). A district's long-run level
-  matters most, with a small adjustment for recent weeks.
+* **What drives the forecast:** the 52-week rolling mean (rate ratio 2.28 per SD), the
+  13-week mean (1.55) and last week's national count (1.16), against national reports
+  over the past 13 weeks (0.86) (`reports/research/analytics_districts.md`). A district's
+  long-run level matters most, with an adjustment for recent weeks and for the national
+  reporting level.
 * **Overdispersion is mild:** Pearson dispersion is 1.22 and NB alpha is 0.078.
 * **Intervals are conservative:** 91% of 2019 caza-weeks fall inside the nominal 80%
-  interval (2.4% below, 6.3% above).
-* **The 2019 model over-forecasts 2019 slightly:** it predicts a mean of 3.03 reports
+  interval (2.6% below, 6.9% above).
+* **The 2019 model over-forecasts 2019 slightly:** it predicts a mean of 2.97 reports
   per caza-week against 2.79 observed. LOCR's reporting volume was already easing in 2019.
 
 ![Weekly forecasts vs reported crashes, 2019](../reports/figures/final/task_a_forecasts_2019.png)
@@ -327,10 +326,10 @@ re-run with the current features.
 **Weather and traffic** (`reports/experiments/risk_context_features.md`):
 
 * The inputs a weekly forecast would actually have, previous-week weather and Tari'ak
-  speeds, change 2019 deviance by between -0.001 and +0.010, with every interval
+  speeds, change 2019 deviance by between -0.002 and +0.007, with every interval
   including zero.
-* Same-week weather, which needs a perfect weather forecast, lowers it by 0.014 (95%
-  interval -0.027 to -0.002), about 1.1%.
+* Same-week weather, which needs a perfect weather forecast, lowers it by 0.016 (95%
+  interval -0.027 to -0.006), about 1.3%.
 * No single weather term is clearly non-zero. Rain may mean more crashes per trip but
   fewer trips and fewer posts.
 
@@ -338,21 +337,22 @@ re-run with the current features.
 
 | Governorate held out | Cazas | Historical mean | NB fit on all regions | NB fit without this region |
 |---|---|---|---|---|
-| Beirut | 1 | 1.361 | 1.623 | 6.348 |
-| Mount Lebanon | 6 | 1.573 | 1.475 | 1.569 |
-| North | 7 | 1.145 | 1.108 | 1.141 |
-| Bekaa | 5 | 1.092 | 1.046 | 1.060 |
-| South | 3 | 1.323 | 1.340 | 1.371 |
-| Nabatieh | 4 | 1.535 | 1.195 | 1.201 |
-| **25 cazas without Beirut** | 25 | 1.321 | 1.225 | 1.265 |
+| Beirut | 1 | 1.361 | 1.553 | 4.710 |
+| Mount Lebanon | 6 | 1.573 | 1.459 | 1.663 |
+| North | 7 | 1.145 | 1.102 | 1.128 |
+| Bekaa | 5 | 1.092 | 1.029 | 1.040 |
+| South | 3 | 1.323 | 1.341 | 1.369 |
+| Nabatieh | 4 | 1.535 | 1.174 | 1.176 |
+| **25 cazas without Beirut** | 25 | 1.321 | 1.213 | 1.275 |
 
-* **Outside Beirut, the model transfers with a small, significant loss:** +0.040 deviance
-  against the model fit on all regions, 95% interval [+0.012, +0.067].
-* **It is then level with each district's own historical mean:** -0.056, interval [-0.124,
-  +0.010].
+* **Outside Beirut, the model transfers with a small, significant loss:** +0.062 deviance
+  against the model fit on all regions, 95% interval [+0.029, +0.095].
+* **It is then level with each district's own historical mean:** -0.046, interval [-0.115,
+  +0.023]. It does better than that mean in Bekaa, Nabatieh and North and worse in Mount
+  Lebanon and the South.
 * **Beirut fails:** its road density is 12 standard deviations above the other
-  districts'. Fit without it, the model forecasts 23.1 reports a week against 13.0
-  observed. With Beirut in training, the forecast is 15.8.
+  districts'. Fit without it, the model forecasts 21.0 reports a week against 13.0
+  observed. With Beirut in training, the forecast is 15.3.
 * **For a pilot**, any new area must be checked against the training range first.
 
 ### 5.2 Task B: severity of casualty crashes
@@ -480,8 +480,8 @@ every training script takes `--window`.
 | Training data | Risk: deviance | Risk: MAE | Risk: PR-AUC | Severity: PR-AUC | Severity: Brier | Severity: mean predicted fatal |
 |---|---|---|---|---|---|---|
 | 2016-2018 (the earlier served models) | 1.377 | 0.795 | 0.655 | 0.245 | 0.1131 | 7.7% |
-| 2016-2019 | 1.368 | 0.782 | 0.659 | 0.218 | 0.1138 | 8.0% |
-| 2016-2019 + 2021 to Jul 2023, flag and balanced weights (**served**) | 1.369 | 0.674 | 0.704 | 0.340 | 0.1013 | 12.9% |
+| 2016-2019 | 1.370 | 0.783 | 0.658 | 0.218 | 0.1138 | 8.0% |
+| 2016-2019 + 2021 to Jul 2023, flag and balanced weights (**served**) | 1.369 | 0.674 | 0.705 | 0.340 | 0.1013 | 12.9% |
 | the same with 2021 also left out | 1.294 | 0.664 | 0.693 | 0.370 | 0.1001 | 17.4% |
 | 2021 to Jul 2023 only | 1.273 | 0.629 | 0.728 | 0.384 | 0.0979 | 11.6% |
 

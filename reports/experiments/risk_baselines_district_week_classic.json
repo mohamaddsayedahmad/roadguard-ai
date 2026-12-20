@@ -5,6 +5,7 @@
     "end": "2020-01-01",
     "exclude": [],
     "regime_break": null,
+    "balance_regimes": false,
     "val": [
       "2018-01-01",
       "2019-01-01"
@@ -101,6 +102,7 @@
   },
   "poisson_pearson_dispersion": 1.2205930579285418,
   "nb_alpha": 0.07759759622701383,
+  "balance_regimes": false,
   "features": [
     "lag_1",
     "lag_2",

@@ -26,6 +26,7 @@ from roadguard.features.district_week import TARGET, feature_columns
 from roadguard.features.traffic import TRAFFIC_PREV, TRAFFIC_STATIC, add_traffic_features
 from roadguard.features.weather import WEATHER_PREV, WEATHER_SAME
 from roadguard.models.risk.baselines import NegativeBinomialGLM, PoissonGLM
+from roadguard.periods import WEEK
 
 VAL_START, TEST_START, TEST_END = "2018-01-01", "2019-01-01", "2020-01-01"
 BASE = feature_columns()
@@ -60,7 +61,8 @@ def load_panel() -> pd.DataFrame:
     proc = REPO_ROOT / data_config()["paths"]["processed"]
     panel = pd.read_parquet(proc / "district_week.parquet")
     # Weather and Tari'ak traffic features exist for 2016-2019 only.
-    panel = panel[panel["week"] < TEST_END]
+    # Whole weeks only: the week of 2019-12-30 is mostly 2020.
+    panel = panel[panel["week"] + WEEK <= pd.Timestamp(TEST_END)]
     weather = pd.read_parquet(proc / "caza_week_weather.parquet")
     panel = panel.merge(weather, on=["caza_code", "week"], how="left")
     static = pd.read_csv(proc / "caza_traffic_static.csv", dtype={"caza_code": str})

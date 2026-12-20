@@ -90,22 +90,23 @@ Negative binomial model of caza-week counts fit on 2016-2019, standardised featu
 
 | feature | rate ratio per SD | 95% CI |
 |---|---|---|
-| lag_1 | 1.074 | [1.021, 1.131] |
-| lag_2 | 1.023 | [0.972, 1.077] |
-| lag_4 | 0.990 | [0.940, 1.042] |
-| roll_mean_4 | 1.152 | [1.010, 1.314] |
-| roll_mean_13 | 1.240 | [1.101, 1.396] |
-| roll_mean_52 | 2.382 | [2.117, 2.681] |
-| national_lag_1 | 1.189 | [1.138, 1.242] |
-| national_roll_mean_4 | 0.901 | [0.862, 0.941] |
-| caza_share_hist | 0.747 | [0.710, 0.785] |
-| woy_sin | 1.040 | [1.019, 1.062] |
-| woy_cos | 0.983 | [0.962, 1.004] |
-| woy_sin2 | 1.024 | [1.003, 1.045] |
-| woy_cos2 | 0.991 | [0.971, 1.011] |
-| log_road_km_total | 1.094 | [1.058, 1.131] |
-| road_density_km_per_km2 | 1.028 | [1.002, 1.055] |
-| major_road_share | 1.004 | [0.977, 1.032] |
+| lag_1 | 1.074 | [1.021, 1.130] |
+| lag_2 | 1.020 | [0.970, 1.073] |
+| lag_4 | 0.993 | [0.944, 1.045] |
+| roll_mean_4 | 1.021 | [0.893, 1.167] |
+| roll_mean_13 | 1.546 | [1.360, 1.758] |
+| roll_mean_52 | 2.282 | [2.029, 2.565] |
+| national_lag_1 | 1.162 | [1.113, 1.214] |
+| national_roll_mean_4 | 1.031 | [0.976, 1.088] |
+| national_roll_mean_13 | 0.863 | [0.834, 0.894] |
+| caza_share_hist | 0.720 | [0.684, 0.758] |
+| woy_sin | 1.038 | [1.017, 1.060] |
+| woy_cos | 0.966 | [0.945, 0.987] |
+| woy_sin2 | 1.015 | [0.995, 1.036] |
+| woy_cos2 | 0.994 | [0.974, 1.014] |
+| log_road_km_total | 1.082 | [1.046, 1.119] |
+| road_density_km_per_km2 | 1.025 | [0.999, 1.051] |
+| major_road_share | 0.999 | [0.972, 1.027] |
 
 ## Task B severity model: SHAP on 2019 crashes
 

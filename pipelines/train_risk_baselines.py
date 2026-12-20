@@ -29,7 +29,7 @@ from roadguard.models.risk.baselines import (
     PoissonGLM,
     RecentMean,
 )
-from roadguard.periods import Window, load_window
+from roadguard.periods import WEEK, Window, load_window
 
 
 def make_models(window: Window) -> list:
@@ -38,7 +38,7 @@ def make_models(window: Window) -> list:
 
 
 def split(panel: pd.DataFrame, window: Window) -> dict[str, pd.DataFrame]:
-    m = window.masks(panel["week"])
+    m = window.masks(panel["week"], WEEK)
     return {k: panel[m[k]] for k in ("train", "val", "test")}
 
 
