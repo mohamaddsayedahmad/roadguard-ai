@@ -1,10 +1,14 @@
 """Train and evaluate Task A baselines on the district-by-week panel.
 
-    python pipelines/train_risk_baselines.py
+    python pipelines/train_risk_baselines.py                  # default window
+    python pipelines/train_risk_baselines.py --window classic # 2016-2019, test 2019
 
-Temporal split (no shuffling): train = weeks before 2018, validation = 2018,
-test = 2019. Validation scores come from models fit on train; test scores from models
-refit on train + validation. Writes reports/experiments/risk_baselines_district_week.{md,json}.
+Temporal split from the window in configs/model.yaml (no shuffling). Default window
+"extended": train = 2016-2019 and 2021 to mid-July 2022, validation = the next 12 months,
+test = 17 July 2023 to 21 July 2024; 2020 is left out. Validation scores come from models
+fit on train; test scores from models refit on train + validation. Writes
+reports/experiments/risk_baselines_district_week.{md,json} (``_<window>`` is added to the
+name for a non-default window).
 """
 
 from __future__ import annotations
@@ -25,29 +29,48 @@ from roadguard.models.risk.baselines import (
     PoissonGLM,
     RecentMean,
 )
+from roadguard.periods import Window, load_window
 
-VAL_START, TEST_START, TEST_END = "2018-01-01", "2019-01-01", "2020-01-01"
 
-
-def make_models() -> list:
-    feats = feature_columns()
+def make_models(window: Window) -> list:
+    feats = feature_columns(window.has_regime)
     return [HistoricalMean(), RecentMean(), PoissonGLM(feats), NegativeBinomialGLM(feats)]
 
 
-def split(panel: pd.DataFrame) -> dict[str, pd.DataFrame]:
-    w = panel["week"]
-    return {
-        "train": panel[w < VAL_START],
-        "val": panel[(w >= VAL_START) & (w < TEST_START)],
-        "test": panel[(w >= TEST_START) & (w < TEST_END)],
-    }
+def split(panel: pd.DataFrame, window: Window) -> dict[str, pd.DataFrame]:
+    m = window.masks(panel["week"])
+    return {k: panel[m[k]] for k in ("train", "val", "test")}
+
+
+def fit(model, df: pd.DataFrame, window: Window):
+    """GLMs get the window's regime-balancing weights; the mean baselines take none."""
+    if isinstance(model, (PoissonGLM, NegativeBinomialGLM)):
+        return model.fit(df, window.weights(df["week"]))
+    return model.fit(df)
+
+
+def load_panel(window: Window) -> pd.DataFrame:
+    panel = pd.read_parquet(REPO_ROOT / data_config()["paths"]["processed"]
+                            / "district_week.parquet")
+    need = window.test[1] - pd.Timedelta(days=7)
+    if panel["week"].max() < need - pd.Timedelta(days=6) or (
+            window.has_regime and "reporting_regime" not in panel):
+        raise SystemExit(f"district_week.parquet ends {panel['week'].max().date()}; rebuild it "
+                         f"for this window: python pipelines/build_district_week.py "
+                         f"--window {window.name}")
+    return panel
+
+
+def out_name(stem: str, window: Window) -> str:
+    return stem if window.name == load_window().name else f"{stem}_{window.name}"
 
 
 def fmt(x: float) -> str:
     return f"{x:.3f}"
 
 
-def render(res: dict, parts: dict, nb: NegativeBinomialGLM, pois: PoissonGLM) -> str:
+def render(res: dict, parts: dict, nb: NegativeBinomialGLM, pois: PoissonGLM,
+           window: Window) -> str:
     def table(stage: str) -> str:
         rows = ["| model | MAE | RMSE | Poisson deviance | PR-AUC (any report) | Brier |",
                 "|---|---|---|---|---|---|"]
@@ -61,14 +84,21 @@ def render(res: dict, parts: dict, nb: NegativeBinomialGLM, pois: PoissonGLM) ->
         f"| {label} | {d['week'].min().date()} to {d['week'].max().date()} | {len(d):,} | "
         f"{d[TARGET].mean():.2f} | {(d[TARGET] > 0).mean():.1%} |"
         for label, d in (("train", parts["train"]), ("validation", parts["val"]), ("test", t)))
-    coefs = pd.Series(nb.result_.params[1:-1], index=nb.features)
+    coefs = pd.Series(nb.coef_, index=nb.features)
     coef_rows = "\n".join(f"| {k} | {v:+.3f} |" for k, v in
                           coefs.reindex(coefs.abs().sort_values(ascending=False).index).items())
     disp = res["poisson_pearson_dispersion"]
     tm = res["test"]
     best = min(tm, key=lambda k: tm[k]["poisson_deviance"])
     gain = 1 - tm[best]["poisson_deviance"] / tm["historical_mean"]["poisson_deviance"]
-    return f"""# Task A baselines: district x week
+    excl = ", ".join(f"{a:%Y-%m-%d} to {b:%Y-%m-%d}" for a, b in window.exclude) or "none"
+    regime = (f"Rows from {window.regime_break:%Y-%m-%d} on carry `reporting_regime = 1`, so "
+              "the model can lower or raise its baseline for the post-2020 reporting level."
+              + (" The GLMs weight the two periods equally (post-2020 caza-weeks count "
+                 "more), so the scarcer recent years are not drowned out."
+                 if window.balance_regimes else "")
+              if window.has_regime else "No reporting-regime flag (one reporting period).")
+    return f"""# Task A baselines: district x week (window: {window.name})
 
 Generated by `pipelines/train_risk_baselines.py` from `data/processed/district_week.parquet`
 (built by `pipelines/build_district_week.py` from LOCR, OSM 2016-01-01 and geoBoundaries).
@@ -78,17 +108,22 @@ Generated by `pipelines/train_risk_baselines.py` from `data/processed/district_w
 starts): lagged and rolling caza counts, national counts of earlier weeks, the caza's
 historical share, week-of-year seasonality, and 2016 road-network features.
 
+**Window `{window.name}`.** {window.description} Left out of training and scoring: {excl}.
+{regime}
+
 | Split | Weeks | Rows | Mean count | Share of caza-weeks with >= 1 report |
 |---|---|---|---|---|
 {split_rows}
 
-The first 13 weeks of 2016 are used only as history for the lag features.
+The first 13 weeks of 2016 are used only as history for the lag features. Excluded weeks
+still feed the lag and rolling features of the weeks after them, because a forecaster in
+early 2021 would have known the 2020 counts.
 
-## Validation (2018), models fit on train
+## Validation ({window.label('val')}), models fit on train
 
 {table('val')}
 
-## Test (2019), models refit on train + validation
+## Test ({window.label('test')}), models refit on train + validation
 
 {table('test')}
 
@@ -114,9 +149,11 @@ History counts enter as log(1 + x), so coefficients compare across features.
 
 ## Caveats
 
-* The target counts **reports**, which depend on who posts. The main account's volume
-  holds through 2019 and falls sharply in 2020, which is why the window stops at 2019. Within
-  it, national-volume features partly track reporting activity rather than road danger.
+* The target counts **reports**, which depend on who posts. The main account posted
+  2,000-3,800 a year in 2016-2019 and 170-1,050 a year in 2021-2023. The national-volume
+  features and the regime flag track that reporting level, not road danger, so a lower
+  forecast after 2020 means fewer *reports*, not safer roads. See
+  `reports/experiments/window_comparison.md` for the effect of adding 2021-2024.
 * Features are strongly correlated (the rolling means and the historical share), so single
   coefficients should not be read as effects.
 * Weather (ERA5) and traffic (Tari'ak) features are not in these baselines yet.
@@ -125,21 +162,22 @@ History counts enter as log(1 + x), so coefficients compare across features.
 
 
 def main(argv: list[str] | None = None) -> int:
-    argparse.ArgumentParser().parse_args(argv)
-    panel = pd.read_parquet(REPO_ROOT / data_config()["paths"]["processed"]
-                            / "district_week.parquet")
-    parts = split(panel)
-    res: dict = {"val": {}, "test": {}}
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--window", help="window name from configs/model.yaml (default: its default)")
+    window = load_window(ap.parse_args(argv).window)
+    panel = load_panel(window)
+    parts = split(panel, window)
+    res: dict = {"window": window.summary(), "val": {}, "test": {}}
 
-    for model in make_models():
-        model.fit(parts["train"])
+    for model in make_models(window):
+        fit(model, parts["train"], window)
         mu, p = model.predict(parts["val"])
         res["val"][model.name] = count_metrics(parts["val"][TARGET], mu, p)
 
     trainval = pd.concat([parts["train"], parts["val"]])
     final = {}
-    for model in make_models():
-        model.fit(trainval)
+    for model in make_models(window):
+        fit(model, trainval, window)
         mu, p = model.predict(parts["test"])
         res["test"][model.name] = count_metrics(parts["test"][TARGET], mu, p)
         final[model.name] = model
@@ -147,18 +185,20 @@ def main(argv: list[str] | None = None) -> int:
     pois = final["poisson_glm"]
     res["poisson_pearson_dispersion"] = float(pois.result_.pearson_chi2 / pois.result_.df_resid)
     res["nb_alpha"] = final["negative_binomial"].alpha_
-    res["features"] = feature_columns()
+    res["balance_regimes"] = window.balance_regimes and window.has_regime
+    res["features"] = feature_columns(window.has_regime)
     res["splits"] = {k: {"rows": len(v), "first_week": str(v["week"].min().date()),
                          "last_week": str(v["week"].max().date())} for k, v in parts.items()}
 
     out = REPO_ROOT / "reports" / "experiments"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "risk_baselines_district_week.json").write_text(
+    stem = out_name("risk_baselines_district_week", window)
+    (out / f"{stem}.json").write_text(
         json.dumps(res, indent=2,
                    default=lambda o: float(o) if isinstance(o, np.floating) else str(o)),
         encoding="utf-8")
-    (out / "risk_baselines_district_week.md").write_text(
-        render(res, parts, final["negative_binomial"], pois), encoding="utf-8")
+    (out / f"{stem}.md").write_text(
+        render(res, parts, final["negative_binomial"], pois, window), encoding="utf-8")
     for stage in ("val", "test"):
         print(stage, {k: round(v["poisson_deviance"], 3) for k, v in res[stage].items()})
     return 0

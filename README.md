@@ -5,7 +5,8 @@ Geospatial machine learning · predictive analytics · explainable AI · emergen
 
 > Status: **working research prototype.** District-week risk forecasts (Task A), crash
 > severity (Task B), hot-spot analytics and ambulance base optimisation run end to end on
-> 2016-2019 data, served by a FastAPI service and a Streamlit dashboard.
+> LOCR data (risk and severity: 2016-2019 and 2021-2024, 2020 left out; analytics and
+> response: 2016-2019), served by a FastAPI service and a Streamlit dashboard.
 > Outputs of this project are research decision-support estimates, not guarantees of
 > future accidents and not instructions for emergency dispatch.
 

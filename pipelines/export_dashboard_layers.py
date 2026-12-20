@@ -7,8 +7,9 @@ Run after export_models.py and optimize_response.py. Writes:
 * places.parquet: LOCR crash reports per gazetteer place and year, 2016-2019 (exact
   duplicate texts removed), with casualty and fatal counts. Points are place centroids,
   not crash locations.
-* severity_2019.parquet: the 2019 test crashes with the served severity model's
-  probability and its per-factor contributions (log-odds), for the explainer.
+* severity_test.parquet: the crashes of the served severity model's test period (Jul 2023 -
+  Jul 2024 by default) with its probability and per-factor contributions (log-odds), for
+  the explainer.
 * routes.json: for the busiest severity-weighted crash place of each caza, the drive-time
   route on the OSM 2026 road graph from the nearest base of each plan, and on to the
   nearest hospital. Times use the same fixed speeds as the location study.
@@ -29,17 +30,17 @@ from pyproj import Transformer
 from scipy.sparse.csgraph import dijkstra
 
 from roadguard.config import REPO_ROOT
-from roadguard.features.severity import CATEGORICAL, NUMERIC
 from roadguard.ingestion.download import latest_download
 from roadguard.ingestion.ems import parse_overpass
 from roadguard.ingestion.locr import CAZA_CODES, enrich, read_locr_zip
-from roadguard.serving.severity import FEATURE_GROUPS, contributions
+from roadguard.periods import load_window
+from roadguard.serving.severity import FEATURE_GROUPS, contributions, model_columns
 from roadguard.serving.store import ArtifactStore, models_dir
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_severity  # noqa: E402
 
-START, END, TEST_START = "2016-01-01", "2020-01-01", "2019-01-01"
+START, END = "2016-01-01", "2020-01-01"  # crash places layer: 2016-2019
 SNAP_LIMIT_M = 2000
 ROUTE_LIMIT_MIN = 180.0
 
@@ -65,10 +66,13 @@ def export_places(out: Path) -> dict:
 
 
 def export_severity(out: Path, store: ArtifactStore) -> dict:
-    crashes = train_severity.load()
-    test = crashes[crashes["posted_at"] >= TEST_START].reset_index(drop=True)
+    """The served model's test-period crashes (2019 for the classic window)."""
+    meta = store.metadata("severity")
+    window = load_window(meta.get("window", {}).get("name", "classic"))
+    crashes = train_severity.load(window)
+    test = crashes[window.masks(crashes["posted_at"])["test"]].reset_index(drop=True)
     model = store.severity_model
-    x = test[NUMERIC + CATEGORICAL]
+    x = test[model_columns(store)]
     p = model.predict_proba(x)[:, 1]
     rows = [contributions(model, x.iloc[[i]]) for i in range(len(x))]
     contrib = pd.DataFrame(rows).add_prefix("c_")
@@ -81,8 +85,9 @@ def export_severity(out: Path, store: ArtifactStore) -> dict:
     table["caza"] = table["caza_code"].map(CAZA_CODES)
     table["p_fatal"] = p
     table = pd.concat([table, contrib], axis=1)
-    table.to_parquet(out / "severity_2019.parquet", index=False)
-    return {"crashes_2019": int(len(table)), "groups": list(FEATURE_GROUPS)}
+    table.to_parquet(out / "severity_test.parquet", index=False)
+    return {"test_crashes": int(len(table)), "test_label": window.label("test"),
+            "groups": list(FEATURE_GROUPS)}
 
 
 def route_coords(pred: np.ndarray, target: int, to_lonlat: Transformer, xy: np.ndarray):

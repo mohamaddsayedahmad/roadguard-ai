@@ -29,6 +29,7 @@ with st.sidebar:
     st.markdown('<div class="rg-brand">Road<span>Guard</span> AI</div>',
                 unsafe_allow_html=True)
     st.caption("Road-safety risk intelligence and emergency response for Lebanon. Research "
-               "prototype on LOCR crash reports 2016-2019, OpenStreetMap and ERA5-Land. "
+               "prototype on LOCR crash reports 2016-2024 (2020 left out), OpenStreetMap and "
+               "ERA5-Land. "
                "Not live data.")
 st.navigation(pages).run()

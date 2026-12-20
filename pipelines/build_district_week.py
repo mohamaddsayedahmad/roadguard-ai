@@ -1,11 +1,14 @@
 """Build the district-by-week dataset for Task A.
 
-    python pipelines/build_district_week.py
+    python pipelines/build_district_week.py                  # default window (configs/model.yaml)
+    python pipelines/build_district_week.py --window classic # 2016-2019 only
 
 Inputs (raw, immutable, from data/raw/MANIFEST.json): LOCR, OSM Lebanon 2016-01-01
 snapshot, geoBoundaries districts. Outputs:
 
-* data/processed/district_week.parquet   panel with target and leakage-safe features
+* data/processed/district_week.parquet   panel with target and leakage-safe features, every
+                                         week of the window (excluded periods such as 2020
+                                         stay in as lag history; the trainers drop them)
 * data/processed/caza_roads_2016.csv     static road-network features per caza
 * reports/research/locr_district_match.md check of LOCR place codes against boundaries
 """
@@ -29,8 +32,15 @@ from roadguard.geospatial.districts import (
 )
 from roadguard.ingestion.download import latest_download
 from roadguard.ingestion.locr import CAZA_CODES, caza_code, enrich, read_locr_zip
+from roadguard.periods import Window, load_window
 
-START, END = "2016-01-04", "2019-12-23"  # first and last Mondays of whole weeks in 2016-2019
+
+def week_range(w: Window) -> tuple[str, str]:
+    """First Monday on or after the start; last Monday whose whole week ends before the end."""
+    first = w.start + pd.Timedelta(days=(7 - w.start.day_of_week) % 7)
+    last_day = w.end - pd.Timedelta(days=7)
+    last = last_day - pd.Timedelta(days=last_day.day_of_week)
+    return f"{first:%Y-%m-%d}", f"{last:%Y-%m-%d}"
 
 
 def match_report(df: pd.DataFrame, places: pd.DataFrame) -> str:
@@ -85,7 +95,10 @@ def match_report(df: pd.DataFrame, places: pd.DataFrame) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    argparse.ArgumentParser().parse_args(argv)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--window", help="window name from configs/model.yaml (default: its default)")
+    window = load_window(ap.parse_args(argv).window)
+    start, end = week_range(window)
     paths = data_config()["paths"]
     processed = REPO_ROOT / paths["processed"]
     processed.mkdir(parents=True, exist_ok=True)
@@ -113,12 +126,13 @@ def main(argv: list[str] | None = None) -> int:
     road_feats = road_features_by_caza(roads, districts)
     road_feats.to_csv(processed / "caza_roads_2016.csv", index=False)
 
-    panel = build_panel(df, road_feats, START, END)
-    missing = panel[feature_columns()].isna().sum()
+    regime = f"{window.regime_break:%Y-%m-%d}" if window.has_regime else None
+    panel = build_panel(df, road_feats, start, end, regime_break=regime)
+    missing = panel[feature_columns(window.has_regime)].isna().sum()
     if missing.any():
         raise ValueError(f"Missing feature values:\n{missing[missing > 0]}")
     panel.to_parquet(processed / "district_week.parquet", index=False)
-    print(f"panel {panel.shape}, weeks {panel['week'].min().date()} to "
+    print(f"window {window.name}: panel {panel.shape}, weeks {panel['week'].min().date()} to "
           f"{panel['week'].max().date()}; wrote {out.relative_to(REPO_ROOT)}")
     return 0
 

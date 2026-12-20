@@ -5,7 +5,10 @@ It assumes no prior experience with the tools. If you only want the short versio
 [getting_started_windows.md](getting_started_windows.md).
 
 **What RoadGuard does, in one paragraph.** RoadGuard answers three separate questions about
-road crashes in Lebanon, using crash reports from 2016 to 2019:
+road crashes in Lebanon, using LOCR crash reports. LOCR runs from February 2015 to July 2024;
+the risk and severity models use 2016-2019 and 2021 to July 2024, leaving out 2020 (COVID),
+and district analytics and ambulance planning use 2016-2019 (see
+[section 10.3](#103-training-years-and-the-2020-gap)):
 
 | Product | Question | Model | Where you see it |
 |---|---|---|---|
@@ -209,9 +212,11 @@ skip to [section 5](#5-everyday-use-start-and-stop).
 | # | Command | Writes | Time |
 |---|---|---|---|
 | 1 | `python pipelines/profile_locr.py` | `reports\research\locr_profile.md` (what is in LOCR) | < 1 min |
-| 2 | `python pipelines/build_district_week.py` | `data\processed\district_week.parquet` (26 districts x every week) | 1-2 min |
+| 2 | `python pipelines/build_district_week.py` | `data\processed\district_week.parquet` (26 districts x every week, April 2016 to July 2024) | 1-2 min |
 | 3 | `python pipelines/train_risk_baselines.py` | `reports\experiments\risk_baselines_district_week.md` (Task A comparison) | 1-2 min |
 | 4 | `python pipelines/train_severity.py` | `reports\experiments\severity_fatal_vs_injury.md` (Task B) | 2-5 min |
+| 4b | `python pipelines/train_risk_baselines.py --window classic` and `python pipelines/train_severity.py --window classic` | the same reports for 2016-2019 only (`..._classic.md`); `analytics_districts.py` needs the severity one | 3-6 min |
+| 4c | `python pipelines/compare_windows.py` | `reports\experiments\window_comparison.md` (old vs new training years on the same test year) | 2-4 min |
 | 5 | `python pipelines/analytics_districts.py` | `reports\research\analytics_districts.md` (hot spots, road factors) | 2-5 min |
 | 6 | `python pipelines/evaluate_spatial_holdout.py` | `reports\experiments\risk_spatial_holdout.md` (held-out regions) | 1-2 min |
 
@@ -226,7 +231,7 @@ python pipelines/train_risk_context.py       # reports\experiments\risk_context_
 ```powershell
 python pipelines/export_models.py            # models\risk, models\severity, models\analytics
 python pipelines/optimize_response.py        # models\response (several minutes: builds the drive-time graph for all of Lebanon)
-python pipelines/export_dashboard_layers.py  # models\layers: crash places, 2019 explanations, one dispatch route per district
+python pipelines/export_dashboard_layers.py  # models\layers: crash places, test-year explanations, one dispatch route per district
 ```
 The order matters: `export_dashboard_layers.py` reads the outputs of the two scripts above it.
 
@@ -330,7 +335,7 @@ rotate in 3D. Hover a hexagon, point or district for its numbers.
 
 **Right panel.** *Top risk zones*: the 10 places with the most reports (or casualty or
 fatal crashes, depending on "Show"). *Forecast*: the five districts with the highest
-expected crash reports in the last week of 2019, with the 80% range ("9-26 likely").
+expected crash reports in the last week with data (July 2024), with the 80% range.
 
 **Timeline (bottom).** Crash reports per month for all districts. The shaded band is the
 year you selected.
@@ -381,7 +386,7 @@ week before.
 
 | Control | What it does |
 |---|---|
-| Week slider | Any Monday from April 2016 to December 2019. The caption under it says **Out-of-sample** (2019: the model never saw it, a real test) or **In-sample** (2016-2018: the model was trained on it, shown for context) |
+| Week slider | Any Monday from April 2016 to July 2024. The caption under it says **Out-of-sample** (17 July 2023 on, and 2020: the model never trained on them) or **In-sample** (the other weeks: the model was trained on them, shown for context) |
 | District (lower section) | Picks the district for the history chart |
 
 **Map**: each district coloured by expected reports that week. Hover for the expected
@@ -398,9 +403,11 @@ value, the chance of at least one report, and what was actually observed.
 | Observed | What LOCR actually recorded that week |
 
 **"One district over time" chart**: grey bars = observed weekly reports, red line = model
-expectation, blue shading = the 2019 test period, dotted blue line = the week you picked.
+expectation, blue shading = the test period (July 2023 - July 2024), grey shading = 2020,
+left out of training, dotted blue line = the week you picked. Counts drop sharply after 2019
+because far fewer crashes were posted, not because roads got safer.
 
-**Score tiles (2019 test year)**
+**Score tiles (test period, July 2023 - July 2024)**
 
 | Tile | Meaning |
 |---|---|
@@ -446,16 +453,17 @@ clicking a column header.
 ![Model explainer](images/dashboard/severity.png)
 
 Given that a crash injured someone, how likely is it that someone died, and why. All
-results are on the 2019 casualty crashes, which the model never saw during training.
+results are on the casualty crashes of July 2023 - July 2024, which the model never saw during
+training.
 
 It has four tabs.
 
 **Tab 1: Feature importances**
-- *Left chart*: how much each of the nine factor groups moves the served logistic model's
+- *Left chart*: how much each factor group moves the served logistic model's
   prediction on average (mean absolute contribution, in log-odds).
 - *Right chart*: a cross-check from a different model (gradient boosting) explained with
   SHAP. If both agree on the top factors, that is reassuring.
-- *Summary beeswarm*: each dot is one 2019 crash for one factor. Right of zero pushes toward
+- *Summary beeswarm*: each dot is one test-period crash for one factor. Right of zero pushes toward
   "fatal", left pushes toward "injury only". Red dots are crashes that were actually fatal.
 
 **Tab 2: Model performance**
@@ -474,7 +482,7 @@ riskiest first, against random order (dashed).
 **Tab 3: Individual predictions**
 
 Choose at the top:
-- **A real 2019 crash**: pick "Highest predicted risk", "Fatal crashes" or "All 2019
+- **A real test-period crash**: pick "Highest predicted risk", "Fatal crashes" or "All
   crashes", then a crash from the list. The card shows what the report said and the real
   outcome.
 - **A what-if scenario**: set district, crash type, hour posted, day, month, rain (mm),
@@ -487,7 +495,7 @@ factor's contribution (red raises the risk, blue lowers it), and ends at this cr
 
 **Tab 4: Feature dependence**
 
-Pick a factor. Each dot is a 2019 crash, placed by the factor's value (x) and how much it
+Pick a factor. Each dot is a test-period crash, placed by the factor's value (x) and how much it
 moved the prediction (y), coloured by crash type. It shows, for example, at which hours the
 time of day pushes risk up.
 
@@ -651,8 +659,9 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict/risk `
 ```
 Response fields: `expected_reports` (average expectation), `p_at_least_one`,
 `interval80_low` / `interval80_high` (80% range), `observed_reports` (what LOCR recorded),
-`out_of_sample` (true for 2019), `risk_rank` (1 = highest that week). Any date works; it is
-moved to the Monday of its week. Weeks must be between April 2016 and December 2019.
+`out_of_sample` (true from 17 July 2023 and for 2020), `risk_rank` (1 = highest that week).
+Any date works; it is moved to the Monday of its week. Weeks must be between April 2016 and
+mid-July 2024.
 
 **All districts for one week, highest first**
 ```powershell
@@ -711,7 +720,7 @@ print(r.json())
 
 | Code | Meaning | Fix |
 |---|---|---|
-| 404 | Week outside 2016-04-04 to 2019-12-23, or unknown district in the path | Use a date in that range or a code from 7.3 |
+| 404 | Week outside 2016-04-04 to 2024-07-15, or unknown district in the path | Use a date in that range or a code from 7.3 |
 | 422 | Request failed validation (wrong code, hour 25, too many calls) | The body says which field is wrong |
 | 503 | A model artifact is missing | The body names the script; run section 4.2 |
 
@@ -814,23 +823,65 @@ The file must have the same layout as the public LOCR zip. Run
 `python pipelines/profile_locr.py` first: its report shows the date range and any columns
 that changed.
 
-### 10.3 Extending the years past 2019
+### 10.3 Training years and the 2020 gap
 
-The current models deliberately stop at 2019 (the reporting rate collapses in 2020, see
-`docs/limitations.md`). The year windows are written in the scripts, so adding 2020-2026
-needs these edits before retraining:
+LOCR covers 7 February 2015 to 22 July 2024. The years used for training and testing are
+set in one place, the `windows:` section of `configs/model.yaml`, and every script that
+trains or exports a model takes `--window NAME`:
 
-| File | Line to change | Now |
-|---|---|---|
-| `pipelines/build_district_week.py` | `START, END` | `"2016-01-04", "2019-12-23"` |
-| `pipelines/train_risk_baselines.py` | `VAL_START, TEST_START, TEST_END` | 2018 / 2019 / 2020 |
-| `pipelines/train_severity.py` | `SPLITS` | train 2016-17, val 2018, test 2019 |
-| `pipelines/export_models.py` | `TEST_START` | `"2019-01-01"` |
+| Window | Training years | Left out | Test period | Used by |
+|---|---|---|---|---|
+| `extended` (default) | 2016-2019 and 2021 to mid-July 2023 | 2020 (COVID) | 17 Jul 2023 - 21 Jul 2024 | Task A and B models, the app |
+| `classic` | 2016-2018 | none | 2019 | district analytics, ambulance planning, region hold-out |
 
-Treat 2020-2022 (COVID, fuel crisis) as a separate period: add a "regime" feature or train
-from 2023 onward, and keep the newest year as the test year. Then run section 10.1 and the
-tests. This is a modelling change: open a pull request for it so the reports and the code
-change together.
+**Why the post-2019 years need care.** Far fewer crashes were posted after 2019 (about 3,800
+LOCR reports in 2019, 1,200 in 2021, 300 in 2023, 700 in the first half of 2024), and the
+ones that were posted are more often fatal (8% of casualty crashes in 2016-2019, 12-20% in
+2021-2024). Both are reporting changes, not safer or deadlier roads. The models handle it
+three ways:
+
+- a `reporting_regime` feature, 1 from 2021 on, in both models;
+- `national_roll_mean_13`, national reports over the past 13 weeks, in the risk model;
+- `balance_regimes: true`: training weights give 2016-2019 and 2021-2024 equal total weight,
+  so the few recent rows are not drowned out by the old ones.
+
+2020 stays out of training and scoring, but its weekly counts still feed the lag features
+of early 2021 (a forecaster in January 2021 would have known them). 2021 was also disrupted
+(lockdown January-February 2021, fuel shortage in the summer); `compare_windows.py` shows
+what leaving it out does.
+
+**Old vs new on the same test year** (`reports\experiments\window_comparison.md`,
+17 July 2023 - 21 July 2024):
+
+| Training data | Risk: deviance (lower better) | Risk: MAE | Risk: PR-AUC | Severity: PR-AUC (higher better) | Severity: Brier (lower better) | Severity: mean predicted fatal (13.2% observed) |
+|---|---|---|---|---|---|---|
+| 2016-2018 (the old served models) | 1.377 | 0.795 | 0.655 | 0.245 | 0.1131 | 7.7% |
+| 2016-2019 | 1.368 | 0.782 | 0.659 | 0.218 | 0.1138 | 8.0% |
+| 2016-2019 + 2021-Jul 2023, flag + balanced weights (**new default**) | 1.369 | 0.674 | 0.704 | 0.340 | 0.1013 | 12.9% |
+| same, 2021 also left out | 1.294 | 0.664 | 0.693 | 0.370 | 0.1001 | 17.4% |
+| 2021-Jul 2023 only | 1.273 | 0.629 | 0.728 | 0.384 | 0.0979 | 11.6% |
+
+Severity gains clearly from the new years (the bootstrap intervals exclude zero). For risk
+the main error score (deviance) barely moves and its interval includes zero, while MAE,
+PR-AUC and Brier improve. Training on 2021-2023 alone scores best on this one test year;
+the report discusses why the default still keeps 2016-2019.
+
+**To change the years**, edit `configs/model.yaml` (for example add `[2021-01-01, 2022-01-01]`
+under `exclude`, or move `test` when newer LOCR data arrives), then rerun:
+```powershell
+python pipelines/build_district_week.py
+python pipelines/train_risk_baselines.py
+python pipelines/train_severity.py
+python pipelines/compare_windows.py
+python pipelines/export_models.py
+python pipelines/export_dashboard_layers.py
+```
+The severity model needs ERA5-Land weather for every training day. If `train_severity.py`
+stops with "No ERA5-Land weather for ...", fetch the missing years first:
+```powershell
+python pipelines/fetch_era5.py --start 2021-01-01 --end 2024-07-31
+```
+To go back to the old models: add `--window classic` to the commands above.
 
 ### 10.4 Ministry of Interior / ISF records
 
@@ -870,7 +921,7 @@ longitude, provider) would replace it in `pipelines/fetch_ems_stations.py` /
 | `python` opens the Microsoft Store | Python not on PATH | Re-run the Python installer, tick "Add python.exe to PATH"; or turn off the "App execution aliases" for python in Windows Settings |
 | Dashboard page shows red "needs model artifacts" box | `models\` incomplete (often after `git pull`) | Run the commands it shows (section 4.2) |
 | API answers 503 | Same as above | Section 4.2 |
-| API answers 404 for a week | Week outside 2016-04 to 2019-12 | Use a date in range |
+| API answers 404 for a week | Week outside 2016-04 to 2024-07 | Use a date in range |
 | Pipeline stops with `No <source> download in ...MANIFEST.json` | That source was never downloaded | The message gives the `ingest.py` command |
 | `FileExistsError ... raw data is immutable` | You tried to download a source that is already there | Nothing to do; or rename the old file first (section 10.2) |
 | `Port 8501 is already in use` / `[Errno 10048]` on 8000 | An old dashboard or API is still running | Close that window, or use `--server.port 8502` / `--port 8001`. To find it: `Get-NetTCPConnection -LocalPort 8501` |
@@ -900,7 +951,7 @@ into the project chat.
 | OSM | OpenStreetMap, the source of roads, stations and hospitals |
 | ERA5-Land | Copernicus hourly weather reanalysis |
 | Casualty crash | A crash where at least one person was injured or killed |
-| Out-of-sample | Data the model never saw while training (2019 here). The honest test |
+| Out-of-sample | Data the model never saw while training (July 2023 - July 2024 here, and 2020). The honest test |
 | 80% interval | Range that should contain the real value 8 times in 10 |
 | Poisson deviance | Error measure for counts; lower is better |
 | PR-AUC | Ranking score for rare outcomes; compare with the base rate |

@@ -90,7 +90,7 @@ section[data-testid="stSidebar"] .rg-brand span {{color: {RED};}}
 """
 
 
-def page_header(title: str, subtitle: str, badge: str = "Research prototype · LOCR 2016-2019"
+def page_header(title: str, subtitle: str, badge: str = "Research prototype · LOCR 2016-2024"
                 ) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(f'<div class="rg-badge">{badge}</div>', unsafe_allow_html=True)

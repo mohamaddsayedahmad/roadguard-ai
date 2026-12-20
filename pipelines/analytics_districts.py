@@ -51,6 +51,7 @@ from roadguard.geospatial.districts import load_districts, load_osm_roads  # noq
 from roadguard.geospatial.road_network import network_features_by_caza  # noqa: E402
 from roadguard.ingestion.download import latest_download  # noqa: E402
 from roadguard.models.risk.baselines import NegativeBinomialGLM  # noqa: E402
+from roadguard.periods import load_window  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_severity  # noqa: E402
@@ -112,13 +113,17 @@ def risk_irr() -> dict:
 
 
 def severity_shap() -> tuple[dict, pd.DataFrame]:
+    # District analytics stay on the stable 2016-2019 window (rates per year would mix
+    # two reporting levels otherwise); use the classic severity settings.
+    window = load_window("classic")
+    name = train_severity.out_name("severity_fatal_vs_injury", window)
     res = json.loads((REPO_ROOT / "reports" / "experiments" /
-                      "severity_fatal_vs_injury.json").read_text(encoding="utf-8"))
+                      f"{name}.json").read_text(encoding="utf-8"))
     lr, leaves, iters = (float(v) for v in re.findall(r"[\d.]+",
                                                       res["chosen"]["gradient_boosting"]))
-    df = train_severity.load()
+    df = train_severity.load(window)
     train, test = df[df["posted_at"] < TEST_START], df[df["posted_at"] >= TEST_START]
-    model = train_severity.boosting(lr, int(leaves), int(iters))
+    model = train_severity.boosting(lr, int(leaves), int(iters), NUMERIC)
     model.fit(train[NUMERIC + CATEGORICAL], train["fatal"])
     pre, clf = model.named_steps["pre"], model.named_steps["clf"]
     xt = pd.DataFrame(pre.transform(test[NUMERIC + CATEGORICAL]), columns=NUMERIC + CATEGORICAL)
@@ -174,6 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     net.to_csv(proc / "caza_road_network_2016.csv", index=False)
 
     panel = pd.read_parquet(proc / "district_week.parquet")
+    panel = panel[panel["week"] < "2020-01-01"]  # rates are for 2016-2019 (YEARS)
     reports = panel.groupby("caza_code")[TARGET].sum().rename("reports")
     shap_res, crashes = severity_shap()
     cas = crashes.groupby("caza_code").agg(casualty_crashes=("fatal", "size"),

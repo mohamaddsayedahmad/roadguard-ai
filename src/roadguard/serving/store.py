@@ -109,8 +109,11 @@ class ArtifactStore:
 
     @cached_property
     def severity_explained(self) -> pd.DataFrame:
-        """2019 test crashes with P(fatal) and per-factor log-odds contributions."""
-        return pd.read_parquet(self._need(LAYERS, "severity_2019.parquet"))
+        """Test-period crashes with P(fatal) and per-factor log-odds contributions."""
+        path = self.path(LAYERS) / "severity_test.parquet"
+        if not path.exists():  # layers exported before the window became configurable
+            path = self._need(LAYERS, "severity_2019.parquet")
+        return pd.read_parquet(path)
 
     @cached_property
     def dispatch_routes(self) -> list[dict]:

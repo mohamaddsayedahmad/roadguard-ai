@@ -11,8 +11,8 @@ python pipelines/optimize_response.py  # response (ambulance bases)
 Artifacts are read from `models/` (or from `ROADGUARD_MODELS_DIR`), loaded once and cached.
 Every prediction carries the `model_version` it came from (`YYYYMMDD-<git commit>`).
 
-All outputs are research estimates on LOCR crash reports, 2016-2019, at caza (district)
-level. They are not predictions of individual crashes and not dispatch instructions.
+All outputs are research estimates on LOCR crash reports, 2016-2024 (2020 left out), at
+caza (district) level. They are not predictions of individual crashes and not dispatch instructions.
 
 ## Endpoints
 

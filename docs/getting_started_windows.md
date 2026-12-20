@@ -19,8 +19,8 @@ command.
 | Dashboard: overview, risk forecast, hot spots, severity what-if, ambulance coverage, model cards | Works once the artifacts exist |
 | `preprocess.py`, `train.py`, `evaluate.py` | Old placeholders; the named pipelines below replace them |
 
-All results are research estimates on 2016-2019 data at district (caza) level. They are
-not predictions of individual crashes and not dispatch instructions.
+All results are research estimates on 2016-2024 data (2020 left out) at district (caza)
+level. They are not predictions of individual crashes and not dispatch instructions.
 
 ## 0. Install once
 - **Python 3.12 or newer**: <https://www.python.org/downloads/> (tick "Add python.exe to PATH").
