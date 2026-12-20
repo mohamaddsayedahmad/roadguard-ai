@@ -1,17 +1,17 @@
 {
   "pooled": {
     "historical_mean": 1.3223093640207741,
-    "poisson_glm_all": 1.2387511779021554,
-    "poisson_glm_held_out": 1.4401229927368313,
-    "negative_binomial_all": 1.2405897877441845,
-    "negative_binomial_held_out": 1.4602917016288113
+    "poisson_glm_all": 1.2245710839981219,
+    "poisson_glm_held_out": 1.391738806319199,
+    "negative_binomial_all": 1.2264962651892066,
+    "negative_binomial_held_out": 1.4074047172730433
   },
   "pooled_excluding_beirut": {
     "historical_mean": 1.3207680500574914,
-    "poisson_glm_all": 1.2288645624439403,
-    "poisson_glm_held_out": 1.2708623391788374,
-    "negative_binomial_all": 1.2252764518311758,
-    "negative_binomial_held_out": 1.2647977211888881
+    "poisson_glm_all": 1.215091073392156,
+    "poisson_glm_held_out": 1.2749037987502745,
+    "negative_binomial_all": 1.2134246174786636,
+    "negative_binomial_held_out": 1.2753000956058032
   },
   "by_governorate": {
     "Beirut": {
@@ -19,130 +19,130 @@
       "rows": 51,
       "mean_count": 13.03921568627451,
       "historical_mean": 1.360842213102842,
-      "poisson_glm_all": 1.4859165643575294,
-      "poisson_glm_held_out": 5.671639331686681,
-      "negative_binomial_all": 1.6234231855693988,
-      "negative_binomial_held_out": 6.34764121262689
+      "poisson_glm_all": 1.4615713491472684,
+      "poisson_glm_held_out": 4.312613995542313,
+      "negative_binomial_all": 1.5532874579527862,
+      "negative_binomial_held_out": 4.7100202589540485
     },
     "Mount Lebanon": {
       "cazas": 6,
       "rows": 306,
       "mean_count": 4.761437908496732,
       "historical_mean": 1.5729552531120146,
-      "poisson_glm_all": 1.4649601928868827,
-      "poisson_glm_held_out": 1.5526034567521816,
-      "negative_binomial_all": 1.4746179203548395,
-      "negative_binomial_held_out": 1.569030142218322
+      "poisson_glm_all": 1.4528027396689582,
+      "poisson_glm_held_out": 1.6353808081508445,
+      "negative_binomial_all": 1.4589576212984852,
+      "negative_binomial_held_out": 1.662910230991294
     },
     "North": {
       "cazas": 7,
       "rows": 357,
       "mean_count": 1.6274509803921569,
       "historical_mean": 1.144823068548215,
-      "poisson_glm_all": 1.1080300380982937,
-      "poisson_glm_held_out": 1.1443086425616196,
-      "negative_binomial_all": 1.1076360253889816,
-      "negative_binomial_held_out": 1.1412253223050837
+      "poisson_glm_all": 1.1007096906102347,
+      "poisson_glm_held_out": 1.1282787338995715,
+      "negative_binomial_all": 1.1020337337285644,
+      "negative_binomial_held_out": 1.1276476933783088
     },
     "Bekaa": {
       "cazas": 5,
       "rows": 255,
       "mean_count": 1.1176470588235294,
       "historical_mean": 1.092303196917762,
-      "poisson_glm_all": 1.0606033448690755,
-      "poisson_glm_held_out": 1.0779963191198616,
-      "negative_binomial_all": 1.0461253176997887,
-      "negative_binomial_held_out": 1.0603249281829399
+      "poisson_glm_all": 1.0380188729646682,
+      "poisson_glm_held_out": 1.050515501122394,
+      "negative_binomial_all": 1.0293914111454965,
+      "negative_binomial_held_out": 1.0395727503490395
     },
     "South": {
       "cazas": 3,
       "rows": 153,
       "mean_count": 2.9411764705882355,
       "historical_mean": 1.3225950819211432,
-      "poisson_glm_all": 1.3528744039334988,
-      "poisson_glm_held_out": 1.401203775103604,
-      "negative_binomial_all": 1.340418435585222,
-      "negative_binomial_held_out": 1.3711383294580248
+      "poisson_glm_all": 1.350665409297551,
+      "poisson_glm_held_out": 1.3922522450556187,
+      "negative_binomial_all": 1.3411229984178907,
+      "negative_binomial_held_out": 1.3692600520243483
     },
     "Nabatieh": {
       "cazas": 4,
       "rows": 204,
       "mean_count": 1.2696078431372548,
       "historical_mean": 1.5346017556438636,
-      "poisson_glm_all": 1.2035006752358215,
-      "poisson_glm_held_out": 1.2130460800290952,
-      "negative_binomial_all": 1.19471742516822,
-      "negative_binomial_held_out": 1.2005363227469776
+      "poisson_glm_all": 1.1783504924506285,
+      "poisson_glm_held_out": 1.1832561854439925,
+      "negative_binomial_all": 1.174326880523643,
+      "negative_binomial_held_out": 1.1764658106827284
     }
   },
   "differences": {
     "all": {
       "poisson_glm_held_out - poisson_glm_all": {
-        "mean": 0.20137181483467584,
+        "mean": 0.16716772232107718,
         "ci95": [
-          0.16432127400720598,
-          0.2421762862275248
+          0.13007015593505203,
+          0.20702371399885358
         ]
       },
       "poisson_glm_held_out - historical_mean": {
-        "mean": 0.11781362871605708,
+        "mean": 0.06942944229842496,
         "ci95": [
-          0.034847925424466686,
-          0.1941215262549189
+          -0.015304049400109234,
+          0.14262897870547045
         ]
       },
       "negative_binomial_held_out - negative_binomial_all": {
-        "mean": 0.21970191388462665,
+        "mean": 0.1809084520838367,
         "ci95": [
-          0.1805412377266031,
-          0.25905013792776704
+          0.14200517115606404,
+          0.22085619895203448
         ]
       },
       "negative_binomial_held_out - historical_mean": {
-        "mean": 0.13798233760803716,
+        "mean": 0.08509535325226932,
         "ci95": [
-          0.053181938253209306,
-          0.2198367301039186
+          -0.0013697167825125415,
+          0.1660274210090584
         ]
       }
     },
     "excluding_beirut": {
       "poisson_glm_held_out - poisson_glm_all": {
-        "mean": 0.04199777673489678,
+        "mean": 0.059812725358118456,
         "ci95": [
-          0.016129891732141518,
-          0.06786446454975088
+          0.027930886427539166,
+          0.09035637836482825
         ]
       },
       "poisson_glm_held_out - historical_mean": {
-        "mean": -0.049905710878654204,
+        "mean": -0.04586425130721686,
         "ci95": [
-          -0.12251100244116381,
-          0.019435769181853572
+          -0.11831556871649843,
+          0.022359196208086837
         ]
       },
       "negative_binomial_held_out - negative_binomial_all": {
-        "mean": 0.03952126935771205,
+        "mean": 0.06187547812713971,
         "ci95": [
-          0.01203708957581345,
-          0.06698703632038745
+          0.028714805430532085,
+          0.09453533348018887
         ]
       },
       "negative_binomial_held_out - historical_mean": {
-        "mean": -0.05597032886860335,
+        "mean": -0.04546795445168816,
         "ci95": [
-          -0.12355041428353251,
-          0.010369424354489577
+          -0.11501534846247473,
+          0.022865535874822138
         ]
       }
     }
   },
   "rows": 1326,
   "beirut": {
-    "road_density_z": 11.849493173845804,
+    "road_density_z": 11.84949317384555,
     "observed_mean": 13.03921568627451,
-    "held_out_mean_forecast": 23.123304445105553,
-    "fit_on_all_mean_forecast": 15.776368493258675
+    "held_out_mean_forecast": 21.027968058740342,
+    "fit_on_all_mean_forecast": 15.333225845057951
   },
   "governorates": {
     "Beirut": [

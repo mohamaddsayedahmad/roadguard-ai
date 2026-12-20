@@ -35,11 +35,11 @@ Task A). Excluded weeks still count as lag history for the weeks after them.
 | training data | caza-weeks | Poisson deviance | vs today, 95% CI | MAE | RMSE | PR-AUC (any report) | Brier | mean forecast |
 |---|---|---|---|---|---|---|---|---|
 | 2016-2018 (served before) | 3,744 | 1.377 | [+0.000, +0.000] | 0.795 | 1.132 | 0.655 | 0.201 | 0.74 |
-| 2016-2019 | 5,096 | 1.368 | [-0.022, +0.004] | 0.782 | 1.134 | 0.659 | 0.195 | 0.70 |
-| + 2021-Jul 2023, no flag, no weights | 8,528 | 1.395 | [-0.094, +0.130] | 0.680 | 1.193 | 0.703 | 0.167 | 0.37 |
-| + 2021-Jul 2023, regime flag, no weights | 8,528 | 1.391 | [-0.097, +0.125] | 0.679 | 1.191 | 0.700 | 0.167 | 0.38 |
-| + 2021-Jul 2023, regime flag, balanced weights (new default) | 8,528 | 1.369 | [-0.119, +0.099] | 0.674 | 1.186 | 0.704 | 0.165 | 0.37 |
-| + 2022-Jul 2023 (2021 left out), flag, balanced weights | 7,176 | 1.294 | [-0.182, +0.015] | 0.664 | 1.152 | 0.693 | 0.162 | 0.41 |
+| 2016-2019 | 5,070 | 1.370 | [-0.019, +0.005] | 0.783 | 1.134 | 0.658 | 0.196 | 0.70 |
+| + 2021-Jul 2023, no flag, no weights | 8,502 | 1.395 | [-0.094, +0.129] | 0.680 | 1.193 | 0.703 | 0.167 | 0.37 |
+| + 2021-Jul 2023, regime flag, no weights | 8,502 | 1.391 | [-0.097, +0.124] | 0.679 | 1.191 | 0.700 | 0.167 | 0.38 |
+| + 2021-Jul 2023, regime flag, balanced weights (new default) | 8,502 | 1.369 | [-0.119, +0.099] | 0.674 | 1.186 | 0.705 | 0.165 | 0.37 |
+| + 2022-Jul 2023 (2021 left out), flag, balanced weights | 7,150 | 1.294 | [-0.182, +0.014] | 0.664 | 1.152 | 0.693 | 0.162 | 0.41 |
 | 2021-Jul 2023 only | 3,432 | 1.273 | [-0.218, +0.008] | 0.629 | 1.155 | 0.728 | 0.159 | 0.35 |
 | reference: caza mean 2016-2018 | | 3.488 | | 2.213 | 3.643 | 0.632 | 0.305 | 2.78 |
 | reference: caza mean of last 4 weeks | | 2.804 | | 0.554 | 1.021 | 0.696 | 0.147 | 0.64 |
@@ -72,7 +72,7 @@ MAE, RMSE and Brier; higher for PR-AUC.
   (difference [-0.119, +0.099]). Using only 2021-2023 gives
   1.273. The new default is better on MAE
   (0.674 vs 0.795), PR-AUC
-  (0.704 vs 0.655) and Brier, but its deviance
+  (0.705 vs 0.655) and Brier, but its deviance
   interval includes zero. Models that saw 2021-2023 forecast about
   0.37 reports per caza-week against 0.67
   observed (the 2016-2018 model: 0.74): posting picked up from

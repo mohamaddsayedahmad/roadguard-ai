@@ -856,8 +856,8 @@ what leaving it out does.
 | Training data | Risk: deviance (lower better) | Risk: MAE | Risk: PR-AUC | Severity: PR-AUC (higher better) | Severity: Brier (lower better) | Severity: mean predicted fatal (13.2% observed) |
 |---|---|---|---|---|---|---|
 | 2016-2018 (the old served models) | 1.377 | 0.795 | 0.655 | 0.245 | 0.1131 | 7.7% |
-| 2016-2019 | 1.368 | 0.782 | 0.659 | 0.218 | 0.1138 | 8.0% |
-| 2016-2019 + 2021-Jul 2023, flag + balanced weights (**new default**) | 1.369 | 0.674 | 0.704 | 0.340 | 0.1013 | 12.9% |
+| 2016-2019 | 1.370 | 0.783 | 0.658 | 0.218 | 0.1138 | 8.0% |
+| 2016-2019 + 2021-Jul 2023, flag + balanced weights (**new default**) | 1.369 | 0.674 | 0.705 | 0.340 | 0.1013 | 12.9% |
 | same, 2021 also left out | 1.294 | 0.664 | 0.693 | 0.370 | 0.1001 | 17.4% |
 | 2021-Jul 2023 only | 1.273 | 0.629 | 0.728 | 0.384 | 0.0979 | 11.6% |
 

@@ -39,7 +39,7 @@ from roadguard.evaluation.count_metrics import count_metrics
 from roadguard.features.district_week import TARGET, feature_columns
 from roadguard.features.severity import CATEGORICAL, REGIME_FEATURE, numeric_features
 from roadguard.models.risk.baselines import HistoricalMean, NegativeBinomialGLM, RecentMean
-from roadguard.periods import Window, load_window
+from roadguard.periods import WEEK, Window, load_window
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_risk_baselines  # noqa: E402
@@ -93,15 +93,18 @@ def windows() -> dict[str, Window]:
     return {"classic_2018": classic, "classic": classic, "extended": load_window("extended")}
 
 
-def fit_masks(v: Variant, win: Window, t: pd.Series) -> dict[str, pd.Series]:
-    """train / val / fit (train + val) masks of a variant. classic_2018 refits through 2018."""
-    m = win.masks(t)
+def fit_masks(v: Variant, win: Window, t: pd.Series,
+              span: pd.Timedelta | None = None) -> dict[str, pd.Series]:
+    """train / val / fit (train + val) masks of a variant. classic_2018 refits through 2018.
+
+    ``span`` is ``WEEK`` for the district-week panel (see ``Window.masks``)."""
+    m = win.masks(t, span)
     keep = v.filt(t)
     if v.window == "classic_2018":
         fit = (t >= win.start) & (t < pd.Timestamp("2019-01-01"))
         return {"train": m["train"] & keep, "val": m["val"] & keep, "fit": fit & keep}
     if v.window == "classic":
-        fit = (t >= win.start) & (t < win.end)
+        fit = m["trainval"] | m["test"]
         return {"train": m["train"] & keep, "val": m["val"] & keep, "fit": fit & keep}
     return {"train": m["train"] & keep, "val": m["val"] & keep, "fit": m["trainval"] & keep}
 
@@ -117,14 +120,14 @@ def period(t: pd.Series) -> str:
 
 def risk(panel: pd.DataFrame, wins: dict[str, Window], rng) -> dict:
     ext = wins["extended"]
-    test = panel[ext.masks(panel["week"])["test"]].reset_index(drop=True)
+    test = panel[ext.masks(panel["week"], WEEK)["test"]].reset_index(drop=True)
     y = test[TARGET].to_numpy(float)
     week_idx = test.groupby("week").indices
     weeks = list(week_idx)
     out: dict = {"test_rows": len(test), "test_mean": float(y.mean()), "variants": {}}
     dev_rows: dict[str, np.ndarray] = {}
     for v in VARIANTS:
-        m = fit_masks(v, wins[v.window], panel["week"])
+        m = fit_masks(v, wins[v.window], panel["week"], WEEK)
         fit = panel[m["fit"]]
         model = NegativeBinomialGLM(feature_columns(v.regime)).fit(fit, v.weights(fit["week"]))
         mu, p = model.predict(test)

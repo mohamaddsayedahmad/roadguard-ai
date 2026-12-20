@@ -20,45 +20,45 @@ Governorates are the six traditional mohafazat given by the first digit of the c
 
 | governorate | cazas | mean count | historical mean (own caza) | Poisson GLM, all regions | Poisson GLM, region held out | NB GLM, all regions | NB GLM, region held out |
 |---|---|---|---|---|---|---|---|
-| Beirut | 1 | 13.04 | 1.361 | 1.486 | 5.672 | 1.623 | 6.348 |
-| Mount Lebanon | 6 | 4.76 | 1.573 | 1.465 | 1.553 | 1.475 | 1.569 |
-| North | 7 | 1.63 | 1.145 | 1.108 | 1.144 | 1.108 | 1.141 |
-| Bekaa | 5 | 1.12 | 1.092 | 1.061 | 1.078 | 1.046 | 1.060 |
-| South | 3 | 2.94 | 1.323 | 1.353 | 1.401 | 1.340 | 1.371 |
-| Nabatieh | 4 | 1.27 | 1.535 | 1.204 | 1.213 | 1.195 | 1.201 |
-| **all 26 cazas** | 26 | | **1.322** | **1.239** | **1.440** | **1.241** | **1.460** |
-| **25 cazas (without Beirut)** | 25 | | **1.321** | **1.229** | **1.271** | **1.225** | **1.265** |
+| Beirut | 1 | 13.04 | 1.361 | 1.462 | 4.313 | 1.553 | 4.710 |
+| Mount Lebanon | 6 | 4.76 | 1.573 | 1.453 | 1.635 | 1.459 | 1.663 |
+| North | 7 | 1.63 | 1.145 | 1.101 | 1.128 | 1.102 | 1.128 |
+| Bekaa | 5 | 1.12 | 1.092 | 1.038 | 1.051 | 1.029 | 1.040 |
+| South | 3 | 2.94 | 1.323 | 1.351 | 1.392 | 1.341 | 1.369 |
+| Nabatieh | 4 | 1.27 | 1.535 | 1.178 | 1.183 | 1.174 | 1.176 |
+| **all 26 cazas** | 26 | | **1.322** | **1.225** | **1.392** | **1.226** | **1.407** |
+| **25 cazas (without Beirut)** | 25 | | **1.321** | **1.215** | **1.275** | **1.213** | **1.275** |
 
 ## Pooled differences (negative = held-out model is better)
 
 | cazas | comparison | change in deviance | 95% interval (weeks bootstrap) |
 |---|---|---|---|
-| all 26 cazas | Poisson GLM, region held out vs Poisson GLM, all regions | +0.2014 | [+0.1643, +0.2422] (worse) |
-| all 26 cazas | Poisson GLM, region held out vs historical mean (own caza) | +0.1178 | [+0.0348, +0.1941] (worse) |
-| all 26 cazas | NB GLM, region held out vs NB GLM, all regions | +0.2197 | [+0.1805, +0.2591] (worse) |
-| all 26 cazas | NB GLM, region held out vs historical mean (own caza) | +0.1380 | [+0.0532, +0.2198] (worse) |
-| without Beirut | Poisson GLM, region held out vs Poisson GLM, all regions | +0.0420 | [+0.0161, +0.0679] (worse) |
-| without Beirut | Poisson GLM, region held out vs historical mean (own caza) | -0.0499 | [-0.1225, +0.0194] (no clear difference) |
-| without Beirut | NB GLM, region held out vs NB GLM, all regions | +0.0395 | [+0.0120, +0.0670] (worse) |
-| without Beirut | NB GLM, region held out vs historical mean (own caza) | -0.0560 | [-0.1236, +0.0104] (no clear difference) |
+| all 26 cazas | Poisson GLM, region held out vs Poisson GLM, all regions | +0.1672 | [+0.1301, +0.2070] (worse) |
+| all 26 cazas | Poisson GLM, region held out vs historical mean (own caza) | +0.0694 | [-0.0153, +0.1426] (no clear difference) |
+| all 26 cazas | NB GLM, region held out vs NB GLM, all regions | +0.1809 | [+0.1420, +0.2209] (worse) |
+| all 26 cazas | NB GLM, region held out vs historical mean (own caza) | +0.0851 | [-0.0014, +0.1660] (no clear difference) |
+| without Beirut | Poisson GLM, region held out vs Poisson GLM, all regions | +0.0598 | [+0.0279, +0.0904] (worse) |
+| without Beirut | Poisson GLM, region held out vs historical mean (own caza) | -0.0459 | [-0.1183, +0.0224] (no clear difference) |
+| without Beirut | NB GLM, region held out vs NB GLM, all regions | +0.0619 | [+0.0287, +0.0945] (worse) |
+| without Beirut | NB GLM, region held out vs historical mean (own caza) | -0.0455 | [-0.1150, +0.0229] (no clear difference) |
 
 ## Reading the results
 
 * **The model does not transfer to Beirut.** Beirut is a single dense city caza: its road
   density is 12 standard deviations above the other districts'.
   Fit without it, the negative binomial model extrapolates on that feature and forecasts
-  23.1 reports a week for Beirut in 2019 against
-  13.0 observed (15.8 when Beirut is
+  21.0 reports a week for Beirut in 2019 against
+  13.0 observed (15.3 when Beirut is
   in training). Beirut's 2019 deviance rises from
-  1.62 to 6.35.
+  1.55 to 4.71.
   Pooled over all 26 cazas, holding a region out is clearly worse than the model fit on
-  all regions (+0.220) and than each caza's own historical mean
-  (+0.138).
+  all regions (+0.181) and not clearly different from each caza's own historical mean
+  (+0.085).
 * **Elsewhere it transfers, with a small loss.** Without Beirut, the held-out model's
-  deviance is +0.040 against the model fit on all regions
-  (worse), and -0.056 against each caza's own historical
-  mean (no clear difference). By governorate, it beats the historical mean clearly in
-  Nabatieh, slightly in Bekaa, ties in North and Mount Lebanon, and loses in the South.
+  deviance is +0.062 against the model fit on all regions
+  (worse), and -0.045 against each caza's own historical
+  mean (no clear difference). By governorate, against the historical mean, the
+  held-out model clearly beats it in Bekaa and Nabatieh; is slightly better in North; is worse in Mount Lebanon and South.
 * So a model fit on other regions can forecast a region whose districts look like the
   training districts, but not a district whose features lie far outside them. A pilot in
   a new area should check its road and count features against the training range first.

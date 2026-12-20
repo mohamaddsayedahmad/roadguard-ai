@@ -67,7 +67,8 @@ def task_a_forecasts(store: ArtifactStore) -> None:
         return
     panel = store.risk_panel
     alpha = meta["alpha"]
-    test = panel[(panel["week"] >= "2019-01-01") & (panel["week"] < "2020-01-01")]
+    week_end = panel["week"] + pd.Timedelta(days=7)
+    test = panel[(panel["week"] >= "2019-01-01") & (week_end <= pd.Timestamp("2020-01-01"))]
     picks = ["22", "51", "35"]  # Matn (busiest), Zahle (middle), Akkar (sparse)
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.4), sharex=True)
     for ax, code in zip(axes, picks, strict=True):
@@ -99,7 +100,7 @@ def task_a_deviance() -> None:
     same_week = ctx["test"]["negative_binomial | + weather, same week (forecast proxy)"]
     rows = [("historical mean (per caza)", base["historical_mean"]["poisson_deviance"], GREY),
             ("Poisson GLM", base["poisson_glm"]["poisson_deviance"], BLUE),
-            ("negative binomial GLM (served)", base["negative_binomial"]["poisson_deviance"],
+            ("negative binomial GLM", base["negative_binomial"]["poisson_deviance"],
              BLUE),
             ("NB + same-week weather (not deployable)", same_week["poisson_deviance"],
              ORANGE),

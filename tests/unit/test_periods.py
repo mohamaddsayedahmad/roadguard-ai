@@ -62,3 +62,19 @@ def test_window_rejects_overlapping_periods():
     with pytest.raises(ValueError):
         Window("bad", ts("2016-01-01"), ts("2020-01-01"), (ts("2019-01-01"), ts("2019-06-01")),
                (ts("2018-01-01"), ts("2020-01-01")))
+
+
+def test_weekly_rows_must_lie_wholly_inside_the_window():
+    """The week of 2019-12-30 is mostly 2020: never in the 2019 test or extended training."""
+    from roadguard.periods import WEEK
+
+    t = _weekly()
+    edge = t == pd.Timestamp("2019-12-30")
+    assert edge.any()
+    classic = load_window("classic").masks(t, WEEK)
+    assert not (classic["test"] & edge).any()
+    assert classic["test"].sum() == 51  # 2019-01-07 .. 2019-12-23
+    extended = load_window("extended").masks(t, WEEK)
+    assert not (extended["trainval"] & edge).any()
+    # Rows that are points in time keep the old behaviour.
+    assert load_window("classic").masks(t)["test"][edge].all()

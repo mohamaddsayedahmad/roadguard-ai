@@ -16,6 +16,8 @@ import pandas as pd
 
 from roadguard.config import load_yaml
 
+WEEK = pd.Timedelta(days=7)  # span of one row of the district-week panel
+
 
 def _ts(x) -> pd.Timestamp:
     return pd.Timestamp(str(x))
@@ -53,15 +55,25 @@ class Window:
     def has_regime(self) -> bool:
         return self.regime_break is not None and self.start < self.regime_break < self.end
 
-    def excluded(self, t: pd.Series) -> pd.Series:
+    def excluded(self, t: pd.Series, span: pd.Timedelta | None = None) -> pd.Series:
+        """Rows that touch an excluded period. With ``span``, row ``t`` covers [t, t + span)."""
         out = pd.Series(False, index=t.index)
         for a, b in self.exclude:
-            out |= (t >= a) & (t < b)
+            out |= ((t >= a) & (t < b)) if span is None else ((t < b) & (t + span > a))
         return out
 
-    def masks(self, t: pd.Series) -> dict[str, pd.Series]:
-        """Boolean masks for train, val, test (and trainval) over timestamps ``t``."""
-        usable = (t >= self.start) & (t < self.end) & ~self.excluded(t)
+    def masks(self, t: pd.Series, span: pd.Timedelta | None = None) -> dict[str, pd.Series]:
+        """Boolean masks for train, val, test (and trainval) over timestamps ``t``.
+
+        Rows go to train, validation or test by their start ``t``. Pass ``span`` (``WEEK``
+        for the district-week panel) when each row covers [t, t + span): a row is then
+        usable only if it ends by the window's end and does not touch an excluded period.
+        So the week of 30 December 2019 is not in the classic 2019 test year, and the
+        extended window does not train on it (it is mostly 2020), whichever window the
+        panel was built for.
+        """
+        ends_in = (t < self.end) if span is None else (t + span <= self.end)
+        usable = (t >= self.start) & ends_in & ~self.excluded(t, span)
         val = usable & (t >= self.val[0]) & (t < self.val[1])
         test = usable & (t >= self.test[0]) & (t < self.test[1])
         train = usable & (t < self.val[0])
