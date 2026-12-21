@@ -682,7 +682,8 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict/severity `
 - `crash_type`: `vehicle_vehicle`, `single_vehicle`, `pedestrian`, `motorcycle`, `truck`,
   `truck_motorcycle`, `other`.
 - `day_of_week`: 0 = Monday ... 6 = Sunday. `hour`: 0-23.
-- Response: `p_fatal` (probability), `base_rate` (average, about 8.5%),
+- Response: `p_fatal` (probability), `base_rate` (the average it compares with: the fatal share of casualty crashes in
+  the recent reporting period, 2021 to mid-2023, about 16%),
   `relative_to_average`, `band` (`high` at 2x average or more, `elevated` at 1.25x, `low` at
   0.6x or less, else `typical`), `contributions` (log-odds per factor; positive raises risk).
 
@@ -786,13 +787,23 @@ Retraining is just re-running the pipelines. The order:
 ```powershell
 python pipelines/build_district_week.py
 python pipelines/train_risk_baselines.py
+python pipelines/train_risk_baselines.py --window classic
 python pipelines/train_severity.py
+python pipelines/train_severity.py --window classic
+python pipelines/compare_windows.py
 python pipelines/analytics_districts.py
 python pipelines/evaluate_spatial_holdout.py
 python pipelines/export_models.py
 python pipelines/optimize_response.py
 python pipelines/export_dashboard_layers.py
 ```
+The two `--window classic` runs are needed because district analytics and the region
+hold-out still use 2016-2019 and read the `..._classic` reports (`analytics_districts.py`
+stops if the classic severity report is missing). `compare_windows.py` only refreshes the old-vs-new table in section 10.3; skip it
+if you are short of time. `optimize_response.py` is only needed when the roads, stations or
+ambulance settings change; add `--skip-routes` to `export_dashboard_layers.py` to reuse the
+existing dispatch routes.
+
 Then restart the API and dashboard (Ctrl+C and start again), because they load the models
 once and keep them in memory. Check the new version on the *Models and data* page or at
 `/models`. Commit the changed reports under `reports\` if the numbers changed; `models\` and
